@@ -9,7 +9,9 @@ hl.bind("SUPER + A", hl.dsp.exec_cmd(launcher))
 hl.bind("SUPER + E", hl.dsp.exec_cmd(fileExp))
 hl.bind("SUPER + T", hl.dsp.exec_cmd(term))
 
-hl.bind("SUPER + SUPER_L", hl.dsp.global("focus:launcher"), { release = true, locked = true })
+local launcher = hl.dsp.global("focus:launcher")
+
+hl.bind("SUPER + SUPER_L", launcher, { release = true })
 
 hl.bind("SUPER + P", hl.dsp.exec_cmd("hyprshot -m region -f $(date '+%Y-%m-%d_%H.%M.%S.png') -o ~/Screenshots"))
 
