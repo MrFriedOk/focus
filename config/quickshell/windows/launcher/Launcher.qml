@@ -5,6 +5,7 @@ import qs.data as D
 Rectangle {
     property real progress: D.Launcher.active ? 1 : 0
 
+    visible: false
     //visible: progress >= 1 ? true : false
     width: 600
     height: 500 * progress

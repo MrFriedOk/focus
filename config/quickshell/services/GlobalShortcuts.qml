@@ -19,7 +19,7 @@ Scope {
         appid: root.app
         name: "launcher"
         description: "bring up the launcher"
-        onPressed: D.Launcher.toggle()
+        onReleased: D.Launcher.toggle()
     }
 
 }
