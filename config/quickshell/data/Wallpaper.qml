@@ -8,6 +8,8 @@ import Quickshell.Io
 import Qt.labs.folderlistmodel
 
 Singleton {
+    //console.log(folder.rootFolder);
+
     id: root
 
     property bool active: false
@@ -18,7 +20,6 @@ Singleton {
 
     function toggle() {
         active = !active;
-        console.log(folder.rootFolder);
     }
 
     function change_wallpaper(name: string) : string {
@@ -47,8 +48,8 @@ Singleton {
             id: json
 
             property string wallpaperDir: root.home + "Wallpapers"
-            property string curWallpaper: wallpaperDir + ""
             property string wallpaperName: ""
+            property string curWallpaper: wallpaperDir + wallpaperName
         }
 
     }
