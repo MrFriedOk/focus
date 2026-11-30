@@ -13,7 +13,7 @@ Singleton {
     readonly property QtObject bar: QtObject {
         readonly property int size: 25
         readonly property int sink: 0
-        readonly property int gap: 7 //gap from bar to window edge
+        readonly property int gap: 7 //gap from bar to window edge, also frame size
         readonly property int float: 0 //margins of the bar
     }
     readonly property QtObject font: QtObject {
