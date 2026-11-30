@@ -28,6 +28,7 @@ LazyLoader {
 
             id: windowRoot
 
+            focus: false
             color: D.Theme.surface
             radius: D.General.radius
             opacity: root.progress
@@ -44,7 +45,7 @@ LazyLoader {
                 id: pathView
 
                 focus: true
-                pathItemCount: 2
+                pathItemCount: 3
                 interactive: true
                 Keys.onLeftPressed: decrementCurrentIndex()
                 Keys.onRightPressed: incrementCurrentIndex()
@@ -58,7 +59,7 @@ LazyLoader {
                 }
 
                 path: Path {
-                    startX: (pathView.width / 2) - 500
+                    startX: (pathView.width / 2) - 300
                     startY: pathView.height / 2
 
                     PathLine {
@@ -68,7 +69,7 @@ LazyLoader {
                     }
 
                     PathLine {
-                        x: (pathView.width / 2) + 500
+                        x: (pathView.width / 2) + 300
                         y: pathView.height / 2
                     }
 

@@ -1,8 +1,9 @@
+//import QtCore
+
 pragma Singleton
 import Quickshell
 import QtQuick
 import Qt.labs.folderlistmodel
-import QtCore
 
 Singleton {
     id: root
@@ -10,7 +11,7 @@ Singleton {
     property bool active: false
     property string curWallpaper: ""
     property alias folders: folder
-    property url home: StandardPaths.writableLocation(StandardPaths.HomeLocation)
+    property string home: Quickshell.env("HOME") //StandardPaths.writableLocation(StandardPaths.HomeLocation) a url, annoying
 
     function toggle() {
         active = !active;
@@ -20,7 +21,7 @@ Singleton {
         id: folder
 
         showDirs: false
-        rootFolder: StandardPaths.writableLocation(root.home + "Wallpapers")
+        rootFolder: root.home + "Wallpapers"
         nameFilters: ["*.png", "*.jpg"]
     }
 
