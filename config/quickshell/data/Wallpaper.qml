@@ -10,12 +10,14 @@ Singleton {
 
     function toggle() {
         active = !active;
+        console.log(folder);
     }
 
     FolderListModel {
         id: folder
 
-        folder: "~/Wallpapers"
+        showDirs: false
+        rootFolder: "~/Wallpapers"
     }
 
 }

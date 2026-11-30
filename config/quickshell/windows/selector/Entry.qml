@@ -2,7 +2,7 @@ import qs.data as D
 import Quickshell
 import QtQuick
 
-Row {
+Rectangle {
     //required property url icon
 
     id: root
@@ -12,6 +12,11 @@ Row {
 
     Image {
         source: root.fileUrl
+
+        anchors {
+            fill: parent
+        }
+
     }
 
 }
