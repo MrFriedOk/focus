@@ -11,7 +11,7 @@ Singleton {
     id: root
 
     property bool active: false
-    property string curWallpaper: ""
+    property alias curWallpaper: json.curWallpaper
     property alias folders: folder
     property alias path: json.wallpaperDir
     property string home: Quickshell.env("HOME") + "/" //StandardPaths.writableLocation(StandardPaths.HomeLocation) a url, annoying
@@ -21,12 +21,17 @@ Singleton {
         console.log(folder.rootFolder);
     }
 
+    function change_wallpaper(name: string) : string {
+        //if (curWallpaper + name)
+        json.wallpaperName = string;
+    }
+
     FolderListModel {
         id: folder
 
         showDirs: false
         folder: "file://" + root.path
-        rootFolder: folder
+        //rootFolder: folder.folder
         nameFilters: ["*.png", "*.jpg", ".jpeg", ".webp", ".bmp"]
     }
 
@@ -42,6 +47,8 @@ Singleton {
             id: json
 
             property string wallpaperDir: root.home + "Wallpapers"
+            property string curWallpaper: wallpaperDir + ""
+            property string wallpaperName: ""
         }
 
     }
