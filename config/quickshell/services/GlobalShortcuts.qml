@@ -15,4 +15,11 @@ Scope {
         onPressed: D.Lock.lock()
     }
 
+    GlobalShortcut {
+        appid: root.app
+        name: "launcher"
+        description: "bring up the launcher"
+        onPressed: D.Launcher.toggle()
+    }
+
 }
