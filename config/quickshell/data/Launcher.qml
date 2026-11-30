@@ -1,7 +1,7 @@
 pragma Singleton
 import Quickshell
 import QtQuick
-import qs.data
+import qs.data as D
 
 Singleton {
     property bool active: true

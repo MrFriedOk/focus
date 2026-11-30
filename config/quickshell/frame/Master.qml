@@ -6,6 +6,7 @@ import "."
 import "bar" as B
 import qs.modules as M
 import qs.common as C
+import "../windows/launcher" as L
 
 Scope {
     PanelWindow {
@@ -48,6 +49,9 @@ Scope {
                 bottomMargin: D.General.bar.gap
             }
 
+        }
+
+        L.Launcher {
         }
 
         mask: Region {
