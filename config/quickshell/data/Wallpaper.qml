@@ -5,19 +5,29 @@ import Quickshell
 import QtQuick
 import Qt.labs.folderlistmodel
 import Quickshell.Io
+import Qt.labs.folderlistmodel
 
 Singleton {
+    //console.log(root.path);
+
     id: root
 
     property bool active: false
     property string curWallpaper: ""
-    //property alias folders: folder
+    property alias folders: folder
     property alias path: json.wallpaperDir
     property string home: Quickshell.env("HOME") + "/" //StandardPaths.writableLocation(StandardPaths.HomeLocation) a url, annoying
 
     function toggle() {
         active = !active;
-        console.log(root.path);
+    }
+
+    FolderListModel {
+        id: folder
+
+        showDirs: false
+        rootFolder: "file//" + root.path
+        nameFilters: ["*.png", "*.jpg"]
     }
 
     FileView {

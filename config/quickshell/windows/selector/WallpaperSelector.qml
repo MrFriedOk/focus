@@ -6,20 +6,13 @@ import "."
 import Qt.labs.folderlistmodel
 
 LazyLoader {
+    //active: progress === 0 ? true : false
+
     id: root
 
     property real progress: D.Wallpaper.active ? 1 : 0
 
     active: true
-
-    FolderListModel {
-        id: folder
-
-        showDirs: false
-        rootFolder: D.Wallpaper.path
-        nameFilters: ["*.png", "*.jpg"]
-    }
-    //active: progress === 0 ? true : false
 
     PanelWindow {
         visible: root.progress == 1
@@ -58,7 +51,7 @@ LazyLoader {
                 interactive: false
                 Keys.onLeftPressed: decrementCurrentIndex()
                 Keys.onRightPressed: incrementCurrentIndex()
-                model: folder
+                model: D.Wallpaper.folder
 
                 anchors {
                     fill: parent
