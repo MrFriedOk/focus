@@ -18,6 +18,7 @@ Singleton {
 
         showDirs: false
         rootFolder: "~/Wallpapers"
+        nameFilters: ["*.png", "*.jpg"]
     }
 
 }

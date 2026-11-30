@@ -39,6 +39,7 @@ LazyLoader {
 
             PathView {
                 //required property url icon
+                //startY: 100
 
                 model: D.Wallpaper.folders
 
@@ -51,20 +52,8 @@ LazyLoader {
 
                 path: Path {
                     startX: 120
-                    startY: 100
 
                     PathQuad {
-                        x: 120
-                        y: 25
-                        controlX: 260
-                        controlY: 75
-                    }
-
-                    PathQuad {
-                        x: 120
-                        y: 100
-                        controlX: -20
-                        controlY: 75
                     }
 
                 }

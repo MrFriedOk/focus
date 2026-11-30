@@ -5,15 +5,19 @@ import QtQuick
 Rectangle {
     id: delegateRoot
 
-    required property string fileName
-    required property url fileUrl
+    //required property string fileName
+    //required property url fileUrl
     required property var modelData
 
-    width: 1
+    width: 888
+    height: 500
 
+    //width: 1
     anchors {
-        top: parent.top
-        bottom: parent.bottom
+        //    top: parent.top
+        //    bottom: parent.bottom
+        //horizontalCenter: parent.horizontalCenter
+        verticalCenter: parent.verticalCenter
     }
 
     Image {
