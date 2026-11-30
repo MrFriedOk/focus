@@ -2,16 +2,16 @@ import qs.data as D
 import Quickshell
 import QtQuick
 
-Component {
+Row {
+    //required property url icon
+
     id: root
 
-    Row {
-        required property url icon
+    required property string fileName
+    required property url fileUrl
 
-        Image {
-            source: root.icon
-        }
-
+    Image {
+        source: root.fileUrl
     }
 
 }

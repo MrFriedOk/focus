@@ -4,13 +4,16 @@ import qs.data as D
 import "."
 
 LazyLoader {
+    //active: progress === 0 ? true : false
+
     id: root
 
     property real progress: D.Wallpaper.active ? 1 : 0
 
-    active: progress === 0 ? true : false
+    active: true
 
     PanelWindow {
+        visible: root.progress == 1
         color: "transparent"
 
         anchors {
