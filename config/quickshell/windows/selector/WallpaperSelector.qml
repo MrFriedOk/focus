@@ -51,7 +51,7 @@ LazyLoader {
                 interactive: false
                 Keys.onLeftPressed: decrementCurrentIndex()
                 Keys.onRightPressed: incrementCurrentIndex()
-                model: D.Wallpaper.folder
+                model: D.Wallpaper.folders
 
                 anchors {
                     fill: parent

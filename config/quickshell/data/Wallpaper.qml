@@ -8,8 +8,6 @@ import Quickshell.Io
 import Qt.labs.folderlistmodel
 
 Singleton {
-    //console.log(root.path);
-
     id: root
 
     property bool active: false
@@ -20,14 +18,16 @@ Singleton {
 
     function toggle() {
         active = !active;
+        console.log(folder.rootFolder);
     }
 
     FolderListModel {
         id: folder
 
         showDirs: false
-        rootFolder: "file//" + root.path
-        nameFilters: ["*.png", "*.jpg"]
+        folder: "file://" + root.path
+        rootFolder: folder
+        nameFilters: ["*.png", "*.jpg", ".jpeg", ".webp", ".bmp"]
     }
 
     FileView {
