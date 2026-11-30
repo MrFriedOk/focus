@@ -10,7 +10,7 @@ Singleton {
     property bool active: false
     property string curWallpaper: ""
     property alias folders: folder
-    property url home: StandardPaths.HomeLocation
+    property url home: StandardPaths.writableLocation(StandardPaths.HomeLocation)
 
     function toggle() {
         active = !active;
@@ -20,7 +20,7 @@ Singleton {
         id: folder
 
         showDirs: false
-        rootFolder: root.home + "Wallapapers"
+        rootFolder: StandardPaths.writableLocation(root.home + "Wallpapers")
         nameFilters: ["*.png", "*.jpg"]
     }
 
