@@ -4,6 +4,7 @@ pragma Singleton
 import Quickshell
 import QtQuick
 import Qt.labs.folderlistmodel
+import Quickshell.Io
 
 Singleton {
     id: root
@@ -23,6 +24,17 @@ Singleton {
         showDirs: false
         rootFolder: root.home + "Wallpapers"
         nameFilters: ["*.png", "*.jpg"]
+    }
+
+    FileView {
+        path: Quickshell.shellPath("data/config.json")
+        watchChanges: true
+        onFileChanged: reload()
+        onAdapterUpdated: writeAdapter()
+
+        JsonAdapter {
+        }
+
     }
 
 }
