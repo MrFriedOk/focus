@@ -4,7 +4,7 @@ import QtQuick
 import qs.data as D
 
 Singleton {
-    property bool active: true
+    property bool active: false
 
     function toggle() {
         active = !active;

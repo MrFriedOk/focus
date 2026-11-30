@@ -6,8 +6,7 @@ Rectangle {
     property real progress: D.Launcher.active ? 1 : 0
 
     width: 600
-    height: 500
-    x: (-width)
+    height: 500 * progress
 
     anchors {
         bottom: parent.bottom

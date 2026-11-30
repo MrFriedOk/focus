@@ -6,7 +6,7 @@ import Quickshell.Hyprland
 Scope {
     id: root
 
-    property string app: "focus"
+    readonly property string app: "focus"
 
     GlobalShortcut {
         appid: root.app
