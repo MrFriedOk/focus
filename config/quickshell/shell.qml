@@ -4,6 +4,7 @@ import Quickshell.Wayland
 import "frame" as F
 import "services" as S
 import "windows" as W
+import "windows/selector" as S
 
 ShellRoot {
     S.Lock {
@@ -32,6 +33,9 @@ ShellRoot {
     //bg only for shellscreen
 
     W.Background {
+    }
+
+    S.WallpaperSelector {
     }
 
 }
