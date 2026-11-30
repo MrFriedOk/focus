@@ -3,15 +3,21 @@ import Quickshell
 import QtQuick
 
 Rectangle {
-    //required property url icon
-
-    id: root
+    id: delegateRoot
 
     required property string fileName
     required property url fileUrl
+    required property var modelData
+
+    width: 1
+
+    anchors {
+        top: parent.top
+        bottom: parent.bottom
+    }
 
     Image {
-        source: root.fileUrl
+        source: delegateRoot.modelData.fileUrl //delegateRoot.fileUrl
 
         anchors {
             fill: parent

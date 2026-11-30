@@ -28,14 +28,18 @@ LazyLoader {
 
             id: windowRoot
 
-            color: "black"
+            color: D.Theme.surface
+            radius: D.General.radius
             opacity: root.progress
+            scale: root.progress
 
             anchors {
                 fill: parent
             }
 
             PathView {
+                //required property url icon
+
                 model: D.Wallpaper.folders
 
                 anchors {
@@ -43,6 +47,26 @@ LazyLoader {
                 }
 
                 delegate: Entry {
+                }
+
+                path: Path {
+                    startX: 120
+                    startY: 100
+
+                    PathQuad {
+                        x: 120
+                        y: 25
+                        controlX: 260
+                        controlY: 75
+                    }
+
+                    PathQuad {
+                        x: 120
+                        y: 100
+                        controlX: -20
+                        controlY: 75
+                    }
+
                 }
 
             }
