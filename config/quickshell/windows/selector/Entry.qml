@@ -11,19 +11,23 @@ Rectangle {
 
     width: 888
     height: 500
-
     //width: 1
+    color: D.Theme.surfaceOn
+
     anchors {
+        //centerIn: parent
         //    top: parent.top
         //    bottom: parent.bottom
         //horizontalCenter: parent.horizontalCenter
-        verticalCenter: parent.verticalCenter
+        //verticalCenter: parent.verticalCenter
+
     }
 
     Image {
         source: delegateRoot.modelData.fileUrl //delegateRoot.fileUrl
 
         anchors {
+            margins: 5
             fill: parent
         }
 

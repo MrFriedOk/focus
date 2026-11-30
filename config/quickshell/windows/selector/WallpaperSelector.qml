@@ -41,6 +41,9 @@ LazyLoader {
                 //required property url icon
                 //startY: 100
 
+                id: pathView
+
+                pathItemCount: 3
                 model: D.Wallpaper.folders
 
                 anchors {
@@ -51,9 +54,18 @@ LazyLoader {
                 }
 
                 path: Path {
-                    startX: 120
+                    startX: (pathView.width / 2) - 100
+                    startY: pathView.height / 2
 
-                    PathQuad {
+                    PathLine {
+                        //the middle
+                        x: (pathView.width / 2)
+                        y: pathView.height / 2
+                    }
+
+                    PathLine {
+                        x: (pathView.width / 2) + 100
+                        y: pathView.height / 2
                     }
 
                 }
