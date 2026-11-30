@@ -22,4 +22,11 @@ Scope {
         onReleased: D.Launcher.toggle()
     }
 
+    GlobalShortcut {
+        appid: root.app
+        name: "wallpaper"
+        description: "select wallpaper"
+        onPressed: D.Wallpaper.toggle()
+    }
+
 }

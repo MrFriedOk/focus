@@ -10,6 +10,9 @@ hl.bind("SUPER + E", hl.dsp.exec_cmd(fileExp))
 hl.bind("SUPER + T", hl.dsp.exec_cmd(term))
 
 local launcher = hl.dsp.global("focus:launcher")
+local wallpaper = hl.dsp.global("focus:wallpaper")
+
+hl.bind("SUPER + W", wallpaper)
 
 hl.bind("SUPER + SUPER_L", launcher, { release = true })
 
