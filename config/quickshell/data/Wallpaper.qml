@@ -10,7 +10,6 @@ Singleton {
 
     function toggle() {
         active = !active;
-        console.log(folder);
     }
 
     FolderListModel {

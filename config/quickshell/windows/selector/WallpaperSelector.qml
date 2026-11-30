@@ -43,7 +43,11 @@ LazyLoader {
 
                 id: pathView
 
-                pathItemCount: 3
+                focus: true
+                pathItemCount: 2
+                interactive: true
+                Keys.onLeftPressed: decrementCurrentIndex()
+                Keys.onRightPressed: incrementCurrentIndex()
                 model: D.Wallpaper.folders
 
                 anchors {
@@ -54,7 +58,7 @@ LazyLoader {
                 }
 
                 path: Path {
-                    startX: (pathView.width / 2) - 100
+                    startX: (pathView.width / 2) - 500
                     startY: pathView.height / 2
 
                     PathLine {
@@ -64,7 +68,7 @@ LazyLoader {
                     }
 
                     PathLine {
-                        x: (pathView.width / 2) + 100
+                        x: (pathView.width / 2) + 500
                         y: pathView.height / 2
                     }
 
