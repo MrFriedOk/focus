@@ -11,28 +11,27 @@ Singleton {
 
     property bool active: false
     property string curWallpaper: ""
-    property alias folders: folder
-    property string home: Quickshell.env("HOME") //StandardPaths.writableLocation(StandardPaths.HomeLocation) a url, annoying
+    //property alias folders: folder
+    property alias path: json.wallpaperDir
+    property string home: Quickshell.env("HOME") + "/" //StandardPaths.writableLocation(StandardPaths.HomeLocation) a url, annoying
 
     function toggle() {
         active = !active;
-    }
-
-    FolderListModel {
-        id: folder
-
-        showDirs: false
-        rootFolder: root.home + "Wallpapers"
-        nameFilters: ["*.png", "*.jpg"]
+        console.log(root.path);
     }
 
     FileView {
+        id: fileView
+
         path: Quickshell.shellPath("data/config.json")
         watchChanges: true
         onFileChanged: reload()
         onAdapterUpdated: writeAdapter()
 
         JsonAdapter {
+            id: json
+
+            property string wallpaperDir: root.home + "Wallpapers"
         }
 
     }

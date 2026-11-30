@@ -1,16 +1,25 @@
+//pragma ComponentBehavior: Bound
 import Quickshell
 import QtQuick
 import qs.data as D
 import "."
+import Qt.labs.folderlistmodel
 
 LazyLoader {
-    //active: progress === 0 ? true : false
-
     id: root
 
     property real progress: D.Wallpaper.active ? 1 : 0
 
     active: true
+
+    FolderListModel {
+        id: folder
+
+        showDirs: false
+        rootFolder: D.Wallpaper.path
+        nameFilters: ["*.png", "*.jpg"]
+    }
+    //active: progress === 0 ? true : false
 
     PanelWindow {
         visible: root.progress == 1
@@ -46,10 +55,10 @@ LazyLoader {
 
                 focus: true
                 pathItemCount: 3
-                interactive: true
+                interactive: false
                 Keys.onLeftPressed: decrementCurrentIndex()
                 Keys.onRightPressed: incrementCurrentIndex()
-                model: D.Wallpaper.folders
+                model: folder
 
                 anchors {
                     fill: parent
