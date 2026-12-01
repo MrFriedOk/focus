@@ -56,6 +56,7 @@ LazyLoader {
                 Keys.onRightPressed: incrementCurrentIndex()
                 Keys.onEnterPressed: {
                     const path = model.get(currentIndex, "path");
+                    console.log(path);
                     D.Wallpaper.change_wallpaper(path);
                 }
                 model: D.Wallpaper.folders
