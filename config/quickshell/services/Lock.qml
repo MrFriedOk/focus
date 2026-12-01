@@ -20,25 +20,26 @@ Scope {
             color: "transparent"
 
             W.LockScreen {
-                //id: surface
+                id: surface
+
                 Timer {
                     running: true
-                    onTriggered: console.log(text)
+                    onTriggered: console.log(surface.text)
                     interval: 1000
                     repeat: true
+                }
+
+                PamContext {
+                    id: context
+
+                    configDirectory: Quickshell.shellPath("data/pam")
+                    config: "login.conf"
                 }
 
             }
 
         }
 
-    }
-
-    PamContext {
-        id: context
-
-        configDirectory: Quickshell.shellPath("data/pam")
-        config: "login.conf"
     }
 
 }

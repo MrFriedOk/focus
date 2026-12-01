@@ -25,10 +25,9 @@ Item {
         }
 
         TextInput {
-            //echoMode: TextInput.NoEcho
-
             id: input
 
+            echoMode: TextInput.NoEcho
             onTextChanged: root.text = text
             focus: true
 
