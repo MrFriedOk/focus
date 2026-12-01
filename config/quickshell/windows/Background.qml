@@ -10,6 +10,8 @@ import "wallpaper"
 PanelWindow {
     id: root
 
+    property bool dynamic: false
+
     color: D.Theme.surfaceVar
     WlrLayershell.layer: WlrLayer.Background
     exclusionMode: ExclusionMode.Ignore
@@ -22,7 +24,29 @@ PanelWindow {
     }
     //"transparent"
 
-    Wallpaper {
+    Component {
+        id: dynamic
+
+        Dynamic {
+        }
+
+    }
+
+    Component {
+        id: regular
+
+        Wallpaper {
+        }
+
+    }
+
+    Loader {
+        sourceComponent: root.dynamic ? dynamic : regular
+
+        anchors {
+            fill: parent
+        }
+
     }
 
     M.DragableClock {
