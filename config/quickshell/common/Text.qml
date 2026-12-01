@@ -3,34 +3,47 @@ import qs.data as D
 
 Text {
     id: root
-    color: D.Theme.surfaceOn
 
     property bool animate: true
 
+    color: D.Theme.surfaceOn
+
+    font {
+        family: D.Font.family
+    }
+
     Behavior on text {
         enabled: root.animate
-        SequentialAnimation {
 
+        SequentialAnimation {
             NumberAnimation {
                 target: root
                 property: "opacity"
                 duration: D.General.anim.durLong
                 to: 0
             }
-            PropertyAction {}
+
+            PropertyAction {
+            }
+
             NumberAnimation {
                 target: root
                 property: "opacity"
                 duration: D.General.anim.durLong
                 to: 1
             }
+
         }
+
     }
 
     Behavior on color {
         enabled: root.animate
+
         ColorAnimation {
             duration: D.General.anim.dur
         }
+
     }
+
 }

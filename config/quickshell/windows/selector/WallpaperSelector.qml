@@ -61,8 +61,30 @@ LazyLoader {
                 }
 
                 path: Path {
-                    startX: (pathView.width / 2) - 300
+                    //maybe the middle now
+                    startX: (pathView.width / 2)
                     startY: pathView.height / 2
+
+                    PathAttribute {
+                        name: "scale"
+                        value: 1
+                    }
+
+                    PathAttribute {
+                        name: "opacity"
+                        value: 1
+                    }
+
+                    PathAttribute {
+                        name: "z"
+                        value: 1
+                    }
+
+                    PathLine {
+                        //the middle(?)
+                        x: (pathView.width / 2) - 300
+                        y: pathView.height / 2
+                    }
 
                     PathAttribute {
                         name: "scale"
@@ -71,7 +93,7 @@ LazyLoader {
 
                     PathAttribute {
                         name: "opacity"
-                        value: 0.5
+                        value: 1
                     }
 
                     PathAttribute {
@@ -80,28 +102,7 @@ LazyLoader {
                     }
 
                     PathLine {
-                        //the middle
                         x: (pathView.width / 2)
-                        y: pathView.height / 2
-                    }
-
-                    PathAttribute {
-                        name: "scale"
-                        value: 1
-                    }
-
-                    PathAttribute {
-                        name: "opacity"
-                        value: 1
-                    }
-
-                    PathAttribute {
-                        name: "z"
-                        value: 1
-                    }
-
-                    PathLine {
-                        x: (pathView.width / 2) + 300
                         y: pathView.height / 2
                     }
 

@@ -1,6 +1,7 @@
 import qs.data as D
 import Quickshell
 import QtQuick
+import qs.common as C
 
 Rectangle {
     id: delegateRoot
@@ -36,6 +37,18 @@ Rectangle {
             topMargin: 5
             rightMargin: 5
             leftMargin: 5
+        }
+
+    }
+
+    C.Text {
+        color: PathView.isCurrentItem ? D.Theme.primary : D.Theme.surfaceVarOn
+        text: delegateRoot.modelData.fileName
+
+        anchors {
+            bottom: parent.bottom
+            left: parent.left
+            right: parent.right
         }
 
     }
