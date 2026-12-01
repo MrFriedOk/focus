@@ -28,11 +28,12 @@ Singleton {
     readonly property color primaryContainerOn: md3.onPrimaryContaine
     readonly property color secondaryContainerOn: md3.onSecondaryContainer
     readonly property color tertiaryContainerOn: md3.onTertiaryContainer
+    readonly property color errorContainer: md3.errorContainer
+    readonly property color errorContainerOn: md3.onErrorContainer
 
-    Timer {
-        interval: 1000
-        running: true
-        onTriggered: console.log(root.md3)
+    function alpha(col: color, a: real) : color {
+        let new_col = (col.r, col.g, col.b, a);
+        return Qt.rgba(new_col);
     }
 
     FileView {
