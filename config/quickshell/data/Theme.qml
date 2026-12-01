@@ -7,10 +7,9 @@ Singleton {
     id: root
 
     property bool dark: true
-    property var data: JSON.parse("json/redMd3.json")
+    property var data: JSON.parse(file.text)
     property var md3: data.md3Roles
-    //readonly property string path: Quickshell.shellPath("data/json/md3Palette.json")
-    //readonly property color surface: dark ? "#1C1B1F" : "#FFFBFE"
+    readonly property color surface: md3.surface
     readonly property color outline: md3.outline
     readonly property color primary: md3.primary
     readonly property color secondary: md3.onPrimary
@@ -22,4 +21,19 @@ Singleton {
     readonly property color tertiaryOn: md3.onTertiary
     readonly property color surfaceOn: md3.onSurface
     readonly property color primaryOn: md3.onPrimary
+
+    Timer {
+        interval: 1000
+        running: true
+        onTriggered: console.log(root.md3)
+    }
+
+    FileView {
+        id: file
+
+        path: Quickshell.shellPath("path/json/redMd3.json")
+        blockLoading: true
+    }
+    //readonly property string path: Quickshell.shellPath("data/json/md3Palette.json")
+
 }
