@@ -4,27 +4,48 @@ import qs.data as D
 import QtQuick.Shapes
 import "."
 
-Item {
-    property real progress: D.Launcher.active ? 1 : 0
-
-    //visible: false
-    //visible: progress >= 1 ? true : false
+PanelWindow {
+    focusable: true
+    visible: container.progress != 0
+    color: "transparent"
     width: 800
-    height: 500 * progress
+    height: 500
+    exclusionMode: ExclusionMode.Ignore
 
     anchors {
-        bottom: parent.bottom
-        bottomMargin: D.General.bar.gap
-        horizontalCenter: parent.horizontalCenter
+        bottom: true
     }
 
-    Prompt {
+    margins {
+        bottom: D.General.bar.gap
     }
 
-    Behavior on progress {
-        NumberAnimation {
-            duration: D.General.anim.durShort
-            easing: Easing.InOutQuad
+    Item {
+        //visible: false
+        //visible: progress >= 1 ? true : false
+
+        id: container
+
+        property real progress: D.Launcher.active ? 1 : 0
+
+        height: parent.height * progress
+
+        anchors {
+            bottom: parent.bottom
+            bottomMargin: D.General.bar.gap
+            left: parent.left
+            right: parent.right
+        }
+
+        Prompt {
+        }
+
+        Behavior on progress {
+            NumberAnimation {
+                duration: D.General.anim.durShort
+                easing: Easing.InOutQuad
+            }
+
         }
 
     }

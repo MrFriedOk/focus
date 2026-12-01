@@ -23,7 +23,7 @@ Rectangle {
             top: parent.top
             left: parent.left
             right: parent.right
-            margins: 10
+            margins: 20
         }
 
         C.TextInput {
