@@ -25,7 +25,7 @@ Singleton {
     readonly property color primaryContainer: md3.primaryContainer
     readonly property color secondaryContainer: md3.secondaryContainer
     readonly property color tertiaryContainer: md3.tertiaryContainer
-    readonly property color primaryContainerOn: md3.onPrimaryContaine
+    readonly property color primaryContainerOn: md3.onPrimaryContainer
     readonly property color secondaryContainerOn: md3.onSecondaryContainer
     readonly property color tertiaryContainerOn: md3.onTertiaryContainer
     readonly property color errorContainer: md3.errorContainer

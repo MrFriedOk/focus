@@ -5,9 +5,14 @@ import qs.data as D
 import qs.modules as M
 import qs.frame as F
 import "dynamic"
+import "wallpaper"
 
 PanelWindow {
     id: root
+
+    color: D.Theme.surfaceVar
+    WlrLayershell.layer: WlrLayer.Background
+    exclusionMode: ExclusionMode.Ignore
 
     anchors {
         top: true
@@ -15,11 +20,12 @@ PanelWindow {
         left: true
         right: true
     }
-    color: D.Theme.surface //"transparent"
-    WlrLayershell.layer: WlrLayer.Background
-    exclusionMode: ExclusionMode.Ignore
+    //"transparent"
 
-    Dynamic {}
+    Wallpaper {
+    }
 
-    M.DragableClock {}
+    M.DragableClock {
+    }
+
 }
