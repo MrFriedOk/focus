@@ -5,16 +5,30 @@ import qs.data as D
 import Quickshell.Services.Pam
 
 Item {
+    property string text: ""
+
     anchors {
         fill: parent
     }
 
     Rectangle {
-        width: 200
-        height: 25
+        width: 350
+        height: 45
+        y: 800
+        radius: D.General.radius
+        color: D.Theme.primary
 
         anchors {
             horizontalCenter: parent.horizontalCenter
+        }
+
+        TextInput {
+            echoMode: TextInput.NoEcho
+
+            anchors {
+                fill: parent
+            }
+
         }
 
     }
