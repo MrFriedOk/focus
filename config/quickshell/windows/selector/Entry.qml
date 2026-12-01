@@ -16,7 +16,7 @@ Rectangle {
     scale: PathView.scale
     //opacity: PathView.opacity
     z: PathView.z
-    color: PathView.isCurrentItem ? D.Theme.surfaceOn : D.Theme.surfaceVar
+    color: PathView.isCurrentItem ? D.Theme.surfaceVar : D.Theme.primary
 
     anchors {
         //centerIn: parent
@@ -42,8 +42,9 @@ Rectangle {
     }
 
     C.Text {
-        color: PathView.isCurrentItem ? D.Theme.primary : D.Theme.surfaceVarOn
+        color: PathView.isCurrentItem ? D.Theme.surfaceVarOn : D.Theme.primaryOn
         text: delegateRoot.modelData.fileName
+        horizontalAlignment: Text.AlignHCenter
 
         anchors {
             bottom: parent.bottom

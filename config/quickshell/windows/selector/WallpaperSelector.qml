@@ -4,6 +4,7 @@ import QtQuick
 import qs.data as D
 import "."
 import Qt.labs.folderlistmodel
+import Quickshell.Wayland
 
 LazyLoader {
     //active: progress === 0 ? true : false
@@ -15,6 +16,8 @@ LazyLoader {
     active: true
 
     PanelWindow {
+        focusable: true
+        //WlrLayershell.keyboardFocus: WlrKeyboardFocus.onDemand
         visible: root.progress == 1
         color: "transparent"
 
