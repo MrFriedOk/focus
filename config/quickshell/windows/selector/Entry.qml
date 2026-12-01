@@ -12,7 +12,10 @@ Rectangle {
     width: 888
     height: 500
     //width: 1
-    color: D.Theme.surfaceOn
+    scale: PathView.scale
+    //opacity: PathView.opacity
+    z: PathView.z
+    color: PathView.isCurrentItem ? D.Theme.surfaceOn : D.Theme.surfaceVar
 
     anchors {
         //centerIn: parent
@@ -27,8 +30,12 @@ Rectangle {
         source: delegateRoot.modelData.fileUrl //delegateRoot.fileUrl
 
         anchors {
-            margins: 5
+            //margins: 5
             fill: parent
+            bottomMargin: 20
+            topMargin: 5
+            rightMargin: 5
+            leftMargin: 5
         }
 
     }
