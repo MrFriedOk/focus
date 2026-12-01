@@ -5,19 +5,21 @@ import Quickshell.Io
 
 Singleton {
     id: root
-    property bool dark: true
-    readonly property string path: Quickshell.shellPath("data/json/md3Palette.json")
-    readonly property color surface: dark ? "#1C1B1F" : "#FFFBFE"
-    readonly property color outline: "#938F99"
-    readonly property color primary: "#252525"
-    readonly property color secondary: "#252525"
-    readonly property color tertiary: "#252525"
-    readonly property color surfaceVar: dark ? "#49454F" : "#E7E0EC"
-    readonly property color error: "#B00020"
 
-    readonly property color surfaceVarOn: dark ? "#CAC4D0" : "#49454F"
-    readonly property color secondaryOn: "#FFFFFF"
-    readonly property color tertiaryOn: "#FFFFFF"
-    readonly property color surfaceOn: dark ? "#E6E1E5" : "#1C1B1F"
-    readonly property color primaryOn: "#FFFFFF"
+    property bool dark: true
+    property var data: JSON.parse("json/redMd3.json")
+    property var md3: data.md3Roles
+    //readonly property string path: Quickshell.shellPath("data/json/md3Palette.json")
+    //readonly property color surface: dark ? "#1C1B1F" : "#FFFBFE"
+    readonly property color outline: md3.outline
+    readonly property color primary: md3.primary
+    readonly property color secondary: md3.onPrimary
+    readonly property color tertiary: md3.tertiary
+    readonly property color surfaceVar: md3.surfaceVariant
+    readonly property color error: md3.error
+    readonly property color surfaceVarOn: md3.onSurfaceVariant
+    readonly property color secondaryOn: md3.onSecondary
+    readonly property color tertiaryOn: md3.onTertiary
+    readonly property color surfaceOn: md3.onSurface
+    readonly property color primaryOn: md3.onPrimary
 }

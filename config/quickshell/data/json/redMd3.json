@@ -1,0 +1,99 @@
+{
+  "shades": {
+    "50": {
+      "hex": "#f5f0f0",
+      "rgb": "rgb(245, 240, 240)",
+      "hsl": "hsl(4, 18%, 95%)"
+    },
+    "100": {
+      "hex": "#ece0df",
+      "rgb": "rgb(236, 224, 223)",
+      "hsl": "hsl(4, 27%, 90%)"
+    },
+    "200": {
+      "hex": "#e3b8b5",
+      "rgb": "rgb(227, 184, 181)",
+      "hsl": "hsl(4, 45%, 80%)"
+    },
+    "300": {
+      "hex": "#e28983",
+      "rgb": "rgb(226, 137, 131)",
+      "hsl": "hsl(4, 63%, 70%)"
+    },
+    "400": {
+      "hex": "#e7564b",
+      "rgb": "rgb(231, 86, 75)",
+      "hsl": "hsl(4, 76%, 60%)"
+    },
+    "500": {
+      "hex": "#f44336",
+      "rgb": "rgb(244, 67, 54)",
+      "hsl": "hsl(4, 90%, 58%)"
+    },
+    "600": {
+      "hex": "#d01706",
+      "rgb": "rgb(208, 23, 6)",
+      "hsl": "hsl(5, 94%, 42%)"
+    },
+    "700": {
+      "hex": "#b11301",
+      "rgb": "rgb(177, 19, 1)",
+      "hsl": "hsl(6, 99%, 35%)"
+    },
+    "800": {
+      "hex": "#8e1201",
+      "rgb": "rgb(142, 18, 1)",
+      "hsl": "hsl(7, 99%, 28%)"
+    },
+    "900": {
+      "hex": "#590e03",
+      "rgb": "rgb(89, 14, 3)",
+      "hsl": "hsl(8, 94%, 18%)"
+    },
+    "A100": {
+      "hex": "#ffa9a3",
+      "rgb": "rgb(255, 169, 163)",
+      "hsl": "hsl(4, 100%, 82%)"
+    },
+    "A200": {
+      "hex": "#ff594d",
+      "rgb": "rgb(255, 89, 77)",
+      "hsl": "hsl(4, 100%, 65%)"
+    },
+    "A400": {
+      "hex": "#ff1100",
+      "rgb": "rgb(255, 17, 0)",
+      "hsl": "hsl(4, 100%, 50%)"
+    },
+    "A700": {
+      "hex": "#cc0e00",
+      "rgb": "rgb(204, 14, 0)",
+      "hsl": "hsl(4, 100%, 40%)"
+    }
+  },
+  "md3Roles": {
+    "primary": "#f44336",
+    "onPrimary": "#ffffff",
+    "primaryContainer": "#ece0df",
+    "onPrimaryContainer": "#590e03",
+    "secondary": "#36e7f4",
+    "onSecondary": "#000000",
+    "secondaryContainer": "#dffbfd",
+    "onSecondaryContainer": "#066a71",
+    "tertiary": "#36f443",
+    "onTertiary": "#000000",
+    "tertiaryContainer": "#dffde1",
+    "onTertiaryContainer": "#06710e",
+    "error": "#B00020",
+    "onError": "#FFFFFF",
+    "errorContainer": "#FDECEA",
+    "onErrorContainer": "#5F0016",
+    "surface": "#FFFBFE",
+    "onSurface": "#1C1B1F",
+    "surfaceVariant": "#E7E0EC",
+    "onSurfaceVariant": "#49454F",
+    "outline": "#79747E"
+  },
+  "secondary": "#36e7f4",
+  "tertiary": "#36f443"
+}
