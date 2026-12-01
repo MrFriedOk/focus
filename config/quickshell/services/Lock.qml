@@ -1,3 +1,4 @@
+//pragma ComponentBehavior: Bound
 import Quickshell.Wayland
 import Quickshell
 import QtQuick
@@ -6,9 +7,9 @@ import qs.windows as W
 import Quickshell.Services.Pam
 
 Scope {
-    id: root
+    //property alias text: lockScreen.text
 
-    property string text: ""
+    id: root
 
     WlSessionLock {
         id: lock
@@ -19,7 +20,14 @@ Scope {
             color: "transparent"
 
             W.LockScreen {
-                text: root.text
+                //id: surface
+                Timer {
+                    running: true
+                    onTriggered: console.log(text)
+                    interval: 1000
+                    repeat: true
+                }
+
             }
 
         }

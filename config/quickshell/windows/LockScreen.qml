@@ -5,6 +5,8 @@ import qs.data as D
 import Quickshell.Services.Pam
 
 Item {
+    id: root
+
     property string text: ""
 
     anchors {
@@ -23,7 +25,12 @@ Item {
         }
 
         TextInput {
-            echoMode: TextInput.NoEcho
+            //echoMode: TextInput.NoEcho
+
+            id: input
+
+            onTextChanged: root.text = text
+            focus: true
 
             anchors {
                 fill: parent
