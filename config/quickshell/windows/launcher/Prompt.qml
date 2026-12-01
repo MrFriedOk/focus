@@ -2,33 +2,48 @@ import Quickshell
 import QtQuick
 import qs.data as D
 import qs.common as C
+import Quickshell.Io
 
-Rectangle {
-    width: 400
-    radius: D.General.radius
-    color: D.Theme.secondaryContainerOn
+Scope {
+    id: root
 
-    anchors {
-        left: parent.left
-        top: parent.top
-        bottom: parent.bottom
+    property bool running: false
+
+    Process {
+        id: fuzzel
+
+        running: root.running
+        command: ["fuzzel"]
     }
 
     Rectangle {
-        height: 50
-        radius: parent.radius
-        color: D.Theme.secondaryContainer
+        width: 400
+        radius: D.General.radius
+        color: D.Theme.secondaryContainerOn
 
         anchors {
-            top: parent.top
             left: parent.left
-            right: parent.right
-            margins: 20
+            top: parent.top
+            bottom: parent.bottom
         }
 
-        C.TextInput {
+        Rectangle {
+            height: 50
+            radius: parent.radius
+            color: D.Theme.secondaryContainer
+
             anchors {
-                fill: parent
+                top: parent.top
+                left: parent.left
+                right: parent.right
+                margins: 20
+            }
+
+            C.TextInput {
+                anchors {
+                    fill: parent
+                }
+
             }
 
         }
