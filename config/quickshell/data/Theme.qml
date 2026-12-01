@@ -7,7 +7,7 @@ Singleton {
     id: root
 
     property bool dark: true
-    property var data: JSON.parse(file.text)
+    property var data: JSON.parse(file.text())
     property var md3: data.md3Roles
     readonly property color surface: md3.surface
     readonly property color outline: md3.outline
@@ -31,7 +31,7 @@ Singleton {
     FileView {
         id: file
 
-        path: Quickshell.shellPath("path/json/redMd3.json")
+        path: Quickshell.shellPath("data/json/redMd3.json")
         blockLoading: true
     }
     //readonly property string path: Quickshell.shellPath("data/json/md3Palette.json")
