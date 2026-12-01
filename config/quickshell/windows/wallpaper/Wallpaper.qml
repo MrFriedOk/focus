@@ -3,7 +3,7 @@ import Quickshell
 import QtQuick
 
 Image {
-    source: D.Wallpaper.path
+    source: D.Wallpaper.curWallpaper
 
     anchors {
         fill: parent

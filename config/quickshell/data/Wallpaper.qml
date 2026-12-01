@@ -39,7 +39,7 @@ Singleton {
     FileView {
         id: fileView
 
-        path: Quickshell.shellPath("data/config.json")
+        path: Quickshell.shellPath("data/json/wallpaper.json")
         watchChanges: true
         onFileChanged: reload()
         onAdapterUpdated: writeAdapter()
@@ -47,7 +47,7 @@ Singleton {
         JsonAdapter {
             id: json
 
-            property string wallpaperDir: root.home + "Wallpapers"
+            property string wallpaperDir: root.home + "Wallpapers/"
             property string wallpaperName: ""
             property string curWallpaper: wallpaperDir + wallpaperName
         }
