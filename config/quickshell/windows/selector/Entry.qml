@@ -28,6 +28,8 @@ Rectangle {
     }
 
     Image {
+        id: image
+
         source: delegateRoot.modelData.fileUrl //delegateRoot.fileUrl
 
         anchors {
@@ -48,8 +50,16 @@ Rectangle {
 
         anchors {
             bottom: parent.bottom
+            bottomMargin: image.anchors.topMargin / 2
             left: parent.left
             right: parent.right
+        }
+
+    }
+
+    Behavior on color {
+        ColorAnimation {
+            duration: D.General.anim.dur
         }
 
     }

@@ -9,7 +9,7 @@ Text {
     color: D.Theme.surfaceOn
 
     font {
-        family: D.Font.family
+        family: D.General.font.family
     }
 
     Behavior on text {

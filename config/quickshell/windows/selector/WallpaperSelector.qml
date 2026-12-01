@@ -105,7 +105,7 @@ LazyLoader {
                     }
 
                     PathLine {
-                        x: (pathView.width / 2)
+                        x: (pathView.width / 2) + 300
                         y: pathView.height / 2
                     }
 
