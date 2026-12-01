@@ -1,13 +1,15 @@
 import QtQuick
 import Quickshell
 import qs.data as D
+import QtQuick.Shapes
+import "."
 
-Rectangle {
+Item {
     property real progress: D.Launcher.active ? 1 : 0
 
-    visible: false
+    //visible: false
     //visible: progress >= 1 ? true : false
-    width: 600
+    width: 800
     height: 500 * progress
 
     anchors {
@@ -16,9 +18,12 @@ Rectangle {
         horizontalCenter: parent.horizontalCenter
     }
 
+    Prompt {
+    }
+
     Behavior on progress {
         NumberAnimation {
-            duration: D.General.anim.durLong
+            duration: D.General.anim.durShort
             easing: Easing.InOutQuad
         }
 
