@@ -28,7 +28,7 @@ Shape {
     ShapePath {
         id: path
 
-        fillColor: D.Theme.surfaceVar
+        fillColor: D.Theme.surface
         startX: root.gap + root.radius
         startY: root.height
         strokeWidth: -1

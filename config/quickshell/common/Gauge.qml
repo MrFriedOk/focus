@@ -11,7 +11,7 @@ Rectangle {
     property color highCol: D.Theme.primaryOn
     property color lowCol: D.Theme.surfaceOn
 
-    color: D.Theme.primary
+    color: D.Theme.outline
     radius: height * 2 //Math.max(height * 2, Math.min(width, height))
 
     SequentialText {
@@ -36,7 +36,7 @@ Rectangle {
 
         anchors {
             fill: parent
-            margins: 2
+            margins: 1
         }
 
         Rectangle {

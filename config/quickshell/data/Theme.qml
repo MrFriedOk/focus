@@ -32,8 +32,7 @@ Singleton {
     readonly property color errorContainerOn: md3.onErrorContainer
 
     function alpha(col: color, a: real) : color {
-        let new_col = (col.r, col.g, col.b, a);
-        return Qt.rgba(new_col);
+        return Qt.rgba(col.r, col.g, col.b, a);
     }
 
     FileView {

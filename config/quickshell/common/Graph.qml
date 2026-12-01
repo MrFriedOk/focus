@@ -24,7 +24,7 @@ Item {
         id: text
 
         text: "placeholder"
-        color: D.Theme.primary
+        color: D.Theme.surfaceOn
         verticalAlignment: Text.AlignVCenter
 
         anchors {
@@ -43,9 +43,9 @@ Item {
 
 				ShapePath {
 					id: pathG
-            strokeColor: D.Theme.primaryOn
-						strokeWidth: 2
-						fillColor: D.Theme.primaryOn
+            strokeColor: D.Theme.surfaceOn
+						strokeWidth: 1
+						fillColor: D.Theme.surfaceOn
 
 						PathPolyline {
 
@@ -75,8 +75,8 @@ Item {
 
             startX: 0
             startY: shapeX.height
-            strokeColor: D.Theme.primary
-            strokeWidth: 2
+            strokeColor: D.Theme.outline
+            strokeWidth: 1
 
             PathLine {
                 x: shapeX.width
@@ -100,8 +100,8 @@ Item {
 
             startX: 0
             startY: shapeY.height
-            strokeColor: D.Theme.primary
-            strokeWidth: 2
+            strokeColor: D.Theme.outline
+            strokeWidth: 1
 
             PathLine {
                 x: pathY.startX
