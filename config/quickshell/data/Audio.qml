@@ -13,8 +13,8 @@ Singleton {
 
 		readonly property var players: Mpris.players
 		readonly property MprisPlayer player: {
-			players.find(player => {
-				return player.playbackState === MprisPlaybackState.Playing;
+			players.values.find(player => {
+				return player.isPlaying;
 			}) ?? players[0] ?? null //fallbacks, first trying the first player (probably most applicable anyway), then sends null which is fine
 		}
     readonly property PwNode sink: Pipewire.defaultAudioSink
