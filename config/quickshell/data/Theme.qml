@@ -11,7 +11,7 @@ Singleton {
     readonly property var md3: data.md3Roles
     readonly property color surface: md3.surface
     readonly property color outline: md3.outline
-    readonly property color primary: (36,206,148) //dark ? parseCol(data.schemes.dark.primary) : parseCol(data.schemes.light.primary)
+    readonly property color primary: dark ? parseCol(data.schemes.dark.primary) : parseCol(data.schemes.light.primary)
     readonly property color secondary: data.secondary
     readonly property color tertiary: data.tertiary
     readonly property color surfaceVar: md3.surfaceVariant
@@ -35,8 +35,8 @@ Singleton {
         return Qt.rgba(col.r, col.g, col.b, a);
 			}
 
-			function parseCol(object: var): color {
-				return (object.red,object.green,object.blue)
+			function parseCol(object: var): string {
+				console.log(hex)
 			}
 
     FileView {
