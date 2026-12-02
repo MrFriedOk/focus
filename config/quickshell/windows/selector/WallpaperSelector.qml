@@ -12,6 +12,7 @@ LazyLoader {
     id: root
 
     property real progress: D.Wallpaper.active ? 1 : 0
+    readonly property var wallpapers: D.Wallpaper.folders
 
     active: true
 
@@ -59,7 +60,7 @@ LazyLoader {
                     console.log(path);
                     D.Wallpaper.change_wallpaper(path);
                 }
-                model: D.Wallpaper.folders
+                model: root.wallpapers
 
                 anchors {
                     fill: parent

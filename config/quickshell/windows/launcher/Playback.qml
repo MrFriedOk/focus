@@ -39,9 +39,12 @@ Rectangle {
 
     MultiEffect {
         source: image
+        brightness: 0.4
+        saturation: 0.2
         maskEnabled: true
-        maskThresholdMin: 0.5
-        maskSpreadAtMin: 1
+        blur: 1
+        blurEnabled: true
+        blurMax: 32
 
         anchors {
             fill: image

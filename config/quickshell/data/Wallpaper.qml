@@ -48,7 +48,7 @@ Singleton {
             id: json
 
             property string wallpaperDir: root.home + "Wallpapers/"
-            property string wallpaperName: ""
+            property string wallpaperName: "reimu8.jpg"
             property string curWallpaper: wallpaperDir + wallpaperName
         }
 
