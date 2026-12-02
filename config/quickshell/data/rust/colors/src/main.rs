@@ -7,9 +7,9 @@ use image::open;
 use serde_json::{Error, Serializer};
 
 #[derive(Parser, Debug)]
-#[command(version, about, long_about = None)]
+//#[command(version, about, long_about = None)]
 struct Args {
-    #[arg(short, long)]
+    //#[arg(short, long)]
     path: String,
 }
 
@@ -48,8 +48,8 @@ fn color(img: &String) -> Result<Color, image::ImageError> {
 
 fn main() -> Result<(), image::ImageError> {
     //let path = "/home/fried/Wallpapers/hideri.png".to_owned();   i'm gonna leak my wallpaper
-    let path = Args::parse();
-    let color = color(&path)?;
+    let args = Args::parse();
+    let color = color(&args.path)?;
     let hex = color.to_hex();
     println!("{}", hex);
     Ok(())
