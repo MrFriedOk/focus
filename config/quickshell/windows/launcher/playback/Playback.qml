@@ -5,15 +5,45 @@ import qs.data as D
 import qs.common as C
 import QtQuick.Effects
 import Quickshell.Widgets
+import "."
 
 ClippingRectangle {
     id: root
+
+    readonly property bool show: D.Audio.player.isPlaying
 
     height: 100
     radius: D.General.radius
     color: D.Theme.surface
 
+    Text {
+        visible: !root.show
+        text: "nothing playing"
+        z: 1
+
+        anchors {
+            centerIn: parent
+        }
+
+    }
+
+    Content {
+        visible: root.show
+        width: (root.width - (noBlurImageContainer.width * 2 - anchors.margins * 5))
+
+        anchors {
+            right: parent.right
+            top: parent.top
+            bottom: parent.bottom
+            margins: 10
+        }
+
+    }
+
     ClippingRectangle {
+        id: noBlurImageContainer
+
+        visible: root.show
         width: parent.height - anchors.margins * 2
         radius: D.General.radius
         color: D.Theme.surface
@@ -44,15 +74,6 @@ ClippingRectangle {
         right: parent.right
     }
 
-    C.Text {
-        text: D.Audio.player.trackTitle
-
-        anchors {
-            fill: parent
-        }
-
-    }
-
     Image {
         id: image
 
@@ -68,6 +89,7 @@ ClippingRectangle {
     MultiEffect {
         id: effectObject
 
+        visible: root.show
         source: image
         //       brightness: 0.4
         //     saturation: 0.2
