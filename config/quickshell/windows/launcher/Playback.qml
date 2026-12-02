@@ -3,6 +3,7 @@ import Quickshell
 //import Quickshell.Services.Mpris
 import qs.data as D
 import qs.common as C
+import QtQuick.Effects
 
 Rectangle {
     id: root
@@ -32,6 +33,25 @@ Rectangle {
 
         anchors {
             fill: parent
+        }
+
+    }
+
+    MultiEffect {
+        source: image
+        maskEnabled: true
+        maskThresholdMin: 0.5
+        maskSpreadAtMin: 1
+
+        anchors {
+            fill: image
+        }
+
+        maskSource: Rectangle {
+            width: image.width
+            height: image.height
+            radius: root.radius
+            color: "transparent"
         }
 
     }
