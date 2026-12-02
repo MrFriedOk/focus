@@ -2,14 +2,52 @@ import Quickshell
 import qs.data as D
 import QtQuick
 import qs.common as C
+import Quickshell.Services.Mpris
+import "."
 
 Rectangle {
+    id: root
+
+    required property MprisPlayer player
+
     color: D.Theme.alpha(D.Theme.surface, 0.9)
     radius: D.General.radius
     z: 1
 
     C.PlaybackText {
-        text: "eguhiiiiiwwweuhghewiguwhegiuwhweigu"
+        y: 5
+        text: root.player.trackTitle
+    }
+
+    C.PlaybackText {
+        y: 23
+        text: (root.player.trackArtist || "unkown artist") + " - " + (root.player.trackAlbum || "unkown album")
+
+        font {
+            pointSize: 8
+        }
+
+    }
+
+    Control {
+        anchors {
+            bottom: parent.bottom
+            left: parent.left
+            right: parent.right
+            margins: 5
+        }
+
+    }
+
+    Position {
+        anchors {
+            verticalCenter: parent.verticalCenter
+            verticalCenterOffset: 8
+            left: parent.left
+            right: parent.right
+            margins: 5
+        }
+
     }
 
 }

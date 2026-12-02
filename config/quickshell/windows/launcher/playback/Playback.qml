@@ -31,6 +31,7 @@ ClippingRectangle {
     }
 
     Content {
+        player: D.Audio.player
         visible: root.show
         width: (root.width - (noBlurImageContainer.width * 2 - anchors.margins * 5))
 
