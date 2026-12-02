@@ -33,6 +33,7 @@ impl Color {
         format!("#{:02X}{:02X}{:02X}", r, g, b)
     }
     fn to_rgb(&self) -> Rgb {
+        //my thing is rgb but it's not Rgb
         Rgb {
             red: self.0,
             green: self.1,
@@ -61,6 +62,6 @@ fn main() -> Result<(), image::ImageError> {
     let color = color(&args.path)?;
     let hex = color.to_hex();
     println!("{}", hex);
-    let theme = ThemeBuilder::with_source(color.to_rgb());
+    let theme = ThemeBuilder::with_source(color.to_rgb()).build();
     Ok(())
 }
