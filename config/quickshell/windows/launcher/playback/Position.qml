@@ -9,6 +9,10 @@ Rectangle {
     height: 10
 
     Shape {
+        anchors {
+            fill: parent
+        }
+
         ShapePath {
             startX: 0
             startY: Math.sin(startX)
