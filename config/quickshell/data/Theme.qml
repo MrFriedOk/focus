@@ -7,11 +7,11 @@ Singleton {
     id: root
 
     property bool dark: true
-    property var data: JSON.parse(file.text())
-    property var md3: data.md3Roles
+    readonly property var data: JSON.parse(file.text())
+    readonly property var md3: data.md3Roles
     readonly property color surface: md3.surface
     readonly property color outline: md3.outline
-    readonly property color primary: md3.primary
+    readonly property color primary: (36,206,148) //dark ? parseCol(data.schemes.dark.primary) : parseCol(data.schemes.light.primary)
     readonly property color secondary: data.secondary
     readonly property color tertiary: data.tertiary
     readonly property color surfaceVar: md3.surfaceVariant
@@ -33,12 +33,16 @@ Singleton {
 
     function alpha(col: color, a: real) : color {
         return Qt.rgba(col.r, col.g, col.b, a);
-    }
+			}
+
+			function parseCol(object: var): color {
+				return (object.red,object.green,object.blue)
+			}
 
     FileView {
         id: file
 
-        path: Quickshell.shellPath("data/json/blueMd3Dark.json")
+        path: Quickshell.shellPath("data/json/md3Generated.json")
         blockLoading: true
     }
     //readonly property string path: Quickshell.shellPath("data/json/md3Palette.json")
