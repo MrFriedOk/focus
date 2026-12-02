@@ -37,8 +37,7 @@ fn json() -> Result<(), Error> {
 }
 
 fn color(img: &String) -> Result<Color, image::ImageError> {
-    let path = Args::parse();
-    let image = open(path)?;
+    let image = open(img)?;
     let settings = Settings::default();
     let Some(color) = dominant_color(&image, &settings) else {
         panic!()
@@ -49,10 +48,7 @@ fn color(img: &String) -> Result<Color, image::ImageError> {
 
 fn main() -> Result<(), image::ImageError> {
     //let path = "/home/fried/Wallpapers/hideri.png".to_owned();   i'm gonna leak my wallpaper
-    let path = "";
-    if Path::new(&path).exists() {
-        println!("hi")
-    }
+    let path = Args::parse();
     let color = color(&path)?;
     let hex = color.to_hex();
     println!("{}", hex);
