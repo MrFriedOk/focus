@@ -47,7 +47,9 @@ impl Color {
 
 fn json(theme: Theme) -> Result<(), Error> {
     let json = to_string_pretty(&theme)?;
-    let path = PathBuf::from(current_dir() + "../../json/md3Generated.json");
+    let path = current_dir()
+        .expect("open working dir")
+        .join("../../json/md3Generated.json");
     let mut file = std::fs::OpenOptions::new()
         .create(true)
         .truncate(true)
