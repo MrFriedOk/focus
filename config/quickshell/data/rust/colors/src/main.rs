@@ -1,4 +1,4 @@
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use clap::Parser;
 
@@ -15,12 +15,6 @@ use serde_json::{Error, Serializer, to_string_pretty, to_vec_pretty};
 struct Args {
     //#[arg(short, long)]
     path: String,
-    mode: String,
-}
-
-enum Mode {
-    Dark,
-    Light,
 }
 
 struct Color(u8, u8, u8);
@@ -50,9 +44,12 @@ impl Color {
     }
 }
 
-fn json(theme: Theme, mode: Mode) -> Result<(), Error> {
+fn json(theme: Theme) -> Result<(), Error> {
     let json = to_string_pretty(&theme)?;
-    println!("{}", json);
+    let path = PathBuf::from("../../../json/md3Generated.json");
+
+    std::fs::write(&path, json).expect("write json to path");
+    println!("{:?}", path);
     Ok(())
 }
 
@@ -62,7 +59,6 @@ fn color(img: &String) -> Result<Color, image::ImageError> {
     let Some(color) = dominant_color(&image, &settings) else {
         panic!()
     };
-    println!("{:?}", color);
     Ok(Color::from_array(color))
 }
 
@@ -71,17 +67,8 @@ fn main() -> Result<(), image::ImageError> {
     let args = Args::parse();
     let color = color(&args.path)?;
     let hex = color.to_hex();
-    println!("{}", hex);
     let theme = ThemeBuilder::with_source(color.to_rgb()).build();
 
-    //tf is this, why am i doing this
-    let light = String::from("light");
-    let dark = String::from("dark");
-
-    let mode = match args.mode {
-        light => Mode::Light,
-        dark => Mode::Dark,
-    };
-    json(theme, mode).expect("serialize the theme");
+    json(theme).expect("serialize the theme");
     Ok(())
 }
