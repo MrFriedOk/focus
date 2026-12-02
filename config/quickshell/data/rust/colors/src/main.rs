@@ -4,7 +4,10 @@ use clap::Parser;
 
 use dominant_color_rs::{Settings, dominant_color};
 use image::open;
-use material_colors::{color::Rgb, theme::ThemeBuilder};
+use material_colors::{
+    color::Rgb,
+    theme::{Theme, ThemeBuilder},
+};
 use serde_json::{Error, Serializer};
 
 #[derive(Parser, Debug)]
@@ -13,6 +16,11 @@ struct Args {
     //#[arg(short, long)]
     path: String,
     mode: String,
+}
+
+enum Mode {
+    Dark,
+    Light,
 }
 
 struct Color(u8, u8, u8);
@@ -42,7 +50,7 @@ impl Color {
     }
 }
 
-fn json() -> Result<(), Error> {
+fn json(theme: Theme) -> Result<(), Error> {
     Ok(())
 }
 
@@ -63,5 +71,10 @@ fn main() -> Result<(), image::ImageError> {
     let hex = color.to_hex();
     println!("{}", hex);
     let theme = ThemeBuilder::with_source(color.to_rgb()).build();
+    let mode = match args.mode {
+        "light" => Mode::Light,
+        "dark" => Mode::Dark,
+    };
+    json(theme).expect("serialize the theme");
     Ok(())
 }
