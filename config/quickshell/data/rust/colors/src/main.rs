@@ -2,15 +2,22 @@ use dominant_color_rs::{Settings, dominant_color};
 use image::open;
 use serde_json::{Error, Serializer};
 
-struct Color(f32, f32, f32);
+struct Color(u8, u8, u8);
 
 impl Color {
     fn from_array(color: [f32; 3]) -> Self {
         Self {
-            0: color[0],
-            1: color[1],
-            2: color[2],
+            0: color[0] as u8,
+            1: color[1] as u8,
+            2: color[2] as u8,
         }
+    }
+    fn to_hex(self) -> String {
+        let r = self.0;
+        let g = self.1;
+        let b = self.2;
+
+        format!("#{:x}{:x}{:x}", r, g, b)
     }
 }
 
@@ -27,9 +34,10 @@ fn color(img: &String) -> Result<Color, image::ImageError> {
     Ok(Color::from_array(color))
 }
 
-fn main() -> std::io::Result<()> {
+fn main() -> Result<(), image::ImageError> {
     let path = "/home/fried/Wallpapers/reimu.png".to_owned();
-    let color = color(&path);
-    println!("{:?}", color);
+    let color = color(&path)?;
+    let hex = color.to_hex();
+    println!("{}", hex);
     Ok(())
 }
