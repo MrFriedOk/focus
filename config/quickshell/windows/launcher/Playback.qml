@@ -13,6 +13,20 @@ ClippingRectangle {
     radius: D.General.radius
     color: D.Theme.surface
 
+    ClippingRectangle {
+        width: parent.height - anchors.margins * 2
+        radius: D.General.radius
+        z: 1
+
+        anchors {
+            top: parent.top
+            left: parent.left
+            bottom: parent.bottom
+            margins: 10
+        }
+
+    }
+
     anchors {
         left: parent.left
         right: parent.right
@@ -46,8 +60,8 @@ ClippingRectangle {
         //       brightness: 0.4
         //     saturation: 0.2
         //   maskEnabled: true
-        blur: 1.5
-        colorization: 0.7
+        blur: 1.3
+        colorization: 0.6
         colorizationColor: D.Theme.surface
         blurEnabled: true
         blurMax: 28
