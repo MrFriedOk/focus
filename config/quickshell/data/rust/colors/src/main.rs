@@ -8,7 +8,7 @@ use material_colors::{
     color::Rgb,
     theme::{Theme, ThemeBuilder},
 };
-use serde_json::{Error, Serializer};
+use serde_json::{Error, Serializer, to_string_pretty, to_vec_pretty};
 
 #[derive(Parser, Debug)]
 //#[command(version, about, long_about = None)]
@@ -50,7 +50,9 @@ impl Color {
     }
 }
 
-fn json(theme: Theme) -> Result<(), Error> {
+fn json(theme: Theme, mode: Mode) -> Result<(), Error> {
+    let json = to_string_pretty(&theme)?;
+    println!("{}", json);
     Ok(())
 }
 
@@ -71,10 +73,15 @@ fn main() -> Result<(), image::ImageError> {
     let hex = color.to_hex();
     println!("{}", hex);
     let theme = ThemeBuilder::with_source(color.to_rgb()).build();
+
+    //tf is this, why am i doing this
+    let light = String::from("light");
+    let dark = String::from("dark");
+
     let mode = match args.mode {
-        "light" => Mode::Light,
-        "dark" => Mode::Dark,
+        light => Mode::Light,
+        dark => Mode::Dark,
     };
-    json(theme).expect("serialize the theme");
+    json(theme, mode).expect("serialize the theme");
     Ok(())
 }
