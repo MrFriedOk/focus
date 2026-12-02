@@ -5,6 +5,8 @@ import qs.data as D
 import qs.common as C
 
 Rectangle {
+    id: root
+
     height: 100
     radius: D.General.radius
     color: D.Theme.surface
@@ -24,7 +26,9 @@ Rectangle {
     }
 
     Image {
-        source: D.Audio.player.albumArtUrl
+        id: image
+
+        source: D.Audio.player.trackArtUrl
 
         anchors {
             fill: parent
