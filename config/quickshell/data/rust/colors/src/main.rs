@@ -1,3 +1,5 @@
+use std::path::Path;
+
 use dominant_color_rs::{Settings, dominant_color};
 use image::open;
 use serde_json::{Error, Serializer};
@@ -17,7 +19,7 @@ impl Color {
         let g = self.1;
         let b = self.2;
 
-        format!("#{:x}{:x}{:x}", r, g, b)
+        format!("#{:02X}{:02X}{:02X}", r, g, b)
     }
 }
 
@@ -36,6 +38,9 @@ fn color(img: &String) -> Result<Color, image::ImageError> {
 
 fn main() -> Result<(), image::ImageError> {
     let path = "/home/fried/Wallpapers/reimu.png".to_owned();
+    if Path::new(&path).exists() {
+        println!("hi")
+    }
     let color = color(&path)?;
     let hex = color.to_hex();
     println!("{}", hex);
