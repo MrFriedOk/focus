@@ -4,8 +4,9 @@ import Quickshell
 import qs.data as D
 import qs.common as C
 import QtQuick.Effects
+import Quickshell.Widgets
 
-Rectangle {
+ClippingRectangle {
     id: root
 
     height: 100
@@ -27,6 +28,8 @@ Rectangle {
     }
 
     Image {
+        //visible: false
+
         id: image
 
         source: D.Audio.player.trackArtUrl
@@ -38,23 +41,18 @@ Rectangle {
     }
 
     MultiEffect {
+        id: effectObject
+
         source: image
-        brightness: 0.4
-        saturation: 0.2
-        maskEnabled: true
+        //       brightness: 0.4
+        //     saturation: 0.2
+        //   maskEnabled: true
         blur: 1
         blurEnabled: true
         blurMax: 32
 
         anchors {
             fill: image
-        }
-
-        maskSource: Rectangle {
-            width: image.width
-            height: image.height
-            radius: root.radius
-            color: "transparent"
         }
 
     }
