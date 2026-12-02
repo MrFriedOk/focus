@@ -1,4 +1,5 @@
 use clap::Parser;
+use std::env::current_dir;
 use std::io::Write;
 use std::path::{Path, PathBuf};
 
@@ -46,12 +47,10 @@ impl Color {
 
 fn json(theme: Theme) -> Result<(), Error> {
     let json = to_string_pretty(&theme)?;
-    let path = PathBuf::from("../../../json/md3Generated.json");
-
+    let path = PathBuf::from(current_dir() + "../../json/md3Generated.json");
     let mut file = std::fs::OpenOptions::new()
         .create(true)
         .truncate(true)
-        .read(true)
         .write(true)
         .open(path)
         .expect("create file");
