@@ -11,6 +11,17 @@ Singleton {
 
     id: root
 
+		readonly property var players: Mpris.players
+		readonly property var player: {
+			for (const p of root.players) {
+				if (p.isPlaying) {
+					return p
+				}
+				else {
+					return
+				}
+			}
+		}
     readonly property PwNode sink: Pipewire.defaultAudioSink
     property real vol: sink?.audio?.volume ?? 0 //fallbacks n stuff (well not really, me)
 

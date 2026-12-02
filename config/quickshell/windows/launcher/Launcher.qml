@@ -37,7 +37,36 @@ PanelWindow {
             right: parent.right
         }
 
-        Prompt {
+        Row {
+            Prompt {
+            }
+
+            anchors {
+                fill: parent
+                margins: D.General.radius
+            }
+
+            Column {
+                width: 300
+
+                anchors {
+                    top: parent.top
+                    bottom: parent.bottom
+                }
+
+                Playback {
+                }
+
+            }
+
+            Column {
+                anchors {
+                    top: parent.top
+                    bottom: parent.bottom
+                }
+
+            }
+
         }
 
         Behavior on progress {
