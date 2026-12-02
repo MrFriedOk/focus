@@ -16,12 +16,15 @@ ClippingRectangle {
     radius: D.General.radius
     color: D.Theme.surface
 
-    Text {
+    C.Text {
         visible: !root.show
-        text: "nothing playing"
+        text: "nothing playing?"
         z: 1
+        horizontalAlignment: Text.AlignHCenter
+        verticalAlignment: Text.AlignVCenter
 
         anchors {
+            fill: parent
             centerIn: parent
         }
 
