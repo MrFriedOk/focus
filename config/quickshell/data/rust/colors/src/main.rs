@@ -1,6 +1,6 @@
-use std::path::{Path, PathBuf};
-
 use clap::Parser;
+use std::io::Write;
+use std::path::{Path, PathBuf};
 
 use dominant_color_rs::{Settings, dominant_color};
 use image::open;
@@ -48,8 +48,15 @@ fn json(theme: Theme) -> Result<(), Error> {
     let json = to_string_pretty(&theme)?;
     let path = PathBuf::from("../../../json/md3Generated.json");
 
-    std::fs::write(&path, json).expect("write json to path");
-    println!("{:?}", path);
+    let mut file = std::fs::OpenOptions::new()
+        .create(true)
+        .truncate(true)
+        .read(true)
+        .write(true)
+        .open(path)
+        .expect("create file");
+
+    writeln!(file, "{}", json).expect("write json to path");
     Ok(())
 }
 
