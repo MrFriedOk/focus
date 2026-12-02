@@ -28,10 +28,9 @@ ClippingRectangle {
     }
 
     Image {
-        //visible: false
-
         id: image
 
+        visible: false
         source: D.Audio.player.trackArtUrl
 
         anchors {
@@ -47,9 +46,11 @@ ClippingRectangle {
         //       brightness: 0.4
         //     saturation: 0.2
         //   maskEnabled: true
-        blur: 1
+        blur: 1.5
+        colorization: 0.7
+        colorizationColor: D.Theme.surface
         blurEnabled: true
-        blurMax: 32
+        blurMax: 28
 
         anchors {
             fill: image
