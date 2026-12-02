@@ -2,7 +2,7 @@ import QtQuick
 import Quickshell
 import qs.data as D
 import QtQuick.Shapes
-import "."
+import "./playback"
 
 PanelWindow {
     focusable: true

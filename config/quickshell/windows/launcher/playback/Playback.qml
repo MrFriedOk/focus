@@ -16,6 +16,7 @@ ClippingRectangle {
     ClippingRectangle {
         width: parent.height - anchors.margins * 2
         radius: D.General.radius
+        color: D.Theme.surface
         z: 1
 
         anchors {
@@ -23,6 +24,17 @@ ClippingRectangle {
             left: parent.left
             bottom: parent.bottom
             margins: 10
+        }
+
+        Image {
+            id: noBlurImage
+
+            source: image.source
+
+            anchors {
+                fill: parent
+            }
+
         }
 
     }
