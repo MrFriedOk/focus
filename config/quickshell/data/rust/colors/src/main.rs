@@ -4,6 +4,7 @@ use clap::Parser;
 
 use dominant_color_rs::{Settings, dominant_color};
 use image::open;
+use material_colors::{color::Rgb, theme::ThemeBuilder};
 use serde_json::{Error, Serializer};
 
 #[derive(Parser, Debug)]
@@ -11,6 +12,7 @@ use serde_json::{Error, Serializer};
 struct Args {
     //#[arg(short, long)]
     path: String,
+    mode: String,
 }
 
 struct Color(u8, u8, u8);
@@ -23,12 +25,19 @@ impl Color {
             2: (color[2] * 255.) as u8,
         }
     }
-    fn to_hex(self) -> String {
+    fn to_hex(&self) -> String {
         let r = self.0;
         let g = self.1;
         let b = self.2;
 
         format!("#{:02X}{:02X}{:02X}", r, g, b)
+    }
+    fn to_rgb(&self) -> Rgb {
+        Rgb {
+            red: self.0,
+            green: self.1,
+            blue: self.2,
+        }
     }
 }
 
@@ -52,5 +61,6 @@ fn main() -> Result<(), image::ImageError> {
     let color = color(&args.path)?;
     let hex = color.to_hex();
     println!("{}", hex);
+    let theme = ThemeBuilder::with_source(color.to_rgb());
     Ok(())
 }
