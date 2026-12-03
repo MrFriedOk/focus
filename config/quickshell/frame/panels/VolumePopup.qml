@@ -3,35 +3,72 @@ import QtQuick
 import qs.data as D
 import qs.common as C
 import QtQuick.Shapes
+import Quickshell.Widgets
 
 Shape {
-    width: 50
-    height: 100
+    id: root
+
+    width: 75
+    height: 700
 
     anchors {
-        left: parent.left
+        right: parent.right
         verticalCenter: parent.verticalCenter
+    }
+
+    ClippingRectangle {
+        id: gauge
+
+        color: D.Theme.surfaceContainerLow
+        radius: height / 2
+
+        anchors {
+            fill: parent
+            margins: 20
+        }
+
+        Rectangle {
+            id: indicator
+
+            height: parent.height * (D.Audio.vol)
+            color: D.Theme.surfaceOn
+
+            anchors {
+                bottom: parent.bottom
+                left: parent.left
+                right: parent.right
+            }
+
+            Behavior on height {
+                NumberAnimation {
+                    duration: D.General.anim.dur + 20
+                }
+
+            }
+
+        }
+
     }
 
     ShapePath {
         startX: 0
         startY: 0
         strokeWidth: -1
-        fillColor: "white" //D.Theme.surface
+        fillColor: D.Theme.surface
 
         PathLine {
-            x: 50
+            x: root.width
             y: 0
         }
 
         PathLine {
-            x: 50
-            y: 100
+            x: root.width
+            y: root.height
         }
 
         PathLine {
             x: 0
-            y: 100
+            y: root.height
         }
 
     }

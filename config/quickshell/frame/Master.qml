@@ -55,6 +55,9 @@ Scope {
         }
 
         P.VolumePopup {
+            anchors {
+            }
+
         }
 
         mask: Region {
