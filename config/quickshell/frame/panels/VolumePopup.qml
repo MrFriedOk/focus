@@ -8,12 +8,21 @@ import Quickshell.Widgets
 Shape {
     id: root
 
-    property bool show: D.Audio.volChanged
+    property bool show: false
     property real progress: show ? 1 : 0
 
-    visible: (progress > 0) ? true : false
+    //visible: (progress > 0) ? true : false
+    scale: progress
     width: 75
     height: 700
+
+    Connections {
+        function onVolChanged() {
+            root.show = true;
+        }
+
+        target: D.Audio
+    }
 
     Timer {
         interval: 1250
@@ -79,6 +88,13 @@ Shape {
         PathLine {
             x: 0
             y: root.height
+        }
+
+    }
+
+    Behavior on progress {
+        NumberAnimation {
+            duration: D.General.anim.dur
         }
 
     }
