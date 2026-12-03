@@ -15,10 +15,6 @@ Item {
     implicitWidth: side ? thick : length
     implicitHeight: side ? length : thick
 
-    Rectangle {
-        anchors.fill: parent
-    }
-
     anchors {
         verticalCenter: side ? parent.verticalCenter : false
         //verticalCenterOffset: root.gap
@@ -41,7 +37,9 @@ Item {
             strokeWidth: -1
             fillColor: D.Theme.surfaceVar
 
-            PathLine {
+            PathArc {
+                radiusX: path.r
+                radiusY: path.r
                 y: (root.thick - root.gap) + root.gap
                 x: 0 - path.r
             }
@@ -51,7 +49,9 @@ Item {
                 x: root.length + path.r
             }
 
-            PathLine {
+            PathArc {
+                radiusX: path.r
+                radiusY: path.r
                 y: root.gap
                 x: root.length //+ path.r
             }
