@@ -8,10 +8,10 @@ Rectangle {
 
     property real progress: 0
     property alias text: text.text
-    property color highCol: D.Theme.primaryOn
+    property color highCol: D.Theme.surfaceOn
     property color lowCol: D.Theme.surfaceOn
 
-    color: D.Theme.outline
+    color: D.Theme.surfaceOn
     radius: height * 2 //Math.max(height * 2, Math.min(width, height))
 
     SequentialText {

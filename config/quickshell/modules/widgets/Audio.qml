@@ -4,6 +4,9 @@ import QtQuick
 import Quickshell
 
 C.Gauge {
+    //highCol: D.Theme.primary
+    //lowCol: D.Theme.secondary
+
     id: root
 
     readonly property real volume: D.Audio.vol
@@ -12,8 +15,6 @@ C.Gauge {
     progress: volume.toFixed(2)
     //D.Audio.vol.toFixed(2)
     width: 100
-    highCol: D.Theme.primary
-    lowCol: D.Theme.secondary
 
     anchors {
         top: parent.top

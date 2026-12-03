@@ -13,20 +13,20 @@ text: curText
 
     width: 100
     progress: D.Upower.progress
-    lowCol: {
-        if (progress > 0.6)
-            return D.Theme.tertiary;
-
-        if (progress < 0.3)
-            return D.Theme.error;
-    }
-    highCol: {
-        if (progress > 0.6)
-            return D.Theme.secondary;
-
-        if (progress < 0.3)
-            return D.Theme.error;
-    }
+//    lowCol: {
+//        if (progress > 0.6)
+//            return D.Theme.tertiary;
+//
+//        if (progress < 0.3)
+//           return D.Theme.error;
+ //   }
+//    highCol: {
+//        if (progress > 0.6)
+//            return D.Theme.secondary;
+//
+//        if (progress < 0.3)
+//            return D.Theme.error;
+//    }
 
 
 
