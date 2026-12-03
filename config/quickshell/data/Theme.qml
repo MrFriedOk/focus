@@ -36,7 +36,7 @@ Singleton {
 			}
 
 			function parseCol(object: var): color {
-				return Qt.rgba(object.r,object.g,object.b,1.);
+				return Qt.rgba(object.red,object.green,object.blue,1.);
 			}
 
     FileView {
