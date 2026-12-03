@@ -10,7 +10,7 @@ Singleton {
 		readonly property var data: JSON.parse(file.text())
 		readonly property var lightO: data.schemes.light
 		readonly property var darkO: data.schemes.dark
-    readonly property var md3: data.md3Roles
+    //readonly property var md3: data.md3Roles
     readonly property color surface: dark ? parseCol(data.schemes.dark.surface) : parseCol(data.schemes.light.surface)
     readonly property color outline: dark ? parseCol(data.schemes.dark.outline) : parseCol(data.schemes.light.outline)
     readonly property color primary: dark ? parseCol(data.schemes.dark.primary) : parseCol(data.schemes.light.primary)
@@ -23,15 +23,15 @@ Singleton {
     readonly property color tertiaryOn: dark ? parseCol(darkO.on_tertiary) : parseCol(lightO.on_tertiary)
     readonly property color surfaceOn: dark ? parseCol(darkO.on_surface) : parseCol(lightO.on_surface)
     readonly property color primaryOn: dark ? parseCol(darkO.on_primary) : parseCol(lightO.on_primary)
-    readonly property color errorOn: md3.onError
-    readonly property color primaryContainer: md3.primaryContainer
-    readonly property color secondaryContainer: md3.secondaryContainer
-    readonly property color tertiaryContainer: md3.tertiaryContainer
-    readonly property color primaryContainerOn: md3.onPrimaryContainer
-    readonly property color secondaryContainerOn: md3.onSecondaryContainer
-    readonly property color tertiaryContainerOn: md3.onTertiaryContainer
-    readonly property color errorContainer: md3.errorContainer
-    readonly property color errorContainerOn: md3.onErrorContainer
+    readonly property color errorOn: dark ? parseCol(darkO.on_error) : parseCol(lightO.on_error)
+    readonly property color primaryContainer: dark ? parseCol(darkO.primary_container) : parseCol(lightO.primary_container)
+    readonly property color secondaryContainer: dark ? parseCol(darkO.secondary_container) : parseCol(lightO.secondary_container)
+    readonly property color tertiaryContainer: dark ? parseCol(darkO.tertiary_container) : parseCol(lightO.tertiary_container)
+    readonly property color primaryContainerOn: dark ? parseCol(darkO.on_primary_container) : parseCol(lightO.on_primary_containe)
+		readonly property color secondaryContainerOn: dark ? parseCol(darkO.on_secondary_container) : parseCol(lightO.on_secondary_container)
+    readonly property color tertiaryContainerOn: dark ? parseCol(darkO.on_tertiary_container) : parseCol(lightO.on_tertiary_container)
+    readonly property color errorContainer: dark ? parseCol(darkO.error_container) : parseCol(lightO.error_container)
+    readonly property color errorContainerOn: dark ? parseCol(darkO.on_error_container) : parseCol(lightO.on_error_container)
 
     function alpha(col: color, a: real) : color {
         return Qt.rgba(col.r, col.g, col.b, a);
