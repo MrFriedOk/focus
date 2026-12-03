@@ -42,7 +42,6 @@ ClippingRectangle {
             //fill gradient
             //radius: parent.radius
             width: parent.width * root.progress
-            x: -1
             color: D.Theme.surfaceOn
 
             anchors {

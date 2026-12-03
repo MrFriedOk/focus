@@ -13,7 +13,6 @@ C.Gauge {
 
     text: "vol " + (Math.round(volume.toFixed(2) * 100)) + "%"
     progress: volume.toFixed(2)
-    //D.Audio.vol.toFixed(2)
     width: 100
 
     anchors {
