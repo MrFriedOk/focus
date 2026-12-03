@@ -35,14 +35,16 @@ Shape {
     }
 
     anchors {
+        //leftMargin: root.gap
+
         right: parent.right
         verticalCenter: parent.verticalCenter
-        leftMargin: root.gap
     }
 
     Rectangle {
         color: D.Theme.surfaceContainerHigh
         radius: gauge.radius
+        scale: root.progress
 
         anchors {
             fill: parent
@@ -52,7 +54,6 @@ Shape {
         ClippingRectangle {
             id: gauge
 
-            scale: root.progress
             color: D.Theme.surfaceContainerLow
             radius: height / 2
 
@@ -65,7 +66,7 @@ Shape {
                 id: indicator
 
                 height: parent.height * (D.Audio.vol)
-                color: D.Theme.surfaceOn
+                color: D.Theme.tertiary
 
                 anchors {
                     bottom: parent.bottom
@@ -87,14 +88,26 @@ Shape {
     }
 
     ShapePath {
-        startX: 0
+        id: path
+
+        readonly property real r: D.General.radius
+
+        startX: 0 + root.gap
         startY: 0
         strokeWidth: -1
         fillColor: "white" //D.Theme.surface
 
         PathLine {
-            x: root.width - root.gap
+            x: (root.width - root.gap) - path.r
             y: 0
+        }
+
+        PathArc {
+            y: -path.r
+            x: (root.width - root.gap) + path.r
+            radiusX: path.r
+            radiusY: path.r
+            direction: PathArc.Counterclockwise
         }
 
         PathLine {
@@ -103,7 +116,7 @@ Shape {
         }
 
         PathLine {
-            x: 0
+            x: 0 + root.gap
             y: root.height
         }
 
