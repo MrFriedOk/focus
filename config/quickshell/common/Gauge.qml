@@ -11,7 +11,8 @@ Rectangle {
     property color highCol: D.Theme.surfaceOn
     property color lowCol: D.Theme.surfaceOn
 
-    color: D.Theme.surfaceOn
+    color: D.Theme.surfaceContainerLow
+    clip: true
     radius: height * 2 //Math.max(height * 2, Math.min(width, height))
 
     SequentialText {
@@ -30,9 +31,9 @@ Rectangle {
     Rectangle {
         //empty status
 
-        clip: true
+        //clip: true
         radius: parent.radius
-        color: D.Theme.surface
+        color: D.Theme.surfaceContainerLow
 
         anchors {
             fill: parent
@@ -41,7 +42,7 @@ Rectangle {
 
         Rectangle {
             //fill gradient
-            radius: parent.radius
+            //radius: parent.radius
             width: parent.width * root.progress
 
             anchors {
