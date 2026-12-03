@@ -10,11 +10,11 @@ Singleton {
     readonly property var data: JSON.parse(file.text())
     readonly property var md3: data.md3Roles
     readonly property color surface: dark ? parseCol(data.schemes.dark.surface) : parseCol(data.schemes.light.surface)
-    readonly property color outline: md3.outline
+    readonly property color outline: dark ? parseCol(data.schemes.dark.outline) : parseCol(data.schemes.light.outline)
     readonly property color primary: dark ? parseCol(data.schemes.dark.primary) : parseCol(data.schemes.light.primary)
-    readonly property color secondary: data.secondary
-    readonly property color tertiary: data.tertiary
-    readonly property color surfaceVar: md3.surfaceVariant
+    readonly property color secondary: dark ? parseCol(data.schemes.dark.secondary) : parseCol(data.schemes.light.secondary)
+    readonly property color tertiary: dark ? parseCol(data.schemes.dark.tertiary) : parseCol(data.schemes.light.tertiary)
+    readonly property color surfaceVar: dark ? parseCol(data.schemes.dark.surface_variant) : parseCol(data.schemes.light.surface_variant)
     readonly property color error: md3.error
     readonly property color surfaceVarOn: md3.onSurfaceVariant
     readonly property color secondaryOn: md3.onSecondary
@@ -36,7 +36,7 @@ Singleton {
 			}
 
 			function parseCol(object: var): color {
-				console.log(object.red,object.green,object.blue);
+				//console.log(object.red,object.green,object.blue);
 				return Qt.rgba(object.red/255,object.green/255,object.blue/255);
 			}
 
