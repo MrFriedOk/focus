@@ -6,7 +6,7 @@ import qs.data as D
 C.Gauge {
 	visible: D.Upower.isBat
 	id: root
-	property list<string> texts: ["bat: " + (D.Upower.progress.toFixed(2) * 100) + "%"]
+	property list<string> texts: ["bat: " + (D.Upower.progress * 100).toFixed(0) + "%"]
 	property string curText: texts[0]
 text: curText
 	
