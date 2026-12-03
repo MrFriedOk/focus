@@ -2,8 +2,9 @@ import QtQuick
 import Quickshell
 import qs.data as D
 import "."
+import Quickshell.Widgets
 
-Rectangle {
+ClippingRectangle {
     id: root
 
     property real progress: 0
@@ -11,7 +12,7 @@ Rectangle {
     property color highCol: D.Theme.surfaceOn
     property color lowCol: D.Theme.surfaceOn
 
-    color: D.Theme.surfaceContainerLow
+    color: D.Theme.surfaceContainer
     clip: true
     radius: height * 2 //Math.max(height * 2, Math.min(width, height))
 
@@ -33,7 +34,7 @@ Rectangle {
 
         //clip: true
         radius: parent.radius
-        color: D.Theme.surfaceContainerLow
+        color: D.Theme.surfaceContainer
 
         anchors {
             fill: parent
@@ -44,6 +45,7 @@ Rectangle {
             //fill gradient
             //radius: parent.radius
             width: parent.width * root.progress
+            x: -1
 
             anchors {
                 top: parent.top

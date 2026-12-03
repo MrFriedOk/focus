@@ -33,6 +33,7 @@ Singleton {
     readonly property color errorContainer: dark ? parseCol(darkO.error_container) : parseCol(lightO.error_container)
 		readonly property color errorContainerOn: dark ? parseCol(darkO.on_error_container) : parseCol(lightO.on_error_container)
 		readonly property color surfaceContainerLow: dark ? parseCol(darkO.surface_container_low) : parseCol(lightO.surface_container_low)
+		readonly property color surfaceContainer: dark ? parseCol(darkO.surface_container) : parseCol(lightO.surface_container)
 
     function alpha(col: color, a: real) : color {
         return Qt.rgba(col.r, col.g, col.b, a);
