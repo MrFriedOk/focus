@@ -7,7 +7,9 @@ Singleton {
     id: root
 
     property bool dark: true
-    readonly property var data: JSON.parse(file.text())
+		readonly property var data: JSON.parse(file.text())
+		readonly property var lightO: data.schemes.light
+		readonly property var darkO: data.schemes.dark
     readonly property var md3: data.md3Roles
     readonly property color surface: dark ? parseCol(data.schemes.dark.surface) : parseCol(data.schemes.light.surface)
     readonly property color outline: dark ? parseCol(data.schemes.dark.outline) : parseCol(data.schemes.light.outline)
@@ -15,12 +17,12 @@ Singleton {
     readonly property color secondary: dark ? parseCol(data.schemes.dark.secondary) : parseCol(data.schemes.light.secondary)
     readonly property color tertiary: dark ? parseCol(data.schemes.dark.tertiary) : parseCol(data.schemes.light.tertiary)
     readonly property color surfaceVar: dark ? parseCol(data.schemes.dark.surface_variant) : parseCol(data.schemes.light.surface_variant)
-    readonly property color error: md3.error
-    readonly property color surfaceVarOn: md3.onSurfaceVariant
-    readonly property color secondaryOn: md3.onSecondary
-    readonly property color tertiaryOn: md3.onTertiary
-    readonly property color surfaceOn: md3.onSurface
-    readonly property color primaryOn: md3.onPrimary
+    readonly property color error: dark ? parseCol(darkO.error) : parseCol(lightO.error)
+    readonly property color surfaceVarOn: dark ? parseCol(darkO.on_surface_variant) : parseCol(lightO.on_surface_variant)
+    readonly property color secondaryOn: dark ? parseCol(darkO.on_secondary) : parseCol(lightO.on_secondary)
+    readonly property color tertiaryOn: dark ? parseCol(darkO.on_tertiary) : parseCol(lightO.on_tertiary)
+    readonly property color surfaceOn: dark ? parseCol(darkO.on_surface) : parseCol(lightO.on_surface)
+    readonly property color primaryOn: dark ? parseCol(darkO.on_primary) : parseCol(lightO.on_primary)
     readonly property color errorOn: md3.onError
     readonly property color primaryContainer: md3.primaryContainer
     readonly property color secondaryContainer: md3.secondaryContainer
