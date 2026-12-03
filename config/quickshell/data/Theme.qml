@@ -36,6 +36,8 @@ Singleton {
 			}
 
 			function parseCol(object: var): string {
+				const ints = new Uint8Array([object.r,object.g,object.b]);
+				const hex = "#" + ints.map((x) => x.toString(16).padStart(2,"0")).join(""); //join is to join new values with noting, makes a hex
 				console.log(hex)
 			}
 
