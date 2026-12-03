@@ -38,6 +38,14 @@ Item {
             fillColor: D.Theme.surfaceVar
 
             PathArc {
+                y: 0
+                x: 0
+                radiusY: path.r
+                radiusX: path.r
+                direction: PathArc.Counterclockwise
+            }
+
+            PathArc {
                 radiusX: path.r
                 radiusY: root.thick
                 y: (root.thick)
