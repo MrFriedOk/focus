@@ -38,7 +38,6 @@ ClippingRectangle {
 
         anchors {
             fill: parent
-            margins: 1
         }
 
         Rectangle {
