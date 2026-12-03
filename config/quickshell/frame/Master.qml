@@ -54,6 +54,9 @@ Scope {
         L.Launcher {
         }
 
+        P.VolumePopup {
+        }
+
         mask: Region {
             Region {
                 item: bar
