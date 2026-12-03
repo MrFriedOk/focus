@@ -9,7 +9,7 @@ Singleton {
     property bool dark: true
     readonly property var data: JSON.parse(file.text())
     readonly property var md3: data.md3Roles
-    readonly property color surface: md3.surface
+    readonly property color surface: dark ? parseCol(data.schemes.dark.surface) : parseCol(data.schemes.light.surface)
     readonly property color outline: md3.outline
     readonly property color primary: dark ? parseCol(data.schemes.dark.primary) : parseCol(data.schemes.light.primary)
     readonly property color secondary: data.secondary
@@ -36,7 +36,8 @@ Singleton {
 			}
 
 			function parseCol(object: var): color {
-				return Qt.rgba(object.red,object.green,object.blue,1.);
+				console.log(object.red,object.green,object.blue);
+				return Qt.rgba(object.red/255,object.green/255,object.blue/255);
 			}
 
     FileView {
