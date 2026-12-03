@@ -12,8 +12,8 @@ C.Gauge {
     progress: volume.toFixed(2)
     //D.Audio.vol.toFixed(2)
     width: 100
-    highCol: "#e0ad4d"
-    lowCol: "#e0cd4d"
+    highCol: D.Theme.primary
+    lowCol: D.Theme.secondary
 
     anchors {
         top: parent.top

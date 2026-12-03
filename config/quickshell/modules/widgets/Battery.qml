@@ -15,21 +15,17 @@ text: curText
     progress: D.Upower.progress
     lowCol: {
         if (progress > 0.6)
-            return "#92c78f";
+            return D.Theme.tertiary;
 
         if (progress < 0.3)
-            return "#eea277";
-        else
-            return "#b0c079";
+            return D.Theme.error;
     }
     highCol: {
         if (progress > 0.6)
-            return "#b0c079";
+            return D.Theme.secondary;
 
         if (progress < 0.3)
-            return "#f7989a";
-        else
-            return "#eea277";
+            return D.Theme.error;
     }
 
 
