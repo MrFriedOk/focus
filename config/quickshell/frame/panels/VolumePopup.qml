@@ -10,10 +10,11 @@ Shape {
 
     property bool show: false
     property real progress: show ? 1 : 0
+    readonly property int gap: D.General.bar.gap
 
-    //visible: (progress > 0) ? true : false
-    scale: progress
-    width: 75
+    //visible: (progress > 0) && buffer.running ? true : false
+    //scale: progress
+    width: 75 * progress
     height: 700
 
     Connections {
@@ -36,11 +37,13 @@ Shape {
     anchors {
         right: parent.right
         verticalCenter: parent.verticalCenter
+        leftMargin: root.gap
     }
 
     ClippingRectangle {
         id: gauge
 
+        scale: root.progress
         color: D.Theme.surfaceContainerLow
         radius: height / 2
 
@@ -73,10 +76,10 @@ Shape {
     }
 
     ShapePath {
-        startX: 0
+        startX: root.gap
         startY: 0
         strokeWidth: -1
-        fillColor: D.Theme.surface
+        fillColor: "white" //D.Theme.surface
 
         PathLine {
             x: root.width
