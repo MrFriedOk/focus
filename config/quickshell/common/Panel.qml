@@ -39,8 +39,8 @@ Item {
 
             PathArc {
                 radiusX: path.r
-                radiusY: path.r
-                y: (root.thick - root.gap) + root.gap
+                radiusY: root.thick
+                y: (root.thick)
                 x: 0 - path.r
             }
 
@@ -51,7 +51,7 @@ Item {
 
             PathArc {
                 radiusX: path.r
-                radiusY: path.r
+                radiusY: root.thick
                 y: root.gap
                 x: root.length //+ path.r
             }
