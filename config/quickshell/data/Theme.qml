@@ -35,10 +35,8 @@ Singleton {
         return Qt.rgba(col.r, col.g, col.b, a);
 			}
 
-			function parseCol(object: var): string {
-				const ints = new Uint8Array([object.r,object.g,object.b]);
-				const hex = "#" + ints.map((x) => x.toString(16).padStart(2,"0")).join(""); //join is to join new values with noting, makes a hex
-				console.log(hex)
+			function parseCol(object: var): color {
+				return Qt.rgba(object.r,object.g,object.b,1.);
 			}
 
     FileView {
