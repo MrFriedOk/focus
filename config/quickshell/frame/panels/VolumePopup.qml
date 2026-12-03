@@ -19,12 +19,15 @@ Shape {
     Connections {
         function onVolChanged() {
             root.show = true;
+            buffer.restart();
         }
 
         target: D.Audio
     }
 
     Timer {
+        id: buffer
+
         interval: 1250
         running: root.show
         onTriggered: root.show = false
