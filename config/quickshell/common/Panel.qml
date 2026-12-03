@@ -37,31 +37,23 @@ Item {
             readonly property real r: root.radius //Math.max(0, Math.min(root.radius, (root.thick - root.gap) / 2, root.length / 2))
 
             startX: 0 //-path.r //-path.r //0 + root.radius
-            startY: root.gap //root.gap + path.r
+            startY: 0 //root.gap + path.r
             strokeWidth: -1
             fillColor: D.Theme.surfaceVar
 
-            PathArc {
-                x: 0 - path.r
-                y: path.r - root.gap
-                radiusX: path.r
-                radiusY: path.r
-                direction: PathArc.Clockwise
-            }
-
             PathLine {
-                y: root.thick + path.r
+                y: (root.thick - root.gap) + root.gap
                 x: 0 - path.r
             }
 
             PathLine {
                 y: root.thick
-                x: root.length
+                x: root.length + path.r
             }
 
             PathLine {
                 y: root.gap
-                x: root.length - path.r
+                x: root.length //+ path.r
             }
 
         }

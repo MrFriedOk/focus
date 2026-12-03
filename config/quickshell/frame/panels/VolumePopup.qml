@@ -99,7 +99,7 @@ Shape {
 
         PathLine {
             x: (root.width - root.gap) - path.r
-            y: 0
+            y: -path.r
         }
 
         PathArc {
