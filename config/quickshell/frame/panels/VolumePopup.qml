@@ -40,33 +40,44 @@ Shape {
         leftMargin: root.gap
     }
 
-    ClippingRectangle {
-        id: gauge
-
-        scale: root.progress
-        color: D.Theme.surfaceContainerLow
-        radius: height / 2
+    Rectangle {
+        color: D.Theme.surfaceContainerHigh
+        radius: gauge.radius
 
         anchors {
             fill: parent
             margins: 20
         }
 
-        Rectangle {
-            id: indicator
+        ClippingRectangle {
+            id: gauge
 
-            height: parent.height * (D.Audio.vol)
-            color: D.Theme.surfaceOn
+            scale: root.progress
+            color: D.Theme.surfaceContainerLow
+            radius: height / 2
 
             anchors {
-                bottom: parent.bottom
-                left: parent.left
-                right: parent.right
+                fill: parent
+                margins: 1
             }
 
-            Behavior on height {
-                NumberAnimation {
-                    duration: D.General.anim.dur + 20
+            Rectangle {
+                id: indicator
+
+                height: parent.height * (D.Audio.vol)
+                color: D.Theme.surfaceOn
+
+                anchors {
+                    bottom: parent.bottom
+                    left: parent.left
+                    right: parent.right
+                }
+
+                Behavior on height {
+                    NumberAnimation {
+                        duration: D.General.anim.dur + 20
+                    }
+
                 }
 
             }
@@ -76,18 +87,18 @@ Shape {
     }
 
     ShapePath {
-        startX: root.gap
+        startX: 0
         startY: 0
         strokeWidth: -1
         fillColor: "white" //D.Theme.surface
 
         PathLine {
-            x: root.width
+            x: root.width - root.gap
             y: 0
         }
 
         PathLine {
-            x: root.width
+            x: root.width - root.gap
             y: root.height
         }
 
