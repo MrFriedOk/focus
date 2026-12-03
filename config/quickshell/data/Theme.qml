@@ -46,7 +46,9 @@ Singleton {
         id: file
 
         path: Quickshell.shellPath("data/json/md3Generated.json")
-        blockLoading: true
+				blockLoading: true
+				watchChanges: true
+				onFileChanged: this.reload()
     }
     //readonly property string path: Quickshell.shellPath("data/json/md3Palette.json")
 
