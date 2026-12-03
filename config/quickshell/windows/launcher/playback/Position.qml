@@ -13,9 +13,8 @@ Rectangle {
             fill: parent
         }
 
-        ShapePath {
-            startX: 0
-            startY: Math.sin(startX)
+        PathPolyline {
+            path: []
         }
 
     }
