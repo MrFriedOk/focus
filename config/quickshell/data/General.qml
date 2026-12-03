@@ -17,7 +17,7 @@ Singleton {
         readonly property int float: 0 //margins of the bar
     }
     readonly property QtObject font: QtObject {
-        readonly property string family: "NMS GeoSans"
+        readonly property string family: "Noto Sans Thin"
         readonly property int widPS: 10
         readonly property bool bold: false
     }

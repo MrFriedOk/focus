@@ -75,7 +75,7 @@ Item {
 
             startX: 0
             startY: shapeX.height
-            strokeColor: D.Theme.outline
+            strokeColor: D.Theme.surfaceOn
             strokeWidth: 1
 
             PathLine {
@@ -100,7 +100,7 @@ Item {
 
             startX: 0
             startY: shapeY.height
-            strokeColor: D.Theme.outline
+            strokeColor: D.Theme.surfaceOn
             strokeWidth: 1
 
             PathLine {

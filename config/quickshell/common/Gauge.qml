@@ -9,8 +9,6 @@ ClippingRectangle {
 
     property real progress: 0
     property alias text: text.text
-    property color highCol: D.Theme.surfaceOn
-    property color lowCol: D.Theme.surfaceOn
 
     color: D.Theme.surfaceContainer
     clip: true
@@ -45,48 +43,20 @@ ClippingRectangle {
             //radius: parent.radius
             width: parent.width * root.progress
             x: -1
+            color: D.Theme.surfaceOn
 
             anchors {
                 top: parent.top
                 bottom: parent.bottom
             }
 
-            gradient: Gradient {
-                orientation: Gradient.Horizontal
-
-                GradientStop {
-                    position: 1
-                    color: root.lowCol
-                }
-
-                GradientStop {
-                    position: 0
-                    color: root.highCol
-                }
-
-            }
-
-        }
-
-    }
-
-    Behavior on highCol {
-        ColorAnimation {
-            duration: D.General.anim.dur
-        }
-
-    }
-
-    Behavior on lowCol {
-        ColorAnimation {
-            duration: D.General.anim.dur
         }
 
     }
 
     Behavior on progress {
         NumberAnimation {
-            duration: D.General.anim.durShort
+            duration: D.General.anim.dur + 20
         }
 
     }
