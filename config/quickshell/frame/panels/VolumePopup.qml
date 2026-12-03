@@ -8,8 +8,17 @@ import Quickshell.Widgets
 Shape {
     id: root
 
+    property bool show: false
+    property real progress: show ? 1 : 0
+
     width: 75
     height: 700
+
+    Timer {
+        interval: 1250
+        running: D.Audio.volChanged
+        onTriggered: root.show = false
+    }
 
     anchors {
         right: parent.right
