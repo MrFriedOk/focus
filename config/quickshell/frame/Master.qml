@@ -40,13 +40,10 @@ Scope {
             id: bar
         }
 
-        C.Panel {
-            length: 500
-            thick: 20
-
+        P.Workspaces {
             anchors {
                 bottom: parent.bottom
-                bottomMargin: D.General.bar.gap
+                horizontalCenter: parent.horizontalCenter
             }
 
         }
@@ -55,9 +52,6 @@ Scope {
         }
 
         P.VolumePopup {
-            anchors {
-            }
-
         }
 
         mask: Region {
