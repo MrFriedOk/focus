@@ -30,10 +30,11 @@ Rectangle {
 			MouseArea{
 				id: mArea
 				hoverEnabled: true
+				enabled: !root.empty
 				anchors{
 					fill: parent
 				}
-				onClicked: console.log(root.workspaces.find(wkspc => wkspc.id == root.id))//D.Hyprland.moveWorkspace(root.workspaces.find(wkspc => wkspc.id == root.id))
+				onClicked: D.Hyprland.moveWorkspace(root.workspaces[root.id])
 			}
 
 }

@@ -42,6 +42,8 @@ Scope {
         }
 
         Workspaces {
+            id: workspaces
+
             anchors {
                 bottom: parent.bottom
                 horizontalCenter: parent.horizontalCenter
@@ -58,6 +60,10 @@ Scope {
         mask: Region {
             Region {
                 item: bar
+            }
+
+            Region {
+                item: workspaces
             }
             //stop the window from blocking input
 
