@@ -83,6 +83,7 @@ ClippingRectangle {
 
         visible: false
         source: D.Audio.player.trackArtUrl
+        fillMode: Image.PreserveAspectCrop
 
         anchors {
             fill: parent
@@ -98,11 +99,11 @@ ClippingRectangle {
         //       brightness: 0.4
         //     saturation: 0.2
         //   maskEnabled: true
-        blur: 1.3
+        blur: 0.6
         colorization: 0.6
         colorizationColor: D.Theme.surface
         blurEnabled: true
-        blurMax: 28
+        blurMax: 14
 
         anchors {
             fill: image

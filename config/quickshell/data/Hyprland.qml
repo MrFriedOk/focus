@@ -11,6 +11,6 @@ Singleton {
 	property var workspace: Hyprland.focusedWorkspace
 
 	function moveWorkspace(wkspc: var): void {
-			
+		wkspc.activate()	
 	}
 }

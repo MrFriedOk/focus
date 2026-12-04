@@ -3,12 +3,13 @@ import Quickshell
 import QtQuick
 
 Rectangle {
+	id: root
     required property int index
     required property var workspace
     required property var workspaces
     readonly property int id: index + 1
 		readonly property bool focused: workspace?.id === id
-		readonly property bool empty: workspace === undefined || !workspace.active
+		readonly property bool empty: workspace.id === undefined
 
 		height: 10
 		property int extra: 10
@@ -26,6 +27,14 @@ Rectangle {
 			top: parent.top
 			bottom: parent.bottom
         verticalCenter: parent.verticalCenter
-    }
+			}
+
+			MouseArea{
+				hoverEnabled: true
+				anchors{
+					fill: parent
+				}
+				onClicked: D.Hyprland.moveWorkspace(root.workspaces.find(wkspc => wkspc.id == root.id))
+			}
 
 }
