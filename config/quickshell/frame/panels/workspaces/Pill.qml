@@ -1,15 +1,15 @@
 import qs.data as D
 import Quickshell
 import QtQuick
-import Quickshell.Hyprland
+
 Rectangle {
 	id: root
     required property int index
-    required property list<HyprlandWorkspace> workspace
-    required property HyprlandWorkspace workspaces
+    required property var workspace
+    required property var workspaces
     readonly property int id: index + 1
 		readonly property bool focused: workspace?.id === id
-		readonly property bool empty: workspace === undefined
+		readonly property bool empty: root.id === 8
 
 		height: 10
 		property int extra: 10
@@ -34,7 +34,12 @@ Rectangle {
 				anchors{
 					fill: parent
 				}
-				onClicked: D.Hyprland.moveWorkspace(root.workspaces.values.find(workspace => workspace.id === root.id))
+				onClicked: {
+					if (!root.empty)
+					return D.Hyprland.moveWorkspace(root.workspaces.values.find(workspace => workspace.id === root.id))
+					else
+					return
+				}
 			}
 
 }

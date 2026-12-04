@@ -10,8 +10,7 @@ Singleton {
 	//readonly property var workspace: monitor.activeWorkspace
 	property var workspace: Hyprland.focusedWorkspace
 
-	function moveWorkspace(wkspc: HyprlandWorkspace): void {
-		console.log(wkspc)
+	function moveWorkspace(wkspc: var): void {
 		wkspc.activate()	
 	}
 }
