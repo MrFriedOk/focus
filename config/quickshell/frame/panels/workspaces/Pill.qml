@@ -7,12 +7,14 @@ Rectangle {
     required property var workspace
     required property var workspaces
     readonly property int id: index + 1
-    readonly property bool focused: workspace?.id === id
+		readonly property bool focused: workspace?.id === id
+		readonly property bool empty: workspace === undefined || !workspace.active
 
 		height: 10
 		property int extra: 10
     width: focused ? height + extra : implicitWidth
 		radius: focused ? height : D.General.radius
+		color: empty ? D.Theme.surfaceContainerLow : focused ? D.Theme.surfaceOn : D.Theme.surfaceContainerHigh
 
 		Behavior on width {
 			NumberAnimation{
