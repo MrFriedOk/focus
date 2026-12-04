@@ -24,17 +24,16 @@ Rectangle {
 		}
 
 		anchors {
-			top: parent.top
-			bottom: parent.bottom
         verticalCenter: parent.verticalCenter
 			}
 
 			MouseArea{
+				id: mArea
 				hoverEnabled: true
 				anchors{
 					fill: parent
 				}
-				onClicked: D.Hyprland.moveWorkspace(root.workspaces.find(wkspc => wkspc.id == root.id))
+				onClicked: console.log(root.workspaces.find(wkspc => wkspc.id == root.id))//D.Hyprland.moveWorkspace(root.workspaces.find(wkspc => wkspc.id == root.id))
 			}
 
 }
