@@ -36,7 +36,7 @@ Item {
             model: 10
 
             delegate: Pill {
-                width: (root.width / (repeater.model + 1)) - (row.anchors.margins / repeater.model) // divide total width by how many pill there should be + 1 cuz idk. also subtract the margins, something's wrong tho.
+                implicitWidth: (root.width / (repeater.model + 1)) - (row.anchors.margins / repeater.model) // divide total width by how many pill there should be + 1 cuz idk. also subtract the margins, something's wrong tho.
                 workspaces: D.Hyprland.workspaces
                 workspace: D.Hyprland.workspace
             }

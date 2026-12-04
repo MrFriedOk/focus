@@ -3,12 +3,14 @@ import Quickshell
 import QtQuick
 
 Rectangle {
-    required property var modelData
+    required property int index
     required property var workspace
     required property var workspaces
-    readonly property bool focused: workspaces[modelData] === workspace
+    readonly property int id: index + 1
+    readonly property bool focused: workspace?.id === id
 
     height: 10
+    width: focused ? height : implicitWidth
     radius: focused ? height : D.General.radius
 
     anchors {

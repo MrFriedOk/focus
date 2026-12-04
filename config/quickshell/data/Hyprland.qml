@@ -8,7 +8,7 @@ Singleton {
 	readonly property var monitors: Hyprland.monitors
 	readonly property var monitor: Hyprland.focusedMonitor
 	//readonly property var workspace: monitor.activeWorkspace
-	readonly property var workspace: Hyprland.focusedWorkspace
+	property var workspace: Hyprland.focusedWorkspace
 
 	function moveWorkspace(wkspc: var): void {
 			
