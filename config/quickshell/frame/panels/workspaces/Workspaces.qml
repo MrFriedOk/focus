@@ -2,6 +2,7 @@ import qs.data as D
 import Quickshell
 import QtQuick
 import qs.common as C
+import "."
 
 Item {
     width: 500
@@ -13,6 +14,23 @@ Item {
 
         anchors {
             fill: parent
+        }
+
+    }
+
+    Row {
+        spacing: 5
+
+        anchors {
+            fill: parent
+        }
+
+        Repeater {
+            model: D.Hyprland.workspaces
+
+            delegate: Pill {
+            }
+
         }
 
     }
