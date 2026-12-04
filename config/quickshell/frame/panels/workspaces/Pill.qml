@@ -34,7 +34,7 @@ Rectangle {
 				anchors{
 					fill: parent
 				}
-				onClicked: D.Hyprland.moveWorkspace(root.workspaces[root.id])
+				onClicked: D.Hyprland.moveWorkspace(root.workspaces.values.find(workspace => workspace.id === root.id))
 			}
 
 }
