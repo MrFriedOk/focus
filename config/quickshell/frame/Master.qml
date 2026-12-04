@@ -7,6 +7,7 @@ import "bar" as B
 import qs.modules as M
 import qs.common as C
 import "../windows/launcher" as L
+import "panels/workspaces"
 
 Scope {
     PanelWindow {
@@ -40,7 +41,7 @@ Scope {
             id: bar
         }
 
-        P.Workspaces {
+        Workspaces {
             anchors {
                 bottom: parent.bottom
                 horizontalCenter: parent.horizontalCenter
