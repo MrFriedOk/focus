@@ -1,17 +1,14 @@
 use std::{fs::read_to_string, path::Path, time::Duration};
 
-struct Cpu {
-    path: String,
-    cores: Vec<String>,
-}
+struct Cpu {}
 
 struct Mem {
-    path: String,
+    used: u64
+    free: u64
+    total: u64
 }
 
-struct Disk {
-    path: String,
-}
+struct Disk {}
 
 struct System {
     system: sysinfo::System,
@@ -22,53 +19,54 @@ struct System {
 
 impl Cpu {
     fn new() -> Self {
-        Self {
-            path: String::from("/proc/stat"),
-            cores: Vec::new(),
-        }
+        Self {}
     }
 
-    fn update(&mut self, sys: &sysinfo::System) {
-        let file = read_to_string(&self.path).unwrap();
-        let lines = file.s().collect::<String>();
-        println!("{:?}", lines)
+    fn update(&mut self, sys: &mut sysinfo::System) {
+        sys.refresh_cpu_all();
     }
 }
 
 impl Mem {
-    fn new() -> Self {
+    fn new(sys: &sysinfo::System) -> Self {
         Self {
-            path: String::from("/proc/meminfo"),
+            total: sys.total_memory(), //probably dont need to update this
+            free: 0,
+            used: 0,
         }
     }
 
-    fn update(&mut self, sys: &sysinfo::System) {}
+    fn update(&mut self, sys: &mut sysinfo::System) {
+        sys.refresh_memory();
+        self.used = sys.used_memory();
+        self.free = sys.free_memory();
+    }
 }
 
 impl Disk {
     fn new() -> Self {
-        Self {
-            path: String::from("/proc/diskstats"),
-        }
+        Self {}
     }
 
-    fn update(&mut self, sys: &sysinfo::System) {}
+    fn update(&mut self, sys: &mut sysinfo::System) {}
 }
 
 impl System {
     fn new() -> Self {
+        let system = sysinfo::System::new().unwrap();
         Self {
-            system: sysinfo::System::new().unwrap(),
             cpu: Cpu::new(),
-            mem: Mem::new(),
+            mem: Mem::new(&system),
+
+            system,
             disk: Disk::new(),
         }
     }
 
     fn update(&mut self) {
-        self.cpu.update(&self.system);
-        self.mem.update(&self.system);
-        self.disk.update(&self.system);
+        self.cpu.update(&mut self.system);
+        self.mem.update(&mut self.system);
+        self.disk.update(&mut self.system);
     }
 }
 
