@@ -1,11 +1,13 @@
 use std::{fs::read_to_string, path::Path, time::Duration};
 
-struct Cpu {}
+struct Cpu {
+    cpus: [sysinfo::Cpu],
+}
 
 struct Mem {
-    used: u64
-    free: u64
-    total: u64
+    used: u64,
+    free: u64,
+    total: u64,
 }
 
 struct Disk {}
@@ -18,8 +20,10 @@ struct System {
 }
 
 impl Cpu {
-    fn new() -> Self {
-        Self {}
+    fn new(sys: &sysinfo::System) -> Self {
+        Self {
+            cpus: sys.cpus().to_owned(),
+        }
     }
 
     fn update(&mut self, sys: &mut sysinfo::System) {
@@ -48,7 +52,7 @@ impl Disk {
         Self {}
     }
 
-    fn update(&mut self, sys: &mut sysinfo::System) {}
+    fn update(&mut self) {}
 }
 
 impl System {
@@ -66,7 +70,7 @@ impl System {
     fn update(&mut self) {
         self.cpu.update(&mut self.system);
         self.mem.update(&mut self.system);
-        self.disk.update(&mut self.system);
+        self.disk.update();
     }
 }
 
@@ -76,6 +80,5 @@ fn main() {
     loop {
         std::thread::sleep(dur);
         sys.update();
-        println!("hi")
     }
 }
