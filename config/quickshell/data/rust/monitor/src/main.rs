@@ -1,5 +1,7 @@
 use std::{fs::read_to_string, path::Path, time::Duration};
 
+use serde::Serialize;
+use serde_json::to_string_pretty;
 struct Cpu {
     //cpus: [sysinfo::Cpu],
     cpu_global: f32,
@@ -13,6 +15,7 @@ struct Mem {
 
 struct Disk {}
 
+#[derive(Serialize)]
 struct System {
     system: sysinfo::System,
     cpu: Cpu,
@@ -25,7 +28,9 @@ impl Cpu {
         Self { cpu_global: 0. }
     }
 
-    fn update(&mut self, cpu: &[sysinfo::Cpu]) {}
+    fn update(&mut self, sys: &sysinfo::System, cpu: &[sysinfo::Cpu]) {
+        self.cpu_global = sys.global_cpu_usage();
+    }
 }
 
 impl Mem {
@@ -66,7 +71,7 @@ impl System {
 
     fn update(&mut self) {
         self.system.refresh_cpu_all();
-        self.cpu.update(self.system.cpus());
+        self.cpu.update(&self.system, self.system.cpus());
         self.mem.update(&mut self.system);
         self.disk.update();
     }
@@ -78,5 +83,6 @@ fn main() {
     loop {
         std::thread::sleep(dur);
         sys.update();
+        to_string_pretty(&sys);
     }
 }
