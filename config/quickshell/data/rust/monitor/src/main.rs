@@ -1,7 +1,8 @@
 use std::{fs::read_to_string, path::Path, time::Duration};
 
 struct Cpu {
-    cpus: [sysinfo::Cpu],
+    //cpus: [sysinfo::Cpu],
+    cpu_global: f32,
 }
 
 struct Mem {
@@ -20,15 +21,11 @@ struct System {
 }
 
 impl Cpu {
-    fn new(sys: &sysinfo::System) -> Self {
-        Self {
-            cpus: sys.cpus().to_owned(),
-        }
+    fn new() -> Self {
+        Self { cpu_global: 0. }
     }
 
-    fn update(&mut self, sys: &mut sysinfo::System) {
-        sys.refresh_cpu_all();
-    }
+    fn update(&mut self, cpu: &[sysinfo::Cpu]) {}
 }
 
 impl Mem {
@@ -68,7 +65,8 @@ impl System {
     }
 
     fn update(&mut self) {
-        self.cpu.update(&mut self.system);
+        self.system.refresh_cpu_all();
+        self.cpu.update(self.system.cpus());
         self.mem.update(&mut self.system);
         self.disk.update();
     }
