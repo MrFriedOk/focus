@@ -14,6 +14,7 @@ struct Disk {
 }
 
 struct System {
+    system: sysinfo::System,
     cpu: Cpu,
     mem: Mem,
     disk: Disk,
@@ -27,7 +28,7 @@ impl Cpu {
         }
     }
 
-    fn update(&mut self) {
+    fn update(&mut self, sys: &sysinfo::System) {
         let file = read_to_string(&self.path).unwrap();
         let lines = file.s().collect::<String>();
         println!("{:?}", lines)
@@ -41,7 +42,7 @@ impl Mem {
         }
     }
 
-    fn update(&mut self) {}
+    fn update(&mut self, sys: &sysinfo::System) {}
 }
 
 impl Disk {
@@ -51,12 +52,13 @@ impl Disk {
         }
     }
 
-    fn update(&mut self) {}
+    fn update(&mut self, sys: &sysinfo::System) {}
 }
 
 impl System {
     fn new() -> Self {
         Self {
+            system: sysinfo::System::new().unwrap(),
             cpu: Cpu::new(),
             mem: Mem::new(),
             disk: Disk::new(),
@@ -64,9 +66,9 @@ impl System {
     }
 
     fn update(&mut self) {
-        self.cpu.update();
-        self.mem.update();
-        self.disk.update();
+        self.cpu.update(&self.system);
+        self.mem.update(&self.system);
+        self.disk.update(&self.system);
     }
 }
 
