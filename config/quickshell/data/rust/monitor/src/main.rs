@@ -1,7 +1,8 @@
-use std::{path::Path, time::Duration};
+use std::{fs::read_to_string, path::Path, time::Duration};
 
 struct Cpu {
     path: String,
+    cores: Vec<String>,
 }
 
 struct Mem {
@@ -22,7 +23,13 @@ impl Cpu {
     fn new() -> Self {
         Self {
             path: String::from("/proc/stat"),
+            cores: Vec::new(),
         }
+    }
+
+    fn update(&mut self) {
+        let file = read_to_string(&self.path);
+        println!("{:?}", file)
     }
 }
 
