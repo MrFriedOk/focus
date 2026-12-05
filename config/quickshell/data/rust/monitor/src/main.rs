@@ -28,8 +28,9 @@ impl Cpu {
     }
 
     fn update(&mut self) {
-        let file = read_to_string(&self.path);
-        println!("{:?}", file)
+        let file = read_to_string(&self.path).unwrap();
+        let lines = file.s().collect::<String>();
+        println!("{:?}", lines)
     }
 }
 
@@ -39,6 +40,8 @@ impl Mem {
             path: String::from("/proc/meminfo"),
         }
     }
+
+    fn update(&mut self) {}
 }
 
 impl Disk {
@@ -47,6 +50,8 @@ impl Disk {
             path: String::from("/proc/diskstats"),
         }
     }
+
+    fn update(&mut self) {}
 }
 
 impl System {
