@@ -9,7 +9,7 @@ Rectangle {
     required property var workspaces
     readonly property int id: index + 1
 		readonly property bool focused: workspace?.id === id
-		readonly property bool empty: workspaces.values.find(workspace => workspace === undefined)
+		readonly property bool empty: {if (workspaces.values.find(workspace => workspace === undefined)) {return true} else {return false}}
 
 		height: 10
 		property int extra: 10
