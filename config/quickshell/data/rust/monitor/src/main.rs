@@ -1,12 +1,11 @@
-use std::{fs::read_to_string, path::Path, time::Duration};
+use std::{collections::BTreeMap, fs::read_to_string, path::Path, time::Duration};
 
 use serde::Serialize;
 use serde_json::to_string_pretty;
 
 #[derive(Serialize)]
 struct Core {
-    name: String,
-    usage: f32,
+    content: BTreeMap<String, f32>,
 }
 
 #[derive(Serialize)]
@@ -45,11 +44,10 @@ impl Cpu {
         let cores = cpus
             .iter()
             .map(|cpu| Core {
-                name: cpu.name().to_owned(),
-                usage: cpu.usage(),
+                content: BTreeMap::new().insert(cpu.name(), cpu.usage()).expect("w"),
             })
             .collect::<Vec<Core>>();
-        self.cores.push(cores);
+        self.cores = cores;
         //self.names = cpus
         //    .iter()
         //    .map(|cpu| cpu.name().to_owned())
