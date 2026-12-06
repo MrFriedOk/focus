@@ -79,6 +79,8 @@ impl Components {
             components: Vec::new(),
         }
     }
+
+    fn update(&mut self, components: &sysinfo::Components)
 }
 
 impl Component {
@@ -191,15 +193,16 @@ impl System {
         Self {
             cpu: Cpu::new(),
             mem: Mem::new(system),
-
             disk: Disks::new(),
+            components: Components::new(),
         }
     }
 
-    fn update(&mut self, system: &mut sysinfo::System) {
+    fn update(&mut self, system: &mut sysinfo::System, components: &sysinfo::Components) {
         system.refresh_cpu_all();
         self.cpu.update(system, system.cpus());
         self.mem.update(system);
+        self.components.update(components);
     }
 }
 
@@ -208,9 +211,10 @@ fn main() {
     let dur = sysinfo::MINIMUM_CPU_UPDATE_INTERVAL; //Duration::from_millis(500);
     let mut sys = System::new(&mut system);
     let mut out = stdout().lock();
+    let components = sysinfo::Components::new().unwrap();
     loop {
         std::thread::sleep(dur);
-        sys.update(&mut system);
+        sys.update(&mut system, &components);
         let Ok(output) = to_string_pretty(&sys) else {
             break;
         };
