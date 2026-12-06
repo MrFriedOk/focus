@@ -5,6 +5,7 @@ use serde_json::to_string_pretty;
 
 #[derive(Serialize)]
 struct Core {
+    #[serde[flatten]]
     content: BTreeMap<String, f32>,
 }
 
@@ -12,7 +13,7 @@ struct Core {
 struct Cpu {
     //cpus: [sysinfo::Cpu],
     cpu_global: f32,
-    cores: Vec<Core>,
+    cores: Core,
 }
 #[derive(Serialize)]
 struct Mem {
@@ -30,24 +31,30 @@ struct System {
     disk: Disk,
 }
 
+impl Core {
+    fn new() -> Self {
+        Self {
+            content: BTreeMap::new(),
+        }
+    }
+}
+
 impl Cpu {
     fn new() -> Self {
         Self {
             cpu_global: 0.,
             //names: String::new(),
-            cores: Vec::new(),
+            cores: Core::new(),
         }
     }
 
     fn update(&mut self, sys: &sysinfo::System, cpus: &[sysinfo::Cpu]) {
         self.cpu_global = sys.global_cpu_usage();
-        let cores = cpus
+        let cores: BTreeMap<String, f32> = cpus
             .iter()
-            .map(|cpu| Core {
-                content: BTreeMap::new().insert(cpu.name(), cpu.usage()).expect("w"),
-            })
-            .collect::<Vec<Core>>();
-        self.cores = cores;
+            .map(|cpu| (cpu.name().to_owned(), cpu.usage()))
+            .collect();
+        self.cores.content = cores;
         //self.names = cpus
         //    .iter()
         //    .map(|cpu| cpu.name().to_owned())
