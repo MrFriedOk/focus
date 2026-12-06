@@ -50,11 +50,25 @@ struct Swap {
 }
 
 #[derive(Serialize)]
+struct ComponentInfo {}
+
+#[derive(Serialize)]
+struct Component {
+    content: BTreeMap<String, ComponentInfo>,
+}
+
+#[derive(Serialize)]
+struct Components {
+    components: Vec<Component>,
+}
+
+#[derive(Serialize)]
 struct System {
     cpu: Cpu,
     mem: Mem,
     #[serde[flatten]]
     disk: Disks,
+    components: Components,
 }
 
 impl Swap {
@@ -178,6 +192,7 @@ fn main() {
         };
         // totally not  being lazy on error handling. look, if these commands are failing, then this
         // script doesn't need to be running anyway
+        // ok also apparently writeln! is better than println!
         if writeln!(out, "{}", output).is_err() {
             break;
         }
