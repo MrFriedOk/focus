@@ -3,6 +3,7 @@ import Quickshell
 import Quickshell.Io
 import QtQuick.Shapes
 import qs.data as D
+import "."
 
 Shape {
     id: root
@@ -11,6 +12,7 @@ Shape {
     readonly property var cpu: content.cpu
     readonly property var disks: content.disks
     readonly property var memory: content.mem
+    readonly property var cores: cpu.cores
 
     visible: false
     Component.onCompleted: console.log("Monitor.qml created", width, height)
@@ -59,6 +61,13 @@ Shape {
         PathLine {
             x: 0
             y: root.height
+        }
+
+    }
+
+    Content {
+        anchors {
+            fill: parent
         }
 
     }
