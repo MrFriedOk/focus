@@ -80,7 +80,11 @@ impl Components {
         }
     }
 
-    fn update(&mut self, components: &sysinfo::Components)
+    fn update(&mut self, components: &sysinfo::Components) {
+        for component in self.components {
+            component.update();
+        }
+    }
 }
 
 impl Component {
