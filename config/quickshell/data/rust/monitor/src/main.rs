@@ -23,7 +23,19 @@ struct Mem {
     total: u64,
 }
 #[derive(Serialize)]
-struct Disk {}
+struct Disk {
+    #[serde[flatten]]
+    disks: BTreeMap<String, DiskInfo>
+}
+
+#[derive(Serialize)]
+struct DiskInfo {
+    name: String,
+    fs: String,
+    mp: String,
+    total: u64,
+    available: u64,
+}
 
 #[derive(Serialize)]
 struct System {
@@ -83,10 +95,12 @@ impl Mem {
 impl Disk {
     fn new() -> Self {
         let disks = Disks::new().unwrap();
+        disks.refresh();
+        disks.iter().map(|disk| )
         Self {}
     }
 
-    fn update(&mut self) {}
+    //fn update(&mut self) {}
 }
 
 impl System {
@@ -103,7 +117,7 @@ impl System {
         system.refresh_cpu_all();
         self.cpu.update(system, system.cpus());
         self.mem.update(system);
-        self.disk.update();
+        //self.disk.update();
     }
 }
 
