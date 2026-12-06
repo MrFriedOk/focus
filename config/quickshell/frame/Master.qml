@@ -62,22 +62,15 @@ Scope {
             id: loader
 
             active: true
+            onLoaded: console.log(item.height)
+
+            anchors {
+                left: parent.left
+                verticalCenter: parent.verticalCenter
+            }
 
             sourceComponent: Monitor.Monitor {
                 id: monitor
-
-                Timer {
-                    interval: 1000
-                    onTriggered: console.log("hi")
-                    repeat: true
-                    running: true
-                }
-
-                anchors {
-                    left: root.left
-                    verticalCenter: root.verticalCenter
-                }
-
             }
 
         }

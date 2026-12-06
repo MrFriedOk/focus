@@ -16,17 +16,18 @@ Shape {
         command: [Quickshell.shellPath("data/rust/monitor/monitor")]
         running: true
 
-        stdout: StdioCollector {
-            onStreamFinished: console.log("hi")
+        stdout: SplitParser {
+            onRead: (stuff) => {
+                return console.log(stuff);
+            }
         }
 
-    }
+        stderr: SplitParser {
+            onRead: (err) => {
+                return console.log(err);
+            }
+        }
 
-    Timer {
-        interval: 1000
-        onTriggered: console.log(process.command)
-        repeat: true
-        running: true
     }
 
     ShapePath {
