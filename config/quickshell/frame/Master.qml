@@ -8,7 +8,7 @@ import qs.modules as M
 import qs.common as C
 import "../windows/launcher" as L
 import "panels/workspaces"
-import "panels/monitor"
+import "panels/monitor" as Monitor
 
 Scope {
     PanelWindow {
@@ -59,10 +59,19 @@ Scope {
         }
 
         Loader {
+            id: loader
+
             active: true
 
-            sourceComponent: Monitor {
+            sourceComponent: Monitor.Monitor {
                 id: monitor
+
+                Timer {
+                    interval: 1000
+                    onTriggered: console.log("hi")
+                    repeat: true
+                    running: true
+                }
 
                 anchors {
                     left: root.left
