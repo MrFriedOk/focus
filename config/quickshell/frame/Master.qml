@@ -8,6 +8,7 @@ import qs.modules as M
 import qs.common as C
 import "../windows/launcher" as L
 import "panels/workspaces"
+import "panels/monitor"
 
 Scope {
     PanelWindow {
@@ -57,6 +58,10 @@ Scope {
         P.VolumePopup {
         }
 
+        Monitor {
+            id: monitor
+        }
+
         mask: Region {
             Region {
                 item: bar
@@ -64,6 +69,10 @@ Scope {
 
             Region {
                 item: workspaces
+            }
+
+            Region {
+                item: monitor
             }
             //stop the window from blocking input
 
