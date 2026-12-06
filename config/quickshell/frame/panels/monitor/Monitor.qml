@@ -74,6 +74,7 @@ Shape {
     Behavior on width {
         NumberAnimation {
             duration: D.General.anim.dur
+            easing: Easing.InOutQuad
         }
 
     }
@@ -81,6 +82,7 @@ Shape {
     Behavior on height {
         NumberAnimation {
             duration: D.General.anim.dur
+            easing: Easing.InOutQuad
         }
 
     }
