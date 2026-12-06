@@ -64,8 +64,6 @@ Scope {
             id: loader
 
             active: true
-            height: 800
-            width: 500
 
             anchors {
                 left: parent.left
@@ -73,6 +71,20 @@ Scope {
             }
 
             sourceComponent: Monitor.Monitor {
+                id: monitor
+
+                height: monitorArea.containsMouse ? 800 : 300
+                width: monitorArea.containsMouse ? 500 : D.General.bar.gap
+
+                MouseArea {
+                    id: monitorArea
+
+                    anchors {
+                        fill: parent
+                    }
+
+                }
+
             }
 
         }
@@ -84,6 +96,10 @@ Scope {
 
             Region {
                 item: workspaces
+            }
+
+            Region {
+                item: monitor
             }
 
         }

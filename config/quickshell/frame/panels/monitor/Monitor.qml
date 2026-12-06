@@ -14,7 +14,6 @@ Shape {
     readonly property var memory: content.mem
     readonly property var cores: cpu.cores
 
-    visible: false
     Component.onCompleted: console.log("Monitor.qml created", width, height)
 
     Process {
@@ -68,6 +67,20 @@ Shape {
     Content {
         anchors {
             fill: parent
+        }
+
+    }
+
+    Behavior on width {
+        NumberAnimation {
+            duration: D.General.anim.dur
+        }
+
+    }
+
+    Behavior on height {
+        NumberAnimation {
+            duration: D.General.anim.dur
         }
 
     }
