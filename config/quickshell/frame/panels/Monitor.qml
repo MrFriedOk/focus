@@ -7,8 +7,7 @@ import qs.data as D
 Shape {
     id: root
 
-    height: 800
-    width: 500
+    Component.onCompleted: console.log("Monitor.qml created", width, height)
 
     Process {
         id: process

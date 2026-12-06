@@ -25,6 +25,8 @@ Scope {
     }
 
     PanelWindow {
+        //stop the window from blocking input
+
         id: root
 
         //the 'master' window
@@ -62,7 +64,8 @@ Scope {
             id: loader
 
             active: true
-            onLoaded: console.log(item.height)
+            height: 800
+            width: 500
 
             anchors {
                 left: parent.left
@@ -70,7 +73,6 @@ Scope {
             }
 
             sourceComponent: Monitor.Monitor {
-                id: monitor
             }
 
         }
@@ -83,11 +85,6 @@ Scope {
             Region {
                 item: workspaces
             }
-
-            Region {
-                item: monitor
-            }
-            //stop the window from blocking input
 
         }
 
