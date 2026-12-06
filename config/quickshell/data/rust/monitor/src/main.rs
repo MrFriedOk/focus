@@ -70,7 +70,7 @@ struct System {
     mem: Mem,
     #[serde[flatten]]
     disk: Disks,
-    components: Components,
+    //components: Components,
 }
 
 impl Components {
@@ -205,7 +205,7 @@ impl System {
             cpu: Cpu::new(),
             mem: Mem::new(system),
             disk: Disks::new(),
-            components: Components::new(),
+            //components: Components::new(),
         }
     }
 
@@ -213,13 +213,13 @@ impl System {
         system.refresh_cpu_all();
         self.cpu.update(system, system.cpus());
         self.mem.update(system);
-        self.components.update(components);
+        //self.components.update(components);
     }
 }
 
 fn main() {
     let mut system = sysinfo::System::new().unwrap();
-    let dur = sysinfo::MINIMUM_CPU_UPDATE_INTERVAL; //Duration::from_millis(500);
+    let dur = Duration::from_millis(500); //sysinfo::MINIMUM_CPU_UPDATE_INTERVAL
     let mut sys = System::new(&mut system);
     let mut out = stdout().lock();
     let mut components = sysinfo::Components::new().unwrap();
