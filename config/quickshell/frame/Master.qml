@@ -73,16 +73,11 @@ Scope {
             sourceComponent: Monitor.Monitor {
                 id: monitor
 
-                height: monitorArea.containsMouse ? 800 : 300
-                width: monitorArea.containsMouse ? 500 : D.General.bar.gap
+                height: monitorArea.hovered ? 800 : 300
+                width: monitorArea.hovered ? 500 : D.General.bar.gap
 
-                MouseArea {
+                HoverHandler {
                     id: monitorArea
-
-                    anchors {
-                        fill: parent
-                    }
-
                 }
 
             }
@@ -99,7 +94,7 @@ Scope {
             }
 
             Region {
-                item: monitor
+                item: loader.item
             }
 
         }
