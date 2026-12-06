@@ -5,13 +5,18 @@ import qs.data as D
 import "."
 
 Scope {
-    property alias width: root.width
-    property alias height: root.height
+    id: root
+
+    required property int width
+    required property int height
 
     Shape {
         // Component.onCompleted: console.log("Monitor.qml created", width, height)
 
-        id: root
+        id: shape
+
+        width: root.width
+        height: root.height
 
         anchors {
             fill: parent
