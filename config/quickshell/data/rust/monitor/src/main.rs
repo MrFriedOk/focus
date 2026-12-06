@@ -18,7 +18,7 @@ struct Cpu {
     //cpus: [sysinfo::Cpu],
     cpu_global: f32,
     //#[serde[flatten]] an example of something that just fails silently
-    cores: Vec<Core>,
+    cores: Vec<f32>,
 }
 #[derive(Serialize)]
 struct Mem {
@@ -137,12 +137,7 @@ impl Cpu {
         //    .map(|cpu| (cpu.name().to_owned(), cpu.usage()))
         //    .collect();
         //self.cores.content = cores;
-        self.cores = cpus
-            .iter()
-            .map(|core| Core {
-                usage: core.usage(),
-            })
-            .collect::<Vec<Core>>();
+        self.cores = cpus.iter().map(|core| core.usage()).collect::<Vec<f32>>();
     }
 }
 
@@ -226,7 +221,7 @@ fn main() {
     loop {
         std::thread::sleep(dur);
         sys.update(&mut system, &mut components);
-        let Ok(output) = to_string_pretty(&sys) else {
+        let Ok(output) = to_string(&sys) else {
             break;
         };
         // totally not  being lazy on error handling. look, if these commands are failing, then this
