@@ -9,14 +9,16 @@ use std::io::Write;
 #[derive(Serialize)]
 struct Core {
     #[serde[flatten]]
-    content: BTreeMap<String, f32>,
+    //content: BTreeMap<String, f32>, i am assuming that things are numbered, but we'll see
+    usage: f32,
 }
 
 #[derive(Serialize)]
 struct Cpu {
     //cpus: [sysinfo::Cpu],
     cpu_global: f32,
-    cores: Core,
+    //#[serde[flatten]]
+    cores: Vec<Core>,
 }
 #[derive(Serialize)]
 struct Mem {
@@ -68,7 +70,6 @@ struct Components {
 struct System {
     cpu: Cpu,
     mem: Mem,
-    #[serde[flatten]]
     disk: Disks,
     //components: Components,
 }
@@ -123,7 +124,8 @@ impl Swap {
 impl Core {
     fn new() -> Self {
         Self {
-            content: BTreeMap::new(),
+            //content: BTreeMap::new(),
+            usage: 0.,
         }
     }
 }
@@ -132,17 +134,23 @@ impl Cpu {
     fn new() -> Self {
         Self {
             cpu_global: 0.,
-            cores: Core::new(),
+            cores: Vec::new(),
         }
     }
 
     fn update(&mut self, sys: &sysinfo::System, cpus: &[sysinfo::Cpu]) {
         self.cpu_global = sys.global_cpu_usage();
-        let cores: BTreeMap<String, f32> = cpus
+        //let cores: BTreeMap<String, f32> = cpus
+        //    .iter()
+        //    .map(|cpu| (cpu.name().to_owned(), cpu.usage()))
+        //    .collect();
+        //self.cores.content = cores;
+        self.cores = cpus
             .iter()
-            .map(|cpu| (cpu.name().to_owned(), cpu.usage()))
-            .collect();
-        self.cores.content = cores;
+            .map(|core| Core {
+                usage: core.usage(),
+            })
+            .collect::<Vec<Core>>();
     }
 }
 
