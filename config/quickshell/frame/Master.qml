@@ -58,8 +58,13 @@ Scope {
         P.VolumePopup {
         }
 
-        Monitor {
-            id: monitor
+        Loader {
+            active: true
+
+            sourceComponent: Monitor {
+                id: monitor
+            }
+
         }
 
         mask: Region {

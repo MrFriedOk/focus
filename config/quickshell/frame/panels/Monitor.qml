@@ -10,16 +10,9 @@ Scope {
         running: true
 
         stdout: StdioCollector {
-            onStreamFinished: console.log(text)
+            onStreamFinished: console.log("hi")
         }
 
-    }
-
-    Loader {
-        id: loader
-
-        active: true
-        sourceComponent: process
     }
 
 }
