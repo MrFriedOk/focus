@@ -37,6 +37,7 @@ Ensure you have the below installed. Configuration may not be necessary
 - `pipewire`, required for audio ctl and monitoring.
 - `quickshell`, Quickshell is the majority of this rice.
 - `upower`, required for battery monitoring. Shell checks for battery, so if it is not installed, the widget probably wont show up.
+- A font. `noto-fonts` is a good choice, and is what is used in the Quickshell config. Text will still show up if you're missing a specific font.
 
 #### Others
 
@@ -48,8 +49,7 @@ Mostly for my convenience, but these are things I have installed/configured/used
 - `fish`, shell
 - `starship`, fish initializes starship. No config required, but this rice does not have any config for it, so defaults will be used.
 - `eza`, better `ls`. Included in fish config.
-- `ttf-atkinson-hyperlegible`, font in the kitty config. Not necessary, just make sure you have _a_ font installed.
-- NMS GeoSans, stylized font used in Quickshell. Also not necessary, but looks kinda cool [find it here](https://github.com/NMSCD/No-Mans-Sky-Universal-Font/).
+- `ttf-atkinson-hyperlegible`, font in the kitty config. Not necessary, just make sure you have _a_ font installed. Wait does this even work? Nevermind, I'll just leave this here.
 
 ### Guide
 
