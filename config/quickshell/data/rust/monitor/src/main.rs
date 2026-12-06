@@ -7,7 +7,7 @@ use serde_json::to_string_pretty;
 struct Cpu {
     //cpus: [sysinfo::Cpu],
     cpu_global: f32,
-    names: String,
+    cores: i32,
 }
 #[derive(Serialize)]
 struct Mem {
@@ -26,19 +26,20 @@ struct System {
 }
 
 impl Cpu {
-    fn new() -> Self {
+    fn new(sys: &sysinfo::System) -> Self {
         Self {
             cpu_global: 0.,
-            names: String::new(),
+            //names: String::new(),
+            cores: sys.cpus().len() as i32,
         }
     }
 
     fn update(&mut self, sys: &sysinfo::System, cpus: &[sysinfo::Cpu]) {
         self.cpu_global = sys.global_cpu_usage();
-        self.names = cpus
-            .iter()
-            .map(|cpu| cpu.name().to_owned())
-            .collect::<String>();
+        //self.names = cpus
+        //    .iter()
+        //    .map(|cpu| cpu.name().to_owned())
+        //    .collect::<String>();
     }
 }
 
@@ -69,7 +70,7 @@ impl Disk {
 impl System {
     fn new(system: &sysinfo::System) -> Self {
         Self {
-            cpu: Cpu::new(),
+            cpu: Cpu::new(&system),
             mem: Mem::new(&system),
 
             disk: Disk::new(),
