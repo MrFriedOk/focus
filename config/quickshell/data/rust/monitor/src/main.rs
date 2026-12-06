@@ -80,15 +80,22 @@ impl Components {
         }
     }
 
-    fn update(&mut self, components: &sysinfo::Components) {
-        components.iter().map(|component| Component::new(component));
+    fn update(&mut self, components: &mut sysinfo::Components) {
+        components.refresh(true);
+        self.components = components
+            .iter()
+            .map(|component| Component::new(component))
+            .collect::<Vec<Component>>();
     }
 }
 
 impl Component {
     fn new(component: &sysinfo::Component) -> Self {
         Self {
-            content: BTreeMap::from([(&component.label(), ComponentInfo::new(&component))]),
+            content: BTreeMap::from([(
+                component.label().to_owned(),
+                ComponentInfo::new(&component),
+            )]),
         }
     }
 }
@@ -202,7 +209,7 @@ impl System {
         }
     }
 
-    fn update(&mut self, system: &mut sysinfo::System, components: &sysinfo::Components) {
+    fn update(&mut self, system: &mut sysinfo::System, components: &mut sysinfo::Components) {
         system.refresh_cpu_all();
         self.cpu.update(system, system.cpus());
         self.mem.update(system);
@@ -215,10 +222,10 @@ fn main() {
     let dur = sysinfo::MINIMUM_CPU_UPDATE_INTERVAL; //Duration::from_millis(500);
     let mut sys = System::new(&mut system);
     let mut out = stdout().lock();
-    let components = sysinfo::Components::new().unwrap();
+    let mut components = sysinfo::Components::new().unwrap();
     loop {
         std::thread::sleep(dur);
-        sys.update(&mut system, &components);
+        sys.update(&mut system, &mut components);
         let Ok(output) = to_string_pretty(&sys) else {
             break;
         };
