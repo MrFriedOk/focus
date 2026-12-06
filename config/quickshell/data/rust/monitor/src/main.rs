@@ -18,8 +18,8 @@ struct Cpu {
 #[derive(Serialize)]
 struct Mem {
     used: u64,
-    free: u64,
     total: u64,
+    swap: Swap,
 }
 #[derive(Serialize)]
 struct Disks {
@@ -41,11 +41,29 @@ struct DiskInfo {
 }
 
 #[derive(Serialize)]
+struct Swap {
+    total: u64,
+    used: u64,
+}
+
+#[derive(Serialize)]
 struct System {
     cpu: Cpu,
     mem: Mem,
     #[serde[flatten]]
     disk: Disks,
+}
+
+impl Swap {
+    fn new(sys: &sysinfo::System) -> Self {
+        Self {
+            total: sys.total_swap(),
+            used: sys.used_swap(),
+        }
+    }
+    fn update(&mut self, sys: &sysinfo::System) {
+        self.used = sys.used_swap();
+    }
 }
 
 impl Core {
@@ -79,15 +97,15 @@ impl Mem {
         sys.refresh_memory();
         Self {
             total: sys.total_memory(), //probably dont need to update this
-            free: 0,
             used: 0,
+            swap: Swap::new(sys),
         }
     }
 
     fn update(&mut self, sys: &mut sysinfo::System) {
         sys.refresh_memory();
         self.used = sys.used_memory();
-        self.free = sys.free_memory();
+        self.swap.update(sys);
     }
 }
 
