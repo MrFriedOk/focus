@@ -1,8 +1,9 @@
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import QtQuick.Shapes
 
-Scope {
+Shape {
     Process {
         id: process
 
@@ -13,6 +14,13 @@ Scope {
             onStreamFinished: console.log("hi")
         }
 
+    }
+
+    Timer {
+        interval: 1000
+        onTriggered: console.log(process.command)
+        repeat: true
+        running: true
     }
 
 }

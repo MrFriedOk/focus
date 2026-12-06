@@ -63,6 +63,12 @@ Scope {
 
             sourceComponent: Monitor {
                 id: monitor
+
+                anchors {
+                    left: root.left
+                    verticalCenter: root.verticalCenter
+                }
+
             }
 
         }
