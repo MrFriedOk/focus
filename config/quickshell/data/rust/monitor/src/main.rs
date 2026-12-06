@@ -1,4 +1,4 @@
-use std::{collections::BTreeMap, fs::read_to_string, path::Path, time::Duration};
+use std::{collections::BTreeMap, ffi::OsStr, fs::read_to_string, path::Path, time::Duration};
 
 use serde::Serialize;
 use serde_json::to_string_pretty;
@@ -95,17 +95,21 @@ impl Disks {
         let disks = sysinfo::Disks::new().unwrap();
         disks.refresh(true);
         Self {
-            disks: disks.iter().map(|disk| Disk {
-                content: (
-                    disk.name().to_owned(),
-                    DiskInfo {
-                        fs: disk.file_system(),
-                        mp: disk.mount_point(),
-                        total: disk.total_space(),
-                        available: disk.available_space(),
+            disks: disks
+                .iter()
+                .map(|disk| Disk {
+                    content: {
+                        BTreeMap::from(
+                        disk.name().to_str().to_owned(),
+                        DiskInfo {
+                            fs: disk.file_system(),
+                            mp: disk.mount_point().to_str(),
+                            total: disk.total_space(),
+                            available: disk.available_space(),
+                            )};
                     },
-                ),
-            }),
+                })
+                .collect::<Vec<Disk>>(),
         }
     }
 }
