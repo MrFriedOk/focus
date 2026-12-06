@@ -8,7 +8,7 @@ use std::io::Write;
 
 #[derive(Serialize)]
 struct Core {
-    #[serde[flatten]]
+    //#[serde[flatten]]
     //content: BTreeMap<String, f32>, i am assuming that things are numbered, but we'll see
     usage: f32,
 }
@@ -121,15 +121,6 @@ impl Swap {
     }
 }
 
-impl Core {
-    fn new() -> Self {
-        Self {
-            //content: BTreeMap::new(),
-            usage: 0.,
-        }
-    }
-}
-
 impl Cpu {
     fn new() -> Self {
         Self {
@@ -234,7 +225,7 @@ fn main() {
     loop {
         std::thread::sleep(dur);
         sys.update(&mut system, &mut components);
-        let Ok(output) = to_string(&sys) else {
+        let Ok(output) = to_string_pretty(&sys) else {
             break;
         };
         // totally not  being lazy on error handling. look, if these commands are failing, then this
