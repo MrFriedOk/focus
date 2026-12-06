@@ -103,15 +103,16 @@ impl DiskInfo {
 
 impl Disks {
     fn new() -> Self {
-        let disks = sysinfo::Disks::new().unwrap();
+        let mut disks = sysinfo::Disks::new().unwrap();
         disks.refresh(true);
         Self {
             disks: disks
                 .iter()
                 .map(|disk| Disk {
-                    content: {
-                        BTreeMap::from((disk.name().to_str().to_owned(), DiskInfo::new(disk)));
-                    },
+                    content: BTreeMap::from([(
+                        disk.name().to_string_lossy().to_string(),
+                        DiskInfo::new(disk),
+                    )]),
                 })
                 .collect::<Vec<Disk>>(),
         }
