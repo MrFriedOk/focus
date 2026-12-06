@@ -90,6 +90,17 @@ impl Mem {
     }
 }
 
+impl DiskInfo {
+    fn new(disk: &sysinfo::Disk) -> Self {
+        Self {
+            fs: disk.file_system().to_string_lossy().to_string(),
+            mp: disk.mount_point().to_string_lossy().to_string(),
+            total: disk.total_space(),
+            available: disk.available_space(),
+        }
+    }
+}
+
 impl Disks {
     fn new() -> Self {
         let disks = sysinfo::Disks::new().unwrap();
@@ -99,14 +110,7 @@ impl Disks {
                 .iter()
                 .map(|disk| Disk {
                     content: {
-                        BTreeMap::from(
-                        disk.name().to_str().to_owned(),
-                        DiskInfo {
-                            fs: disk.file_system(),
-                            mp: disk.mount_point().to_str(),
-                            total: disk.total_space(),
-                            available: disk.available_space(),
-                            )};
+                        BTreeMap::from((disk.name().to_str().to_owned(), DiskInfo::new(disk)));
                     },
                 })
                 .collect::<Vec<Disk>>(),
