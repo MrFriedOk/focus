@@ -63,7 +63,8 @@ impl Cpu {
 }
 
 impl Mem {
-    fn new(sys: &sysinfo::System) -> Self {
+    fn new(sys: &mut sysinfo::System) -> Self {
+        sys.refresh_memory();
         Self {
             total: sys.total_memory(), //probably dont need to update this
             free: 0,
@@ -87,10 +88,10 @@ impl Disk {
 }
 
 impl System {
-    fn new(system: &sysinfo::System) -> Self {
+    fn new(system: &mut sysinfo::System) -> Self {
         Self {
             cpu: Cpu::new(),
-            mem: Mem::new(&system),
+            mem: Mem::new(system),
 
             disk: Disk::new(),
         }
@@ -107,8 +108,8 @@ impl System {
 fn main() {
     let mut system = sysinfo::System::new().unwrap();
     let dur = Duration::from_millis(500);
-    let mut sys = System::new(&system);
-    //system.refresh_cpu_all();
+    let mut sys = System::new(&mut system);
+    //system.refresh_all();
     loop {
         std::thread::sleep(dur);
         sys.update(&mut system);
