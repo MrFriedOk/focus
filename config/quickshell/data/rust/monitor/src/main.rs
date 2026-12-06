@@ -81,23 +81,23 @@ impl Components {
     }
 
     fn update(&mut self, components: &sysinfo::Components) {
-        for component in self.components {
-            component.update();
-        }
+        components.iter().map(|component| Component::new(component));
     }
 }
 
 impl Component {
-    fn new() -> Self {
+    fn new(component: &sysinfo::Component) -> Self {
         Self {
-            content: BTreeMap::new(),
+            content: BTreeMap::from([(&component.label(), ComponentInfo::new(&component))]),
         }
     }
 }
 
 impl ComponentInfo {
-    fn new() -> Self {
-        Self {}
+    fn new(component: &sysinfo::Component) -> Self {
+        Self {
+            temp: component.temperature().unwrap(),
+        }
     }
 }
 
