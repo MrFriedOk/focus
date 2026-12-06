@@ -7,7 +7,7 @@ use serde_json::to_string_pretty;
 struct Cpu {
     //cpus: [sysinfo::Cpu],
     cpu_global: f32,
-    cores: i32,
+    cores: usize,
 }
 #[derive(Serialize)]
 struct Mem {
@@ -27,10 +27,12 @@ struct System {
 
 impl Cpu {
     fn new(sys: &sysinfo::System) -> Self {
+        let cores = sys.cpus().len();
+        println!("{}", cores);
         Self {
             cpu_global: 0.,
             //names: String::new(),
-            cores: sys.cpus().len() as i32,
+            cores,
         }
     }
 
@@ -89,6 +91,7 @@ fn main() {
     let mut system = sysinfo::System::new().unwrap();
     let dur = Duration::from_millis(500);
     let mut sys = System::new(&system);
+    system.refresh_all();
     loop {
         std::thread::sleep(dur);
         sys.update(&mut system);
