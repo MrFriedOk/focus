@@ -8,16 +8,16 @@ use std::io::Write;
 
 #[derive(Serialize)]
 struct Core {
-    //#[serde[flatten]]
     //content: BTreeMap<String, f32>, i am assuming that things are numbered, but we'll see
-    content: BTreeMap<String, f32>,
+    #[serde[flatten]]
+    usage: f32,
 }
 
 #[derive(Serialize)]
 struct Cpu {
     //cpus: [sysinfo::Cpu],
     cpu_global: f32,
-    //#[serde[flatten]]
+    //#[serde[flatten]] an example of something that just fails silently
     cores: Vec<Core>,
 }
 #[derive(Serialize)]
@@ -140,7 +140,7 @@ impl Cpu {
         self.cores = cpus
             .iter()
             .map(|core| Core {
-                content: BTreeMap::from([(core.name(), core.usage())]),
+                usage: core.usage(),
             })
             .collect::<Vec<Core>>();
     }
