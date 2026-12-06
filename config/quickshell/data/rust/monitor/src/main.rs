@@ -50,7 +50,9 @@ struct Swap {
 }
 
 #[derive(Serialize)]
-struct ComponentInfo {}
+struct ComponentInfo {
+    temp: f32,
+}
 
 #[derive(Serialize)]
 struct Component {
@@ -69,6 +71,28 @@ struct System {
     #[serde[flatten]]
     disk: Disks,
     components: Components,
+}
+
+impl Components {
+    fn new() -> Self {
+        Self {
+            components: Vec::new(),
+        }
+    }
+}
+
+impl Component {
+    fn new() -> Self {
+        Self {
+            content: BTreeMap::new(),
+        }
+    }
+}
+
+impl ComponentInfo {
+    fn new() -> Self {
+        Self {}
+    }
 }
 
 impl Swap {
