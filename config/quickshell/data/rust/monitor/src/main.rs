@@ -44,6 +44,7 @@ struct DiskInfo {
 struct System {
     cpu: Cpu,
     mem: Mem,
+    #[serde[flatten]]
     disk: Disks,
 }
 
@@ -108,6 +109,13 @@ impl Disks {
         Self {
             disks: disks
                 .iter()
+                .filter(|disk| {
+                    disk.file_system()
+                        .to_string_lossy()
+                        .to_string()
+                        .to_lowercase()
+                        != "overlay"
+                })
                 .map(|disk| Disk {
                     content: BTreeMap::from([(
                         disk.name().to_string_lossy().to_string(),
