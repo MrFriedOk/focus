@@ -1,7 +1,10 @@
-use std::{collections::BTreeMap, ffi::OsStr, fs::read_to_string, path::Path, time::Duration};
+use std::{
+    collections::BTreeMap, ffi::OsStr, fs::read_to_string, io::stdout, path::Path, time::Duration,
+};
 
 use serde::Serialize;
-use serde_json::to_string_pretty;
+use serde_json::{to_string, to_string_pretty};
+use std::io::Write;
 
 #[derive(Serialize)]
 struct Core {
@@ -164,14 +167,22 @@ impl System {
 
 fn main() {
     let mut system = sysinfo::System::new().unwrap();
-    let dur = Duration::from_millis(500);
+    let dur = sysinfo::MINIMUM_CPU_UPDATE_INTERVAL; //Duration::from_millis(500);
     let mut sys = System::new(&mut system);
+    let mut out = stdout().lock();
     loop {
         std::thread::sleep(dur);
         sys.update(&mut system);
-        let output = to_string_pretty(&sys).unwrap();
+        let Ok(output) = to_string_pretty(&sys) else {
+            break;
+        };
         // totally not  being lazy on error handling. look, if these commands are failing, then this
         // script doesn't need to be running anyway
-        println!("{}", output);
+        if writeln!(out, "{}", output).is_err() {
+            break;
+        }
+
+        //safety measure so accurate info gets across
+        out.flush().unwrap();
     }
 }
