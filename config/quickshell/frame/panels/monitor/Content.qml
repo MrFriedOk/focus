@@ -1,6 +1,42 @@
 import Quickshell
 import QtQuick
 import qs.data as D
+import qs.common
+import Quickshell.Io
 
 Item {
+    readonly property var content: process.stuff
+    readonly property var cpu: content.cpu
+    readonly property var disks: content.disks
+    readonly property var memory: content.mem
+    readonly property var cores: cpu.cores
+
+    Process {
+        //console.log(data);
+
+        id: process
+
+        property var stuff: ""
+
+        command: [Quickshell.shellPath("data/rust/monitor/monitor")]
+        running: true
+
+        stdout: SplitParser {
+            onRead: (out) => {
+                const data = JSON.parse(out);
+                process.stuff = data;
+            }
+        }
+
+        stderr: SplitParser {
+            onRead: (err) => {
+                console.log(err);
+            }
+        }
+
+    }
+
+    ArcGauge {
+    }
+
 }
