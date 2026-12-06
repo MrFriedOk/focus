@@ -4,10 +4,16 @@ use serde::Serialize;
 use serde_json::to_string_pretty;
 
 #[derive(Serialize)]
+struct Core {
+    name: String,
+    usage: f32,
+}
+
+#[derive(Serialize)]
 struct Cpu {
     //cpus: [sysinfo::Cpu],
     cpu_global: f32,
-    cores: usize,
+    cores: Vec<Core>,
 }
 #[derive(Serialize)]
 struct Mem {
@@ -26,18 +32,24 @@ struct System {
 }
 
 impl Cpu {
-    fn new(sys: &sysinfo::System) -> Self {
-        let cores = sys.cpus().len();
-        println!("{}", cores);
+    fn new() -> Self {
         Self {
             cpu_global: 0.,
             //names: String::new(),
-            cores,
+            cores: Vec::new(),
         }
     }
 
     fn update(&mut self, sys: &sysinfo::System, cpus: &[sysinfo::Cpu]) {
         self.cpu_global = sys.global_cpu_usage();
+        let cores = cpus
+            .iter()
+            .map(|cpu| Core {
+                name: cpu.name().to_owned(),
+                usage: cpu.usage(),
+            })
+            .collect::<Vec<Core>>();
+        self.cores.push(cores);
         //self.names = cpus
         //    .iter()
         //    .map(|cpu| cpu.name().to_owned())
@@ -72,7 +84,7 @@ impl Disk {
 impl System {
     fn new(system: &sysinfo::System) -> Self {
         Self {
-            cpu: Cpu::new(&system),
+            cpu: Cpu::new(),
             mem: Mem::new(&system),
 
             disk: Disk::new(),
@@ -91,7 +103,7 @@ fn main() {
     let mut system = sysinfo::System::new().unwrap();
     let dur = Duration::from_millis(500);
     let mut sys = System::new(&system);
-    system.refresh_all();
+    //system.refresh_cpu_all();
     loop {
         std::thread::sleep(dur);
         sys.update(&mut system);
