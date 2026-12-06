@@ -2,6 +2,7 @@ use std::{collections::BTreeMap, fs::read_to_string, path::Path, time::Duration}
 
 use serde::Serialize;
 use serde_json::to_string_pretty;
+use sysinfo::Disks;
 
 #[derive(Serialize)]
 struct Core {
@@ -81,6 +82,7 @@ impl Mem {
 
 impl Disk {
     fn new() -> Self {
+        let disks = Disks::new().unwrap();
         Self {}
     }
 
