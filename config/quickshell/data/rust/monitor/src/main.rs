@@ -10,7 +10,7 @@ use std::io::Write;
 struct Core {
     //#[serde[flatten]]
     //content: BTreeMap<String, f32>, i am assuming that things are numbered, but we'll see
-    usage: f32,
+    content: BTreeMap<String, f32>,
 }
 
 #[derive(Serialize)]
@@ -70,6 +70,7 @@ struct Components {
 struct System {
     cpu: Cpu,
     mem: Mem,
+    #[serde[flatten]]
     disk: Disks,
     //components: Components,
 }
@@ -139,7 +140,7 @@ impl Cpu {
         self.cores = cpus
             .iter()
             .map(|core| Core {
-                usage: core.usage(),
+                content: BTreeMap::from([(core.name(), core.usage())]),
             })
             .collect::<Vec<Core>>();
     }
