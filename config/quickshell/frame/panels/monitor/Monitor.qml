@@ -7,15 +7,20 @@ import qs.data as D
 Shape {
     id: root
 
-    readonly property string content: ""
+    readonly property var content: process.stuff
+    readonly property var cpu: content.cpu
+    readonly property var disks: content.disks
+    readonly property var memory: content.mem
 
     visible: false
     Component.onCompleted: console.log("Monitor.qml created", width, height)
 
     Process {
+        //console.log(data);
+
         id: process
 
-        property string stuff: ""
+        property var stuff: ""
 
         command: [Quickshell.shellPath("data/rust/monitor/monitor")]
         running: true
@@ -23,7 +28,7 @@ Shape {
         stdout: SplitParser {
             onRead: (out) => {
                 const data = JSON.parse(out);
-                console.log(data);
+                process.stuff = data;
             }
         }
 
