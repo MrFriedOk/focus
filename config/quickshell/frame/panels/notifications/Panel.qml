@@ -4,19 +4,45 @@ import QtQuick
 import QtQuick.Shapes
 
 Item {
+    id: root
+
     width: 200
     height: 150
 
     anchors {
         top: parent.top
         right: parent.right
+        topMargin: D.General.bar.size
+        rightMargin: D.General.bar.gap
     }
 
     Rectangle {
         anchors.fill: parent
+        color: "transparent"
     }
 
     Shape {
+        anchors {
+            fill: parent
+        }
+
+        ShapePath {
+            id: path
+
+            property int r: D.General.radius
+
+            startX: -r
+            startY: 0
+
+            PathArc {
+                x: 0
+                y: root.height
+                radiusX: path.r
+                radiusY: path.r
+            }
+
+        }
+
     }
 
 }
