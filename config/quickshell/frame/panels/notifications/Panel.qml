@@ -35,7 +35,14 @@ Item {
         }
 
         C.PlaybackText {
-            text: "hgegqi" //root.notif.appName
+            text: root.notif.appName
+
+            anchors {
+                top: parent.top
+                topMargin: 10
+            }
+            //root.notif.appName
+
         }
 
     }

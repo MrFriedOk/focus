@@ -4,6 +4,6 @@ import Quickshell.Services.Notifications
 import QtQuick
 
 Singleton {
-    property var notifs: null
-    property var notif: null
+    property var notifs: []
+    property var notif: ""
 }
