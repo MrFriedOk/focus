@@ -8,18 +8,25 @@ Item {
     id: root
 
     property real progress: notif != "" ? 1 : 0
-    readonly property var notif: D.Notifications.notif
+    property var notif: D.Notifications.notif
 
     width: 300
     height: 125
 
     Connections {
         function onNotifChanged() {
-            root.show = true;
+            //root.show = true;
             buffer.restart();
         }
 
         target: root.notif
+    }
+
+    Timer {
+        id: buffer
+
+        onTriggered: root.notif = ""
+        interval: 2000
     }
 
     anchors {
