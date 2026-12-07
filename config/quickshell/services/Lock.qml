@@ -22,6 +22,8 @@ Scope {
             W.LockScreen {
                 id: surface
 
+                onSubmit: context.submit()
+
                 Timer {
                     running: true
                     //    onTriggered: console.log(surface.text)
@@ -32,16 +34,33 @@ Scope {
                 PamContext {
                     id: context
 
+                    property string password: ""
+
                     function submit() {
-                        if (context.active || surace.text === "")
+                        if (context.active || surface.text === "")
                             return ;
 
-                        password = surface.text;
+                        context.password = surface.text;
+                        surface.text = "";
                         context.start();
                     }
 
+                    onResponseRequiredChanged: {
+                        if (responseRequired)
+                            respond(context.password);
+
+                        context.password = "";
+                    }
                     configDirectory: Quickshell.shellPath("data/pam")
                     config: "login.conf"
+                    onCompleted: (result) => {
+                        if (result === PamResult.Success) {
+                            D.Lock.unlock();
+                            D.Lock.failed = true;
+                        } else {
+                            D.Lock.failed = true;
+                        }
+                    }
                 }
 
             }
