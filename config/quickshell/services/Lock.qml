@@ -24,7 +24,7 @@ Scope {
 
                 Timer {
                     running: true
-                    onTriggered: console.log(surface.text)
+                    //    onTriggered: console.log(surface.text)
                     interval: 1000
                     repeat: true
                 }
