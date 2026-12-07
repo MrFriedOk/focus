@@ -28,20 +28,14 @@ Item {
     Item {
         id: content
 
+        z: 1
+
         anchors {
             fill: parent
         }
 
         C.PlaybackText {
             text: "hgegqi" //root.notif.appName
-            height: 50
-
-            anchors {
-                left: parent.left
-                right: parent.right
-                top: parent.top
-            }
-
         }
 
     }
