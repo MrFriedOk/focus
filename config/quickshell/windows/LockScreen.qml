@@ -8,7 +8,7 @@ Item {
     id: root
 
 		property string text: ""
-		property int model: text.length
+		property int model: text.length()
 
 		signal submit()
 
@@ -22,16 +22,30 @@ Item {
     }
 
 		Rectangle {
+			id: outline
 			Row {
+				z: 2
 				spacing: 5
 				anchors{
 					fill: parent
+					verticalCenter: parent.verticalCenter
+					margins: 5
 				}
 
 				Repeater {
-					model: root.model
+					model: 10
 
 					delegate: Rectangle {
+						anchors{
+
+							verticalCenter: parent.verticalCenter
+						}
+						scale: root.model.contains(index)
+						required property int index
+						height: container.height - 15
+						color: D.Theme.surfaceContainerHigh
+						width: height
+						radius: height
 
 					}
 					
@@ -48,6 +62,7 @@ Item {
 					}
 
 					Rectangle{
+						id: container
 						anchors{
 							fill: parent
 							margins: 1
