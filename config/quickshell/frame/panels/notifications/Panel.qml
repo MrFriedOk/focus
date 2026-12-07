@@ -9,7 +9,7 @@ Item {
     id: root
 
     property real progress: notif !== null ? 1 : 0
-    property var notif: D.Notifications.notif
+    readonly property var notif: D.Notifications.notif
 
     width: 300
     height: 125 * progress
@@ -26,7 +26,7 @@ Item {
     Timer {
         id: buffer
 
-        onTriggered: root.notif = null
+        onTriggered: D.Notifications.notif = null
         interval: 2000
     }
 
