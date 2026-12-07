@@ -13,6 +13,7 @@ Scope {
         onNotification: (notification) => {
             notification.tracked = true;
             D.Notifications.notifs.push(notification);
+            D.Notifications.notif = "";
             D.Notifications.notif = notification;
         }
     }

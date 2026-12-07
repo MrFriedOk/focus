@@ -7,7 +7,7 @@ import qs.common as C
 Item {
     id: root
 
-    property real progress: 1
+    property real progress: notif != "" ? 1 : 0
     readonly property var notif: D.Notifications.notif
 
     width: 300
@@ -47,6 +47,10 @@ Item {
             //wonderful reuse of... this text.
             text: root.notif.appName
 
+            font {
+                bold: true
+            }
+
             anchors {
                 top: parent.top
                 topMargin: 10
@@ -56,11 +60,11 @@ Item {
         }
 
         C.PlaybackText {
-            text: root.notif.body
+            text: root.notif.summary
 
             anchors {
                 top: parent.top
-                topMargin: 30
+                topMargin: 40
             }
 
         }
