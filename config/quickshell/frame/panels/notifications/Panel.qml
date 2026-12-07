@@ -7,11 +7,11 @@ import qs.common as C
 Item {
     id: root
 
-    property real progress: notif != "" ? 1 : 0
+    property real progress: notif !== null ? 1 : 0
     property var notif: D.Notifications.notif
 
-    width: 300
-    height: 125
+    width: 300 * progress
+    height: 125 * progress
 
     Connections {
         function onNotifChanged() {
@@ -19,13 +19,13 @@ Item {
             buffer.restart();
         }
 
-        target: root.notif
+        target: root
     }
 
     Timer {
         id: buffer
 
-        onTriggered: root.notif = ""
+        onTriggered: root.notif = null
         interval: 2000
     }
 

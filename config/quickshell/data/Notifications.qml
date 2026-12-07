@@ -5,5 +5,5 @@ import QtQuick
 
 Singleton {
     property var notifs: []
-    property var notif: ""
+    property var notif: null
 }
