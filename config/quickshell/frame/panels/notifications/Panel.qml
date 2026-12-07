@@ -13,6 +13,15 @@ Item {
     width: 300
     height: 125
 
+    Connections {
+        function onNotifChanged() {
+            root.show = true;
+            buffer.restart();
+        }
+
+        target: root.notif
+    }
+
     anchors {
         top: parent.top
         right: parent.right
@@ -35,6 +44,7 @@ Item {
         }
 
         C.PlaybackText {
+            //wonderful reuse of... this text.
             text: root.notif.appName
 
             anchors {
@@ -42,6 +52,16 @@ Item {
                 topMargin: 10
             }
             //root.notif.appName
+
+        }
+
+        C.PlaybackText {
+            text: root.notif.body
+
+            anchors {
+                top: parent.top
+                topMargin: 30
+            }
 
         }
 
