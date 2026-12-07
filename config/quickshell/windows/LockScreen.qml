@@ -8,7 +8,7 @@ Item {
     id: root
 
 		property string text: ""
-		property int model: text.length()
+		property int model: text.length
 
 		signal submit()
 
@@ -29,20 +29,27 @@ Item {
 				anchors{
 					fill: parent
 					verticalCenter: parent.verticalCenter
-					margins: 5
+					margins: 15
 				}
 
 				Repeater {
-					model: 10
+					model: 11
 
 					delegate: Rectangle {
+						property bool filled: index < root.model
 						anchors{
 
 							verticalCenter: parent.verticalCenter
 						}
-						scale: root.model.contains(index)
+						scale: filled ? 1 : 0
+						Behavior on scale {
+							NumberAnimation {
+								duration: D.General.anim.dur
+								easing: Easing.InOutQuad
+							}
+						}
 						required property int index
-						height: container.height - 15
+						height: container.height - 20
 						color: D.Theme.surfaceContainerHigh
 						width: height
 						radius: height
