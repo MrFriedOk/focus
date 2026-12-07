@@ -1,6 +1,7 @@
 import Quickshell
 import QtQuick
 import Quickshell.Services.Notifications
+import qs.data as D
 
 Scope {
     NotificationServer {
@@ -9,9 +10,11 @@ Scope {
         actionsSupported: true
         imageSupported: true
         bodyMarkupSupported: false
-
-        onNotification: notification => {
+        onNotification: (notification) => {
             notification.tracked = true;
+            D.Notifications.notifs.push(notification);
+            D.Notifications.notif = notification;
         }
     }
+
 }

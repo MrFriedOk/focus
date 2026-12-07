@@ -95,7 +95,7 @@ Shape {
         startX: 0 + root.gap
         startY: 0
         strokeWidth: -1
-        fillColor: D.Theme.surface
+        fillColor: "transparent" //D.Theme.surface
 
         PathArc {
             radiusX: path.r

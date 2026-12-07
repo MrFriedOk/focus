@@ -7,7 +7,7 @@ Item {
     id: root
 
     width: 200
-    height: 150
+    height: 100
 
     anchors {
         top: parent.top
