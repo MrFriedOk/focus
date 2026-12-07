@@ -5,11 +5,11 @@ import qs.data as D
 import Quickshell.Services.Pam
 
 Item {
-    //signal submit(password: string)
-
     id: root
 
     property string text: ""
+
+    signal submit()
 
     anchors {
         fill: parent
@@ -33,6 +33,7 @@ Item {
             echoMode: TextInput.NoEcho
             onTextChanged: root.text = text
             focus: true
+            onAccepted: root.submit()
 
             anchors {
                 fill: parent

@@ -32,6 +32,14 @@ Scope {
                 PamContext {
                     id: context
 
+                    function submit() {
+                        if (context.active || surace.text === "")
+                            return ;
+
+                        password = surface.text;
+                        context.start();
+                    }
+
                     configDirectory: Quickshell.shellPath("data/pam")
                     config: "login.conf"
                 }
