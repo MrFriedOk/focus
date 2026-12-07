@@ -8,7 +8,7 @@ Singleton {
 	property bool bluetoothPanel: false
 
 	function toggle(tProperty: var): void {
-		const list<string> properties: [bluetoothPanel];
+		const properties = [bluetoothPanel];
 		for (const p of properties) {
 			root[p] = !root[p]
 		}
