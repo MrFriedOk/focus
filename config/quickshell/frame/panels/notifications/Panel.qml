@@ -11,6 +11,11 @@ Item {
     property real progress: notif !== null ? 1 : 0
     readonly property var notif: D.Notifications.notif
 
+    onNotifChanged: {
+        if (notif.urgency === NotificationUrgency.Critical)
+            urgent.start();
+
+    }
     width: 300
     height: 125 * progress
 
@@ -27,18 +32,18 @@ Item {
     }
 
     SequentialAnimation {
-        running: true
+        id: urgent
 
         ColorAnimation {
             target: path
-            property: "color"
+            property: "fillColor"
             to: D.Theme.error
             duration: D.General.anim.dur
         }
 
         ColorAnimation {
             target: path
-            property: "color"
+            property: "fillColor"
             to: D.Theme.surface
             duration: D.General.anim.dur
         }
