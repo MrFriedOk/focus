@@ -51,6 +51,7 @@ Item {
                 y: root.height
                 radiusX: path.r
                 radiusY: path.r
+                direction: PathArc.Counterclockwise
             }
 
             PathLine {
