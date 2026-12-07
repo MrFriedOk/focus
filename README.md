@@ -66,7 +66,7 @@ System-level configuring/installs are not handled.
 Ensure you have the below installed. Configuration may not be necessary
 
 ### Dependencies
-A minimum of 6MiB disk space is recommended. Not huge, but custom binaries are included besides Quickshell (and all the other dependencies) which add up. Quickshell also doesn't fare well against low RAM, you'll probably want ["the standard"](https://www.hp.com/us-en/tech-takes/components/buyers-guide/how-much-ram-do-i-need-every-use.html) free. Haven't tried on anything below 16GB though. From what I have seen, Quickshell can use 200MB-500MB memory, which is diabolical. I should try to optimize, but even completely unconfigured Quickshell lands in that range. 
+A minimum of 6MiB disk space is required. Not huge, but custom binaries are included besides Quickshell (and all the other dependencies) which add up. Quickshell also doesn't fare well against low RAM, you'll probably want ["the standard"](https://www.hp.com/us-en/tech-takes/components/buyers-guide/how-much-ram-do-i-need-every-use.html) free. Haven't tried on anything below 16GB though. From what I have seen, Quickshell can use 200MB-500MB memory, which is diabolical. I should try to optimize, but even completely unconfigured Quickshell lands in that range. For now, Sam Altman might be satisfied with the current usage. Just be sure to sprinkle in a few Chrome tabs too.
 - `hyprland`, this is a Hyprland rice.
 - `pipewire`, required for audio ctl and monitoring.
 - `quickshell`, Quickshell is the majority of this rice.
@@ -117,8 +117,9 @@ Mentioned before, highly subjective keybinds. Hyprland's keybinding is the bare 
 - Some audio keys bindings set up (vol up/down), just set the XF86 bindings so your keyboard may not have them
 - Super arrow, focus in direction
 - Super Shift arrow, move window in direction
-- Super W, wallpaper selector (does ***NOT*** work right now)
+- Super W, wallpaper selector (does **_NOT_** work right now)
 - Left Super, open the launcher (major WIP, MPRIS is the only implemented widget)
+- Super L, lock session. UI not finished, PAM auth works.
 
 Nothing in the Quickshell aspect is really interactive as of now, but the clock, being the only one of its kind for now (a `Dragable`, horrid spelling) can be moved around and stuff. Its position is saved to disk when placed down, so it will stay.
 
@@ -136,4 +137,4 @@ The volume gauge can be scrolled to increase/decrease. I really need to fix it t
 - [`serde-json`](https://docs.rs/serde_json/latest/serde_json/)
 - [`serde`](https://serde.rs/)
 - [`material-colors`](https://docs.rs/material-colors/latest/material_colors/index.html)
-- 
+- [`clap`](https://docs.rs/clap/latest/clap/).. wait, did I use this?
