@@ -97,9 +97,12 @@ Shape {
         strokeWidth: -1
         fillColor: "white" //D.Theme.surface
 
-        PathLine {
-            x: (root.width - root.gap) - path.r
+        PathArc {
+            radiusX: path.r
+            radiusY: path.r
+            x: (root.width - root.gap)
             y: -path.r
+            direction: PathArc.Clockwise
         }
 
         PathLine {
@@ -109,7 +112,7 @@ Shape {
 
         PathLine {
             x: 0 + root.gap
-            y: root.height
+            y: root.height + path.r
         }
 
     }
