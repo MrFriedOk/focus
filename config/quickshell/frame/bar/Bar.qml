@@ -1,5 +1,6 @@
 import "."
 import "../../modules/widgets" as W
+import "../../modules/widgets/networking"
 import QtQuick
 import QtQuick.Shapes
 import Quickshell
@@ -32,6 +33,14 @@ Item {
         }
 
         W.Battery {
+        }
+
+        Bluetooth {
+            anchors {
+                top: parent.top
+                bottom: parent.bottom
+            }
+
         }
 
     }

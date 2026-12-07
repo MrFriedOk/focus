@@ -1,0 +1,9 @@
+import Quickshell
+import QtQuick
+import Quickshell.Bluetooth
+import qs.common as C
+import qs.data as D
+
+C.NetworkingWidget {
+    icon: "BT"
+}
