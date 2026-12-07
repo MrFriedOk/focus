@@ -56,7 +56,6 @@ Scope {
                             context.password = "";
                             surface.text = "";
                             surface.clear();
-                            console.log(context.password, surface.text);
                         } else {
                             context.password = "";
                             surface.text = "";

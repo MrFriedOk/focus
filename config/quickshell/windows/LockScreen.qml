@@ -7,7 +7,8 @@ import Quickshell.Services.Pam
 Item {
     id: root
 
-    property string text: ""
+		property string text: ""
+		property int model: text.length
 
 		signal submit()
 
@@ -20,16 +21,39 @@ Item {
         fill: parent
     }
 
-    Rectangle {
+		Rectangle {
+			Row {
+				spacing: 5
+				anchors{
+					fill: parent
+				}
+
+				Repeater {
+					model: root.model
+
+					delegate: Rectangle {
+
+					}
+					
+				}
+			}
         width: 350
         height: 45
         y: 800
         radius: D.General.radius
-        color: D.Theme.primary
+        color: D.Theme.outline
 
         anchors {
             horizontalCenter: parent.horizontalCenter
-        }
+					}
+
+					Rectangle{
+						anchors{
+							fill: parent
+							margins: 1
+						}
+						color: D.Theme.surface
+						radius: parent.radius
 
         TextInput {
             id: input
@@ -42,30 +66,8 @@ Item {
 
             anchors {
                 fill: parent
-            }
-
-        }
-
-    }
-
-    Rectangle {
-        id: escapeBox
-
-        width: 100
-        height: 100
-
-        //property bool locked: D.Lock.locked
-        anchors {
-            top: parent.top
-            right: parent.right
-        }
-
-        MouseArea {
-            onClicked: D.Lock.unlock()
-
-            anchors {
-                fill: parent
-            }
+							}
+						}
 
         }
 
