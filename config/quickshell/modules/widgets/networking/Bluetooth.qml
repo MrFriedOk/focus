@@ -6,4 +6,7 @@ import qs.data as D
 
 C.NetworkingWidget {
     icon: "BT"
+    colorOn: D.Theme.tertiaryContainerOn
+    colorBase: D.Theme.tertiaryContainer
+    onClick: console.log("hi")
 }

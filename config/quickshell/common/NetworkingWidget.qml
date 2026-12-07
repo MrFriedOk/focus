@@ -11,7 +11,9 @@ Rectangle {
     required property color colorOn
     required property color colorBase
 
-    color: colorBase
+    signal click()
+
+    color: mArea.containsMouse ? colorOn : colorBase
     width: parent.height
     radius: D.General.radius
 
@@ -31,9 +33,17 @@ Rectangle {
         id: mArea
 
         hoverEnabled: true
+        onClicked: root.click()
 
         anchors {
             fill: parent
+        }
+
+    }
+
+    Behavior on color {
+        ColorAnimation {
+            duration: D.General.anim.dur
         }
 
     }
