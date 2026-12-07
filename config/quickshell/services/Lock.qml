@@ -26,7 +26,7 @@ Scope {
 
                 Timer {
                     running: true
-                    //    onTriggered: console.log(surface.text)
+                    onTriggered: console.log(surface.text)
                     interval: 1000
                     repeat: true
                 }
@@ -57,7 +57,12 @@ Scope {
                         if (result === PamResult.Success) {
                             D.Lock.unlock();
                             D.Lock.failed = true;
+                            context.password = "";
+                            surface.text = "";
+                            console.log(context.password, surface.text);
                         } else {
+                            context.password = "";
+                            surface.text = "";
                             D.Lock.failed = true;
                         }
                     }

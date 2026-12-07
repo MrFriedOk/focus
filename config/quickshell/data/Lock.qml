@@ -10,6 +10,7 @@ Singleton {
 
     property real progress: 0
     property bool locked: false
+    property bool failed: false
     readonly property Animation
     enterAnim: SequentialAnimation {
         NumberAnimation {
