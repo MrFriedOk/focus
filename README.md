@@ -137,4 +137,6 @@ The volume gauge can be scrolled to increase/decrease. I really need to fix it t
 - [`serde-json`](https://docs.rs/serde_json/latest/serde_json/)
 - [`serde`](https://serde.rs/)
 - [`material-colors`](https://docs.rs/material-colors/latest/material_colors/index.html)
-- [`clap`](https://docs.rs/clap/latest/clap/).. wait, did I use this?
+- [`clap`](https://docs.rs/clap/latest/clap/)
+- [`dominant-color`](https://docs.rs/dominant-color-rs/latest/dominant_color_rs/)
+- [`image`](https://docs.rs/image/latest/image/)
