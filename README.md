@@ -8,7 +8,8 @@ a placeholder name.
 As of this latest release, a lot of features (Rust backend stuff) function but are not easily accessible via QML, so please refer to the steps below to configure your shell. This is ***not*** permanent by any means, I intend to fix this as soon as I can. As of now, it's probably just best *not* to use this shell, it's nothing special. 
 ## Wallpaper
 The convenience is there, it just isn't in the UI yet. A singleton reads and writes to a JSON file located in Quickshell's `data/json/wallpaper.json` folder. It is gitignored so my configs don't leak into the remote. To set a wallpaper, this exact format must be followed and ONLY assuming that there is a directory called `Wallpapers` DIRECTLY under user home. I intend to make this configurable, for obvious reasons. 
-```
+```json
+// ~/.config/quickshell/data/json/wallpaper.json
 {
 	"wallpaperName": "yourWallpaper.imageExtension" 
 }
@@ -17,14 +18,14 @@ If this is set correctly and the format is followed, Quickshell should read the 
 ## Palette generator
 This is also tedious to use and hasn't yet been implemented, but a path needs to be provided as an argument. You can use ~ to get to a directory (`~/Wallpapers`, for example), I assume because of how terminals work. 
 Navigate to the binary located at `data/rust/colors/colors` (relative to the Quickshell root). Run the binary by... running it, then you *must* provide a path. Again, it doesn't have to be absolute because of the terminal I believe. For example, in the `colors` directory (not to be confused with the binary)
-```
+```shell
 ./colors ~/Wallpapers/hideri.png
 ```
 The script will update the `md3Generated.json` and Quickshell will adapt.
 ## Monitor
 This one is less tedious to run, but doesn't look great right now.. because it isn't supposed to be read by humans. 
 Same thing, relative to the Quickshell path, binary can be found`data/rust/monitor/monitor`. Navigate to the parent directory and call the binary like,
-```
+```shell
 ./monitor
 ```
 and it just runs... until you Ctrcl C it. It should genuinely show stats, but they aren't very readable, as mentioned. 
@@ -40,6 +41,11 @@ Not really a "rice", it's mostly just a Quickshell.. shell. It does come with th
 ## Quickshell
 
 The most visual aspect of the project, it's the bar, lock screen (WIP) and background (no wallpaper yet). The engine reacts to any changes, so any change to a value gives immediate visual feedback, and you don't need to worry about drawing a frame or updating stuff like you would literally anywhere else.
+
+### Redundancy
+I tried to build this shell around not being redundant, previous projects absolutely were. I have more work to do, but the main screen is the only thing with every feature visible. A lot of features are not created at all on extra monitors.
+
+
 
 ## Everything Else
 
@@ -60,7 +66,7 @@ System-level configuring/installs are not handled.
 Ensure you have the below installed. Configuration may not be necessary
 
 ### Dependencies
-
+A minimum of 6MiB disk space is required. Not huge, but custom binaries are included besides Quickshell (and all the other dependencies) which add up. Quickshell also doesn't fare well against low RAM, you'll probably want ["the standard"](https://www.hp.com/us-en/tech-takes/components/buyers-guide/how-much-ram-do-i-need-every-use.html) free. Haven't tried on anything below 16GB though. From what I have seen, Quickshell can use 200MB-500MB memory, which is diabolical. I should try to optimize, but even completely unconfigured Quickshell lands in that range. For now, Sam Altman might be satisfied with the current usage. Just be sure to sprinkle in a few Chrome tabs too.
 - `hyprland`, this is a Hyprland rice.
 - `pipewire`, required for audio ctl and monitoring.
 - `quickshell`, Quickshell is the majority of this rice.
@@ -81,7 +87,7 @@ Mostly for my convenience, but these are things I have installed/configured/used
 
 ### Guide
 
-I main Arch Linux. I am sorry, but the line below is only applicable for `pacman`
+I main Arch Linux. I am sorry, but the line below is only applicable to `pacman`
 
 ```
 sudo pacman -S --needed hyprland quickshell pipewire upower
@@ -89,7 +95,7 @@ sudo pacman -S --needed hyprland quickshell pipewire upower
 
 Each release (and the repo) contains an install script. Ensure that this script has execute perms. All it does is back up directories and copy the data from the `config` folder and puts them in the default config path for their corresponding app.
 
-Make sure you get the release's `.zip`, not the source code. Extract it and then run the `install.sh` script.
+Make sure you get the release's `.zip`, not the source code. Extract it and then run the `install.sh` script. Paths are absolute so it doesn't matter where the folder is extracted. Just make sure to dispose of the folder as necessary, it does not delete itself.
 
 > [!WARNING]
 > I have run this script several times but please run it with caution. Treat every directory it will replace and backup (`quickshell`,`fish`,`kitty`,`hypr`) as if it will **_NOT_** be backed up.
@@ -111,8 +117,9 @@ Mentioned before, highly subjective keybinds. Hyprland's keybinding is the bare 
 - Some audio keys bindings set up (vol up/down), just set the XF86 bindings so your keyboard may not have them
 - Super arrow, focus in direction
 - Super Shift arrow, move window in direction
-- Super W, wallpaper selector (does ***NOT*** work right now)
+- Super W, wallpaper selector (does **_NOT_** work right now)
 - Left Super, open the launcher (major WIP, MPRIS is the only implemented widget)
+- Super L, lock session. UI not finished, PAM auth works.
 
 Nothing in the Quickshell aspect is really interactive as of now, but the clock, being the only one of its kind for now (a `Dragable`, horrid spelling) can be moved around and stuff. Its position is saved to disk when placed down, so it will stay.
 
@@ -130,4 +137,6 @@ The volume gauge can be scrolled to increase/decrease. I really need to fix it t
 - [`serde-json`](https://docs.rs/serde_json/latest/serde_json/)
 - [`serde`](https://serde.rs/)
 - [`material-colors`](https://docs.rs/material-colors/latest/material_colors/index.html)
-- 
+- [`clap`](https://docs.rs/clap/latest/clap/)
+- [`dominant-color`](https://docs.rs/dominant-color-rs/latest/dominant_color_rs/)
+- [`image`](https://docs.rs/image/latest/image/)
