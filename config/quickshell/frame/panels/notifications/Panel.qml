@@ -15,6 +15,8 @@ Item {
     height: 125 * progress
 
     MouseArea {
+        id: mArea
+
         onClicked: D.Notifications.dismiss()
 
         anchors {
@@ -83,6 +85,30 @@ Item {
             anchors {
                 top: parent.top
                 topMargin: 40
+            }
+
+        }
+
+        C.PlaybackText {
+            property real progress: mArea.containsMouse ? 1 : 0
+
+            text: "dismiss"
+            opacity: progress
+
+            font {
+                pointSize: 8
+            }
+
+            anchors {
+                bottom: parent.bottom
+                bottomMargin: 5
+            }
+
+            Behavior on progress {
+                NumberAnimation {
+                    duration: D.General.anim.dur
+                }
+
             }
 
         }
