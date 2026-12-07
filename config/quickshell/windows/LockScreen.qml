@@ -9,7 +9,12 @@ Item {
 
     property string text: ""
 
-    signal submit()
+		signal submit()
+
+		function clear(): void {
+			input.text = "";
+			root.text = "";
+		}
 
     anchors {
         fill: parent

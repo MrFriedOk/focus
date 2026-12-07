@@ -24,13 +24,6 @@ Scope {
 
                 onSubmit: context.submit()
 
-                Timer {
-                    running: true
-                    onTriggered: console.log(surface.text)
-                    interval: 1000
-                    repeat: true
-                }
-
                 PamContext {
                     id: context
 
@@ -42,6 +35,7 @@ Scope {
 
                         context.password = surface.text;
                         surface.text = "";
+                        surface.clear();
                         context.start();
                     }
 
@@ -49,6 +43,8 @@ Scope {
                         if (responseRequired)
                             respond(context.password);
 
+                        surface.clear();
+                        surface.text = "";
                         context.password = "";
                     }
                     configDirectory: Quickshell.shellPath("data/pam")
@@ -59,10 +55,12 @@ Scope {
                             D.Lock.failed = true;
                             context.password = "";
                             surface.text = "";
+                            surface.clear();
                             console.log(context.password, surface.text);
                         } else {
                             context.password = "";
                             surface.text = "";
+                            surface.clear();
                             D.Lock.failed = true;
                         }
                     }
