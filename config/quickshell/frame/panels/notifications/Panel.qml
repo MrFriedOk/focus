@@ -2,12 +2,16 @@ import qs.data as D
 import Quickshell
 import QtQuick
 import QtQuick.Shapes
+import qs.common as C
 
 Item {
     id: root
 
-    width: 200
-    height: 100
+    property real progress: 1
+    readonly property var notif: D.Notifications.notif
+
+    width: 300
+    height: 125
 
     anchors {
         top: parent.top
@@ -21,6 +25,27 @@ Item {
         color: "transparent"
     }
 
+    Item {
+        id: content
+
+        anchors {
+            fill: parent
+        }
+
+        C.PlaybackText {
+            text: "hgegqi" //root.notif.appName
+            height: 50
+
+            anchors {
+                left: parent.left
+                right: parent.right
+                top: parent.top
+            }
+
+        }
+
+    }
+
     Shape {
         anchors {
             fill: parent
@@ -31,6 +56,8 @@ Item {
 
             property int r: D.General.radius
 
+            strokeWidth: -1
+            fillColor: D.Theme.surface
             startX: -r
             startY: 0
 
@@ -71,6 +98,14 @@ Item {
                 y: 0
             }
 
+        }
+
+    }
+
+    Behavior on progress {
+        NumberAnimation {
+            duration: D.General.anim.dur
+            easing: Easing.InOutQuad
         }
 
     }
