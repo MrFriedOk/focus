@@ -9,12 +9,14 @@ Rectangle {
 
     required property string icon
     required property color colorOn
+    required property color colorBase
 
+    color: colorBase
     width: parent.height
     radius: D.General.radius
-    color: D.Theme.tertiaryContainer
 
     C.Text {
+        color: mArea.containsMouse ? root.colorBase : root.colorOn
         horizontalAlignment: Text.AlignHCenter
         verticalAlignment: Text.AlignVCenter
         text: root.icon
@@ -26,6 +28,10 @@ Rectangle {
     }
 
     MouseArea {
+        id: mArea
+
+        hoverEnabled: true
+
         anchors {
             fill: parent
         }
