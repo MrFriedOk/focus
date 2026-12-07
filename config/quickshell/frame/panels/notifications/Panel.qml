@@ -34,11 +34,19 @@ Item {
             startX: -r
             startY: 0
 
-            PathArc {
+            PathLine {
                 x: 0
                 y: root.height
-                radiusX: path.r
-                radiusY: path.r
+            }
+
+            PathLine {
+                x: root.width - path.r
+                y: root.height
+            }
+
+            PathArc {
+                x: root.width
+                y: root.height + path.r
             }
 
         }
