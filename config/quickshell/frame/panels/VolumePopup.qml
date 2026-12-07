@@ -95,7 +95,7 @@ Shape {
         startX: 0 + root.gap
         startY: 0
         strokeWidth: -1
-        fillColor: "white" //D.Theme.surface
+        fillColor: D.Theme.surface
 
         PathArc {
             radiusX: path.r
@@ -113,7 +113,7 @@ Shape {
         PathArc {
             radiusX: path.r
             radiusY: path.r
-            x: 0 + root.gap
+            x: root.gap
             y: root.height - path.r
         }
 

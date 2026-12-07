@@ -9,6 +9,7 @@ import qs.common as C
 import "../windows/launcher" as L
 import "panels/workspaces"
 import "panels/monitor" as Monitor
+import "panels/notifications" as Notifs
 
 Scope {
     PanelWindow {
@@ -58,6 +59,9 @@ Scope {
         }
 
         P.VolumePopup {
+        }
+
+        Notifs.Panel {
         }
 
         Loader {
