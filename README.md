@@ -41,6 +41,11 @@ Not really a "rice", it's mostly just a Quickshell.. shell. It does come with th
 
 The most visual aspect of the project, it's the bar, lock screen (WIP) and background (no wallpaper yet). The engine reacts to any changes, so any change to a value gives immediate visual feedback, and you don't need to worry about drawing a frame or updating stuff like you would literally anywhere else.
 
+### Redundancy
+I tried to build this shell around not being redundant, previous projects absolutely were. I have more work to do, but the main screen is the only thing with every feature visible. A lot of features are not created at all on extra monitors.
+
+
+
 ## Everything Else
 
 Hyprland/Kitty/Fish, the basics. They're setup for ease of use (and highly subjective configs), but they do work with Quickshell to make a desktop look more uniform. The whole project needs work, so everything looks bland right now (as you can see with that super *cool* screenshot).
@@ -60,7 +65,7 @@ System-level configuring/installs are not handled.
 Ensure you have the below installed. Configuration may not be necessary
 
 ### Dependencies
-
+A minimum of 6MiB disk space is recommended. Not huge, but custom binaries are included besides Quickshell (and all the other dependencies) which add up. Quickshell also doesn't fare well against low RAM, you'll probably want ["the standard"](https://www.hp.com/us-en/tech-takes/components/buyers-guide/how-much-ram-do-i-need-every-use.html) free. Haven't tried on anything below 16GB though. From what I have seen, Quickshell can use 200MB-500MB memory, which is diabolical. I should try to optimize, but even completely unconfigured Quickshell lands in that range. 
 - `hyprland`, this is a Hyprland rice.
 - `pipewire`, required for audio ctl and monitoring.
 - `quickshell`, Quickshell is the majority of this rice.
@@ -81,7 +86,7 @@ Mostly for my convenience, but these are things I have installed/configured/used
 
 ### Guide
 
-I main Arch Linux. I am sorry, but the line below is only applicable for `pacman`
+I main Arch Linux. I am sorry, but the line below is only applicable to `pacman`
 
 ```
 sudo pacman -S --needed hyprland quickshell pipewire upower
@@ -89,7 +94,7 @@ sudo pacman -S --needed hyprland quickshell pipewire upower
 
 Each release (and the repo) contains an install script. Ensure that this script has execute perms. All it does is back up directories and copy the data from the `config` folder and puts them in the default config path for their corresponding app.
 
-Make sure you get the release's `.zip`, not the source code. Extract it and then run the `install.sh` script.
+Make sure you get the release's `.zip`, not the source code. Extract it and then run the `install.sh` script. Paths are absolute so it doesn't matter where the folder is extracted. Just make sure to dispose of the folder as necessary, it does not delete itself.
 
 > [!WARNING]
 > I have run this script several times but please run it with caution. Treat every directory it will replace and backup (`quickshell`,`fish`,`kitty`,`hypr`) as if it will **_NOT_** be backed up.
