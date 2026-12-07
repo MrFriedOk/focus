@@ -110,9 +110,11 @@ Shape {
             y: root.height
         }
 
-        PathLine {
+        PathArc {
+            radiusX: path.r
+            radiusY: path.r
             x: 0 + root.gap
-            y: root.height + path.r
+            y: root.height - path.r
         }
 
     }
