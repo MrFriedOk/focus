@@ -3,6 +3,7 @@ import Quickshell
 import QtQuick
 import QtQuick.Shapes
 import qs.common as C
+import QtQuick.Effects
 
 Item {
     id: root
@@ -10,7 +11,7 @@ Item {
     property real progress: notif !== null ? 1 : 0
     property var notif: D.Notifications.notif
 
-    width: 300 * progress
+    width: 300
     height: 125 * progress
 
     Connections {
@@ -45,6 +46,7 @@ Item {
         id: content
 
         z: 1
+        layer.enabled: true
 
         anchors {
             fill: parent
@@ -76,9 +78,18 @@ Item {
 
         }
 
+        layer.effect: MultiEffect {
+            maskEnabled: true
+            maskSource: shape
+        }
+
     }
 
     Shape {
+        id: shape
+
+        layer.enabled: true
+
         anchors {
             fill: parent
         }
