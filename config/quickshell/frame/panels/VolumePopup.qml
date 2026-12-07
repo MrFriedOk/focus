@@ -102,14 +102,6 @@ Shape {
             y: -path.r
         }
 
-        PathArc {
-            y: -path.r
-            x: (root.width - root.gap) + path.r
-            radiusX: path.r
-            radiusY: path.r
-            direction: PathArc.Counterclockwise
-        }
-
         PathLine {
             x: root.width - root.gap
             y: root.height

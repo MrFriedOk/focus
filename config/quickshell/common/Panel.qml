@@ -35,7 +35,7 @@ Item {
             startX: 0 //-path.r //-path.r //0 + root.radius
             startY: 0 //root.gap + path.r
             strokeWidth: -1
-            fillColor: D.Theme.surfaceVar
+            fillColor: D.Theme.surface
 
             PathArc {
                 y: 0
@@ -48,19 +48,19 @@ Item {
             PathArc {
                 radiusX: path.r
                 radiusY: root.thick
-                y: (root.thick)
+                y: (root.thick - root.gap)
                 x: 0 - path.r
             }
 
             PathLine {
-                y: root.thick
+                y: root.thick - root.gap
                 x: root.length + path.r
             }
 
             PathArc {
                 radiusX: path.r
                 radiusY: root.thick
-                y: root.gap
+                y: 0
                 x: root.length //+ path.r
             }
 
