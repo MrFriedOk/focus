@@ -2,7 +2,35 @@
 
 a placeholder name.
 
-![screenshot of a desktop. super exciting](assets/desktop.png)
+![screenshot of a desktop. super exciting](assets/demo2.png)
+
+# Notice
+As of this latest release, a lot of features (Rust backend stuff) function but are not easily accessible via QML, so please refer to the steps below to configure your shell. This is ***not*** permanent by any means, I intend to fix this as soon as I can. As of now, it's probably just best *not* to use this shell, it's nothing special. 
+## Wallpaper
+The convenience is there, it just isn't in the UI yet. A singleton reads and writes to a JSON file located in Quickshell's `data/json/wallpaper.json` folder. It is gitignored so my configs don't leak into the remote. To set a wallpaper, this exact format must be followed and ONLY assuming that there is a directory called `Wallpapers` DIRECTLY under user home. I intend to make this configurable, for obvious reasons. 
+```
+{
+	"wallpaperName": "yourWallpaper.imageExtension" 
+}
+```
+If this is set correctly and the format is followed, Quickshell should read the changes and adjust the wallpaper. 
+## Palette generator
+This is also tedious to use and hasn't yet been implemented, but a path needs to be provided as an argument. You can use ~ to get to a directory (`~/Wallpapers`, for example), I assume because of how terminals work. 
+Navigate to the binary located at `data/rust/colors/colors` (relative to the Quickshell root). Run the binary by... running it, then you *must* provide a path. Again, it doesn't have to be absolute because of the terminal I believe. For example, in the `colors` directory (not to be confused with the binary)
+```
+./colors ~/Wallpapers/hideri.png
+```
+The script will update the `md3Generated.json` and Quickshell will adapt.
+## Monitor
+This one is less tedious to run, but doesn't look great right now.. because it isn't supposed to be read by humans. 
+Same thing, relative to the Quickshell path, binary can be found`data/rust/monitor/monitor`. Navigate to the parent directory and call the binary like,
+```
+./monitor
+```
+and it just runs... until you Ctrcl C it. It should genuinely show stats, but they aren't very readable, as mentioned. 
+
+---
+Again, I do *not* plan to keep these as inconvenient as they are, I just never got around to implementing them in UI. I wrote them in Rust because it removed the need for some dependencies (matugen, for example) and I could not help myself from writing Rust. 
 
 # About
 
@@ -83,6 +111,8 @@ Mentioned before, highly subjective keybinds. Hyprland's keybinding is the bare 
 - Some audio keys bindings set up (vol up/down), just set the XF86 bindings so your keyboard may not have them
 - Super arrow, focus in direction
 - Super Shift arrow, move window in direction
+- Super W, wallpaper selector (does ***NOT*** work right now)
+- Left Super, open the launcher (major WIP, MPRIS is the only implemented widget)
 
 Nothing in the Quickshell aspect is really interactive as of now, but the clock, being the only one of its kind for now (a `Dragable`, horrid spelling) can be moved around and stuff. Its position is saved to disk when placed down, so it will stay.
 
@@ -96,3 +126,8 @@ The volume gauge can be scrolled to increase/decrease. I really need to fix it t
 - [`caelestia-dots` for inspiration](https://github.com/caelestia-dots/shell)
 - [Hyprland wiki](https://wiki.hypr.land/)
 - [`illogical-impulse` for inspiration](https://github.com/end-4/dots-hyprland/)
+- [`sysinfo`](https://docs.rs/sysinfo/latest/sysinfo/index.html#structs)
+- [`serde-json`](https://docs.rs/serde_json/latest/serde_json/)
+- [`serde`](https://serde.rs/)
+- [`material-colors`](https://docs.rs/material-colors/latest/material_colors/index.html)
+- 
