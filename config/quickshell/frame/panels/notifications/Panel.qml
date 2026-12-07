@@ -17,10 +17,30 @@ Item {
     MouseArea {
         id: mArea
 
+        hoverEnabled: true
         onClicked: D.Notifications.dismiss()
 
         anchors {
             fill: parent
+        }
+
+    }
+
+    SequentialAnimation {
+        running: true
+
+        ColorAnimation {
+            target: path
+            property: "color"
+            to: D.Theme.error
+            duration: D.General.anim.dur
+        }
+
+        ColorAnimation {
+            target: path
+            property: "color"
+            to: D.Theme.surface
+            duration: D.General.anim.dur
         }
 
     }
@@ -37,8 +57,9 @@ Item {
     Timer {
         id: buffer
 
+        running: !mArea.containsMouse
         onTriggered: D.Notifications.dismiss()
-        interval: 2000
+        interval: 3000
     }
 
     anchors {
