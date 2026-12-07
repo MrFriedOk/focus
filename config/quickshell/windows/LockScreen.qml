@@ -5,6 +5,8 @@ import qs.data as D
 import Quickshell.Services.Pam
 
 Item {
+    //signal submit(password: string)
+
     id: root
 
     property string text: ""
@@ -27,6 +29,7 @@ Item {
         TextInput {
             id: input
 
+            opacity: 0
             echoMode: TextInput.NoEcho
             onTextChanged: root.text = text
             focus: true
