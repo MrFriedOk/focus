@@ -10,7 +10,7 @@ Item {
     property real thick: 30
     property bool side: false
     readonly property real radius: D.General.radius
-    readonly property real gap: D.General.gap
+    readonly property real gap: D.General.bar.gap
 
     implicitWidth: side ? thick : length
     implicitHeight: side ? length : thick
