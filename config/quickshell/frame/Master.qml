@@ -62,6 +62,7 @@ Scope {
         }
 
         Notifs.Panel {
+            id: notifs
         }
 
         Loader {
@@ -99,6 +100,10 @@ Scope {
 
             Region {
                 item: loader.item
+            }
+
+            Region {
+                item: notifs
             }
 
         }

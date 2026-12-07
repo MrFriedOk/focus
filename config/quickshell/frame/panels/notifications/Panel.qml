@@ -14,6 +14,15 @@ Item {
     width: 300
     height: 125 * progress
 
+    MouseArea {
+        onClicked: D.Notifications.dismiss()
+
+        anchors {
+            fill: parent
+        }
+
+    }
+
     Connections {
         function onNotifChanged() {
             //root.show = true;
@@ -26,7 +35,7 @@ Item {
     Timer {
         id: buffer
 
-        onTriggered: D.Notifications.notif = null
+        onTriggered: D.Notifications.dismiss()
         interval: 2000
     }
 
