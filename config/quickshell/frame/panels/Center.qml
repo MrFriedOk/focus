@@ -66,6 +66,16 @@ Shape {
             radiusY: path.r
         }
 
+        PathLine {
+            y: root.height
+            x: path.r
+        }
+
+        PathLine {
+            y: root.height
+            x: root.width
+        }
+
     }
 
 }
