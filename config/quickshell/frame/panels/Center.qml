@@ -60,15 +60,11 @@ Shape {
         }
 
         PathArc {
-            x: 0
+            direction: PathArc.Counterclockwise
+            x: path.r
             y: root.height
             radiusX: path.r
             radiusY: path.r
-        }
-
-        PathLine {
-            y: root.height
-            x: path.r
         }
 
         PathLine {
