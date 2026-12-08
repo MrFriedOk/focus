@@ -31,6 +31,16 @@ Singleton {
         id: colorChange
 
         command: [Quickshell.shellPath("data/rust/colors/colors"), root.curWallpaper]
+        onExited: (code, statuss) => {
+            return console.log(code, statuss);
+        }
+
+        stderr: SplitParser {
+            onRead: (data) => {
+                return console.log(data);
+            }
+        }
+
     }
 
     FolderListModel {
