@@ -11,6 +11,7 @@ Singleton {
     id: root
 
     property bool active: false
+    property bool configuring: false
     property alias curWallpaper: json.curWallpaper
     property alias folders: folder
     property alias path: json.wallpaperDir

@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Shapes
 import Quickshell
 import qs.data as D
+import "."
 
 Item {
     id: root
@@ -30,7 +31,7 @@ Item {
         ShapePath {
             id: path
 
-            readonly property real r: root.radius //Math.max(0, Math.min(root.radius, (root.thick - root.gap) / 2, root.length / 2))
+            readonly property real r: Methods.clamp(0, root.radius / 2) //root.radius //Math.max(0, Math.min(root.radius, (root.thick - root.gap) / 2, root.length / 2))
 
             startX: 0 //-path.r //-path.r //0 + root.radius
             startY: 0 //root.gap + path.r
