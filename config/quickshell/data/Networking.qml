@@ -26,6 +26,11 @@ Singleton {
 		root.screenEnum = screenIn
 	}
 
+	//idk
+	function nullify(): void {
+		root.screenEnum = 3
+	}
+
 	
 
 }

@@ -12,11 +12,16 @@ Shape {
     case 0:
         bt;
     }
-    property real progress: !(D.Networking.screenEnum === 2) ? 1 : 0
+    property real progress: !(D.Networking.screenEnum === D.Networking.Screen.None) ? 1 : 0
 
-    visible: false
     height: 200 * progress
     width: 500
+
+    Timer {
+        running: true
+        interval: 250
+        onTriggered: D.Networking.nullify()
+    }
 
     Rectangle {
         color: "transparent"
