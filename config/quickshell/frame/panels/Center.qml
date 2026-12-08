@@ -6,9 +6,16 @@ import qs.common as C
 import "networking"
 
 Shape {
+    id: root
+
+    //visible: loader.active && item.visible
+    property var screen: switch (D.Networking.screenEnum) {
+    case 0:
+        bt;
+    }
+
     height: 200
     width: 500
-    visible: loader.active && item.visible
 
     Rectangle {
         color: "transparent"
@@ -19,7 +26,15 @@ Shape {
         id: loader
 
         active: item.visible
-        sourceComponent: D.Networking.screen
+        sourceComponent: root.screen
+    }
+
+    Component {
+        id: bt
+
+        Bluetooth {
+        }
+
     }
 
 }

@@ -11,9 +11,7 @@ Singleton {
 				None
     }
 		property bool bluetoothPanel: false
-		property var screen: switch(screenEnum) {
-			case 0: bt
-		} 
+		
 		property int screenEnum: Screen.None
 
 	function toggle(tProperty: var): void {
@@ -26,15 +24,8 @@ Singleton {
 
 	function switchScreen(screenIn: int): void {
 		root.screenEnum = screenIn
-		console.log(root.screen)
-		console.log(root.screenEnum)
 	}
 
-	Component {
-
-		id: bt
-	Bluetooth{
-	}
-}
+	
 
 }
