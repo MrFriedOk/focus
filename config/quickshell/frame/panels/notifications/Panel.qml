@@ -11,6 +11,8 @@ Item {
 
     property real progress: notif !== null ? 1 : 0
     readonly property var notif: D.Notifications.notif
+    property int min: 125
+    property int max: C.Methods.clamp(min, 200)
 
     onNotifChanged: {
         if (notif.urgency === NotificationUrgency.Critical)
@@ -18,7 +20,7 @@ Item {
 
     }
     width: 300
-    height: 125 // * progress
+    height: mArea.containsMouse ? max : (min * progress)
 
     MouseArea {
         id: mArea
@@ -193,7 +195,7 @@ Item {
             property real r: D.General.radius
 
             strokeWidth: -1
-            fillColor: "white" //D.Theme.surface
+            fillColor: D.Theme.surface
             startX: -path.r
             startY: 0
 
