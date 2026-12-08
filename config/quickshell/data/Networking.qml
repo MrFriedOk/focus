@@ -10,9 +10,9 @@ Singleton {
 				Other,
 				None
 			}
-		readonly property bool none: screenEnum === 2 
+		readonly property bool none: screenEnum === Screen.None
 
-		property bool bluetoothPanel: false
+		property bool bluetoothPanel: screenEnum === Screen.Bluetooth
 		
 		property int screenEnum: Screen.None
 

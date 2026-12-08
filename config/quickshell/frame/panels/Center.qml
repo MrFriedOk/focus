@@ -12,7 +12,7 @@ Shape {
     case 0:
         bt;
     }
-    property real progress: !D.Networking.none ? 1 : 0
+    property real progress: 0 //!D.Networking.none ? 1 : 0
 
     height: 200 * progress
     width: 500
