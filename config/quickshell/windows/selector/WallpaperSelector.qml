@@ -62,6 +62,7 @@ LazyLoader {
                 Keys.onEnterPressed: {
                     const over = model.get(currentIndex);
                     console.log(over.path);
+                    console.log("entered");
                     D.Wallpaper.change_wallpaper(path);
                 }
                 model: root.wallpapers
