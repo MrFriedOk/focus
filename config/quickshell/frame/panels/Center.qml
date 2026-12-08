@@ -69,7 +69,27 @@ Shape {
 
         PathLine {
             y: root.height
+            x: root.width - path.r
+        }
+
+        PathArc {
+            y: root.height - path.r
             x: root.width
+            radiusX: path.r
+            direction: PathArc.Counterclockwise
+            radiusY: path.r
+        }
+
+        PathLine {
+            x: root.width
+            y: path.r
+        }
+
+        PathArc {
+            x: root.width + path.r
+            y: 0
+            radiusX: path.r
+            radiusY: path.r
         }
 
     }
