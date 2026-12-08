@@ -23,11 +23,14 @@ Singleton {
     function change_wallpaper(name: string) : string {
         //if (curWallpaper + name)
         json.wallpaperName = name;
+        colorChange.running = true;
     }
 
     //console.log(folder.rootFolder);
     Process {
-        command: [Quickshell.shellPath("data/rust/colors/colors")]
+        id: colorChange
+
+        command: [Quickshell.shellPath("data/rust/colors/colors"), root.curWallpaper]
     }
 
     FolderListModel {
