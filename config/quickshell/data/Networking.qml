@@ -2,7 +2,7 @@ pragma Singleton
 import Quickshell
 import QtQuick
 import Quickshell.Networking
-
+import "../frame/panels/networking"
 Singleton {
 	id: root
  enum Screen {
@@ -11,7 +11,10 @@ Singleton {
 				None
     }
 		property bool bluetoothPanel: false
-		property Screen screen: None
+		property var screen: switch(screenEnum) {
+			case Bluetooth: bt
+		} 
+		property Screen screenEnum: None
 
 	function toggle(tProperty: var): void {
 		const properties = [bluetoothPanel];
@@ -22,6 +25,12 @@ Singleton {
 	}
 
 	function switchScreen(screenIn: Screen): void {
-		root.screen = screenIn
+		root.screenEnum = screenIn
+		console.log(root.screen)
 	}
+	
+	Bluetooth{
+		id: bt
+	}
+
 }
