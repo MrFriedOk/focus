@@ -53,11 +53,15 @@ LazyLoader {
                 focus: true
                 pathItemCount: 3
                 interactive: false
-                Keys.onLeftPressed: decrementCurrentIndex()
-                Keys.onRightPressed: incrementCurrentIndex()
+                Keys.onLeftPressed: {
+                    decrementCurrentIndex();
+                }
+                Keys.onRightPressed: {
+                    incrementCurrentIndex();
+                }
                 Keys.onEnterPressed: {
-                    const path = model.get(currentIndex, "path");
-                    console.log(path);
+                    const over = model.get(currentIndex);
+                    console.log(over.path);
                     D.Wallpaper.change_wallpaper(path);
                 }
                 model: root.wallpapers

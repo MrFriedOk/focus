@@ -12,7 +12,7 @@ Shape {
     case 0:
         bt;
     }
-    property real progress: !(D.Networking.screenEnum === D.Networking.Screen.None) ? 1 : 0
+    property real progress: !D.Networking.none ? 1 : 0
 
     height: 200 * progress
     width: 500
@@ -103,6 +103,7 @@ Shape {
     Behavior on progress {
         NumberAnimation {
             duration: D.General.anim.dur
+            easing: Easing.InOutQuad
         }
 
     }

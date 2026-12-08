@@ -17,7 +17,7 @@ Rectangle {
     scale: PathView.scale
     //opacity: PathView.opacity
     z: PathView.z
-    color: PathView.isCurrentItem ? D.Theme.surfaceVar : D.Theme.primary
+    color: PathView.isCurrentItem ? D.Theme.primary : D.Theme.surfaceVar
 
     anchors {
         //centerIn: parent
@@ -32,6 +32,7 @@ Rectangle {
         id: image
 
         source: delegateRoot.modelData.fileUrl //delegateRoot.fileUrl
+        fillMode: Image.PreserveAspectFit
 
         anchors {
             //margins: 5
@@ -45,7 +46,7 @@ Rectangle {
     }
 
     C.Text {
-        color: PathView.isCurrentItem ? D.Theme.surfaceVarOn : D.Theme.primaryOn
+        color: PathView.isCurrentItem ? D.Theme.primaryOn : D.Theme.surfaceVarOn
         text: delegateRoot.modelData.fileName
         horizontalAlignment: Text.AlignHCenter
 

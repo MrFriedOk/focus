@@ -9,7 +9,9 @@ Singleton {
         Bluetooth,
 				Other,
 				None
-    }
+			}
+		readonly property bool none: screenEnum === 2 
+
 		property bool bluetoothPanel: false
 		
 		property int screenEnum: Screen.None
@@ -28,9 +30,7 @@ Singleton {
 
 	//idk
 	function nullify(): void {
-		root.screenEnum = 3
+		root.screenEnum = Screen.None
 	}
-
-	
 
 }
