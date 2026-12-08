@@ -8,13 +8,14 @@ import "networking"
 Shape {
     id: root
 
-    //visible: loader.active && item.visible
     property var screen: switch (D.Networking.screenEnum) {
     case 0:
         bt;
     }
+    property real progress: !(D.Networking.screenEnum === 2) ? 1 : 0
 
-    height: 200
+    visible: false
+    height: 200 * progress
     width: 500
 
     Rectangle {
@@ -90,6 +91,13 @@ Shape {
             y: 0
             radiusX: path.r
             radiusY: path.r
+        }
+
+    }
+
+    Behavior on progress {
+        NumberAnimation {
+            duration: D.General.anim.dur
         }
 
     }

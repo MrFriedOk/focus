@@ -9,6 +9,6 @@ Singleton {
 		property var notif: null
 
 		function dismiss(): void {
-			root.notif = null
+			root.notif.dismiss()
 		}
 }

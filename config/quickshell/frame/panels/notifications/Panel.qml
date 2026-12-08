@@ -135,6 +135,19 @@ Item {
         }
 
         C.PlaybackText {
+            id: bodyText
+
+            text: root.notif.body
+
+            anchors {
+                bottom: parent.bottom
+                left: parent.left
+                right: parent.right
+            }
+
+        }
+
+        C.PlaybackText {
             property real progress: mArea.containsMouse ? 1 : 0
 
             text: "dismiss"
