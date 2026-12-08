@@ -8,8 +8,6 @@ import Quickshell.Io
 import Qt.labs.folderlistmodel
 
 Singleton {
-    //console.log(folder.rootFolder);
-
     id: root
 
     property bool active: false
@@ -24,7 +22,12 @@ Singleton {
 
     function change_wallpaper(name: string) : string {
         //if (curWallpaper + name)
-        json.wallpaperName = string;
+        json.wallpaperName = name;
+    }
+
+    //console.log(folder.rootFolder);
+    Process {
+        command: [Quickshell.shellPath("data/rust/colors/colors")]
     }
 
     FolderListModel {

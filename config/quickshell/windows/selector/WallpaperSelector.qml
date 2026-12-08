@@ -61,7 +61,6 @@ LazyLoader {
                 }
                 Keys.onSpacePressed: {
                     const path = currentItem.path;
-                    console.log(path);
                     D.Wallpaper.change_wallpaper(path);
                 }
                 model: root.wallpapers

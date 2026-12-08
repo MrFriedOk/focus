@@ -9,7 +9,7 @@ Rectangle {
     //required property string fileName
     //required property url fileUrl
     required property var modelData
-    readonly property string path: modelData.fileUrl.toString()
+    readonly property string path: modelData.fileName
 
     width: 888
     height: 500
