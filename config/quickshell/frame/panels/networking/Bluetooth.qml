@@ -4,4 +4,12 @@ import Quickshell
 import QtQuick
 import QtQuick.Shapes
 
+Item {
+    visible: D.Networking.bluetoothPanel
 
+    anchors {
+        fill: parent
+        margins: 3
+    }
+
+}
