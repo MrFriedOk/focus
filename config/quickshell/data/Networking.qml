@@ -7,9 +7,11 @@ Singleton {
 	id: root
  enum Screen {
         Bluetooth,
-        Other
+				Other,
+				None
     }
-	property bool bluetoothPanel: false
+		property bool bluetoothPanel: false
+		property Screen screen: None
 
 	function toggle(tProperty: var): void {
 		const properties = [bluetoothPanel];
@@ -19,7 +21,7 @@ Singleton {
 		root[tProperty] = !root[tProperty]
 	}
 
-	function switchScreen(screen: Screen): void {
-
+	function switchScreen(screenIn: Screen): void {
+		root.screen = screenIn
 	}
 }

@@ -5,7 +5,7 @@ import QtQuick
 import QtQuick.Shapes
 
 Item {
-    visible: D.Networking.bluetoothPanel
+    visible: D.Networking.screen === D.Networking.Screen.Bluetooth
 
     Rectangle {
         anchors.fill: parent
