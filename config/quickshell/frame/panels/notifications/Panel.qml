@@ -18,7 +18,7 @@ Item {
 
     }
     width: 300
-    height: 125 * progress
+    height: 125 // * progress
 
     MouseArea {
         id: mArea
@@ -173,13 +173,13 @@ Item {
 
         layer.effect: MultiEffect {
             maskEnabled: true
-            maskSource: shape
+            maskSource: notifShape
         }
 
     }
 
     Shape {
-        id: shape
+        id: notifShape
 
         layer.enabled: true
 
@@ -190,11 +190,11 @@ Item {
         ShapePath {
             id: path
 
-            property int r: D.General.radius
+            property real r: D.General.radius
 
             strokeWidth: -1
-            fillColor: D.Theme.surface
-            startX: -r
+            fillColor: "white" //D.Theme.surface
+            startX: -path.r
             startY: 0
 
             PathArc {
@@ -210,7 +210,7 @@ Item {
             }
 
             PathArc {
-                x: 0
+                x: path.r
                 y: root.height
                 radiusX: path.r
                 radiusY: path.r
