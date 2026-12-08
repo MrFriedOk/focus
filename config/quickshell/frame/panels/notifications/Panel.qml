@@ -85,19 +85,42 @@ Item {
             fill: parent
         }
 
-        C.PlaybackText {
-            //wonderful reuse of... this text.
-            text: root.notif.appName
-
-            font {
-                bold: true
-            }
+        Row {
+            spacing: 5
 
             anchors {
                 top: parent.top
-                topMargin: 10
+                left: parent.left
+                right: parent.right
+                topMargin: 5
             }
-            //root.notif.appName
+
+            C.PlaybackText {
+                //wonderful reuse of... this text.
+                text: root.notif.appName
+
+                font {
+                    bold: true
+                }
+
+                anchors {
+                    top: parent.top
+                }
+                //root.notif.appName
+
+            }
+
+            Image {
+                width: 10
+                height: width
+                source: root.notif.appIcon
+
+                anchors {
+                    top: parent.top
+                    left: parent.left
+                }
+
+            }
 
         }
 
