@@ -12,9 +12,9 @@ Singleton {
     }
 		property bool bluetoothPanel: false
 		property var screen: switch(screenEnum) {
-			case Bluetooth: bt
+			case 0: bt
 		} 
-		property Screen screenEnum: None
+		property int screenEnum: Screen.None
 
 	function toggle(tProperty: var): void {
 		const properties = [bluetoothPanel];
@@ -24,13 +24,17 @@ Singleton {
 		root[tProperty] = !root[tProperty]
 	}
 
-	function switchScreen(screenIn: Screen): void {
+	function switchScreen(screenIn: int): void {
 		root.screenEnum = screenIn
 		console.log(root.screen)
+		console.log(root.screenEnum)
 	}
-	
-	Bluetooth{
+
+	Component {
+
 		id: bt
+	Bluetooth{
 	}
+}
 
 }
