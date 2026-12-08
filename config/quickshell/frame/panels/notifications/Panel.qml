@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Shapes
 import qs.common as C
 import QtQuick.Effects
+import Quickshell.Services.Notifications
 
 Item {
     id: root
@@ -38,14 +39,14 @@ Item {
             target: path
             property: "fillColor"
             to: D.Theme.error
-            duration: D.General.anim.dur
+            duration: D.General.anim.durLong
         }
 
         ColorAnimation {
             target: path
             property: "fillColor"
             to: D.Theme.surface
-            duration: D.General.anim.dur
+            duration: D.General.anim.durLong
         }
 
     }
@@ -72,11 +73,6 @@ Item {
         right: parent.right
         topMargin: D.General.bar.size
         rightMargin: D.General.bar.gap
-    }
-
-    Rectangle {
-        anchors.fill: parent
-        color: "transparent"
     }
 
     Item {
