@@ -8,5 +8,5 @@ C.NetworkingWidget {
     icon: "BT"
     colorOn: D.Theme.tertiaryContainerOn
     colorBase: D.Theme.tertiaryContainer
-    onClick: console.log("hi")
+    onClick: D.Networking.toggle("bluetoothPanel")
 }

@@ -55,6 +55,17 @@ Scope {
 
         }
 
+        P.Center {
+            id: center
+
+            anchors {
+                top: parent.top
+                horizontalCenter: parent.horizontalCenter
+                topMargin: D.General.bar.size
+            }
+
+        }
+
         L.Launcher {
         }
 
@@ -104,6 +115,10 @@ Scope {
 
             Region {
                 item: notifs
+            }
+
+            Region {
+                item: center
             }
 
         }
