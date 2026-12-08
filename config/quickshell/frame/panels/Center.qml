@@ -37,4 +37,35 @@ Shape {
 
     }
 
+    ShapePath {
+        id: path
+
+        property int r: D.General.radius
+
+        fillColor: D.Theme.surface
+        strokeWidth: -1
+        startX: -r
+        startY: 0
+
+        PathArc {
+            radiusX: path.r
+            radiusY: path.r
+            x: 0
+            y: path.r
+        }
+
+        PathLine {
+            x: 0
+            y: root.height - path.r
+        }
+
+        PathArc {
+            x: 0
+            y: root.height
+            radiusX: path.r
+            radiusY: path.r
+        }
+
+    }
+
 }
