@@ -7,6 +7,10 @@ import QtQuick.Shapes
 Item {
     visible: D.Networking.bluetoothPanel
 
+    Rectangle {
+        anchors.fill: parent
+    }
+
     anchors {
         fill: parent
         margins: 3

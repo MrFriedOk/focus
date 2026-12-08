@@ -19,15 +19,7 @@ Shape {
         id: loader
 
         active: item.visible
-        sourceComponent: {
-            if (D.Networking.bluetoothPanel)
-                return bt;
-
-        }
-    }
-
-    Bluetooth {
-        id: bt
+        sourceComponent: D.Networking.screen
     }
 
 }
