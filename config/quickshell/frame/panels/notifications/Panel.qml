@@ -65,7 +65,7 @@ Item {
     Timer {
         id: buffer
 
-        running: !mArea.containsMouse
+        running: !mArea.containsMouse && root.notif !== null
         onTriggered: D.Notifications.dismiss()
         interval: 3000
     }
@@ -240,10 +240,9 @@ Item {
 
     }
 
-    Behavior on progress {
+    Behavior on height {
         NumberAnimation {
             duration: D.General.anim.dur
-            easing: Easing.InOutQuad
         }
 
     }
