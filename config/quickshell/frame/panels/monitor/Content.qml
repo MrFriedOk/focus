@@ -38,25 +38,52 @@ Item {
 
     }
 
-    Row {
-        height: 200
-        spacing: 50
+    Column {
+        spacing: 5
 
         anchors {
-            top: parent.top
-            left: parent.left
-            right: parent.right
-            margins: 10
+            fill: parent
         }
 
-        ArcGauge {
-            icon: "cpu"
-            used: root.cpu.cpu_global
-            total: 100
+        Row {
+            height: 200
+            spacing: 50
+
+            anchors {
+                top: parent.top
+                left: parent.left
+                right: parent.right
+                margins: 10
+            }
+
+            ArcGauge {
+                icon: "cpu"
+                used: root.cpu.cpu_global
+                total: 100
+            }
+
+            ArcGauge {
+                icon: "mem"
+                used: root.memory.used
+                total: root.memory.total
+            }
+
         }
 
-        ArcGauge {
-            icon: "mem"
+        Repeater {
+            model: root.disks
+
+            delegate: BarGraph {
+                required property var modelData
+
+                icon: modelData.mp
+
+                anchors {
+                    horizontalCenter: parent.horizontalCenter
+                }
+
+            }
+
         }
 
     }

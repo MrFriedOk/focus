@@ -5,11 +5,13 @@ import qs.common as C
 Item {
     id: root
 
-    required property int total
-    required property int used
+    required property real total
+    required property real used
     required property string icon
 		
 		readonly property int shapes: 50
+
+		readonly property real quotient: used/total
 			
 		function arcPoint(radius: real, x: real, y: real, model: real, total: real) : var {
 			const center = [x,y];
@@ -58,7 +60,7 @@ Item {
 			Column {
 				anchors {
 					fill: parent
-					margins: 10
+					margins: 15
 				}
 				Text{
 					anchors{
@@ -66,14 +68,21 @@ Item {
 						horizontalCenter: parent.horizontalCenter
 					}
 					color: D.Theme.surfaceOn
-					text: ((root.used/root.total).toFixed(2) * 100)
+					text: (root.quotient * 100).toFixed(2)
 
 					font{
 						family: D.General.font.family
 					}
+					
 
 					
 				}
+Text{
+	text: root.icon
+font{
+						family: D.General.font.family
+					}
+					}
 			}
 
 }
