@@ -1,7 +1,7 @@
 import QtQuick
 import Quickshell
 import qs.data as D
-
+import qs.common as C
 Item {
     id: root
 
@@ -31,7 +31,8 @@ Item {
     width: 100
     height: 100
 
-    Repeater {
+		Repeater {
+			//ticks
         id: repeater
 
         model: root.shapes
@@ -52,6 +53,27 @@ Item {
 						width: 8
         }
 
-    }
+			}
+
+			Column {
+				anchors {
+					fill: parent
+					margins: 10
+				}
+				Text{
+					anchors{
+						horizontalCenterOffset: 5
+						horizontalCenter: parent.horizontalCenter
+					}
+					color: D.Theme.surfaceOn
+					text: ((root.used/root.total).toFixed(2) * 100)
+
+					font{
+						family: D.General.font.family
+					}
+
+					
+				}
+			}
 
 }

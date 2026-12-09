@@ -5,6 +5,8 @@ import qs.common
 import Quickshell.Io
 
 Item {
+    id: root
+
     readonly property var content: process.stuff
     readonly property var cpu: content.cpu
     readonly property var disks: content.disks
@@ -38,7 +40,7 @@ Item {
 
     Row {
         height: 200
-        spacing: 30
+        spacing: 50
 
         anchors {
             top: parent.top
@@ -48,9 +50,13 @@ Item {
         }
 
         ArcGauge {
+            icon: "cpu"
+            used: root.cpu.cpu_global
+            total: 100
         }
 
         ArcGauge {
+            icon: "mem"
         }
 
     }

@@ -53,6 +53,7 @@ Item {
 
         width: root.width
         height: root.height
+        opacity: root.show ? 1 : 0
 
         layer {
             enabled: true
@@ -133,6 +134,13 @@ Item {
                 radiusY: path.r
                 radiusX: path.r
                 direction: PathArc.Counterclockwise
+            }
+
+        }
+
+        Behavior on opacity {
+            NumberAnimation {
+                duration: D.General.anim.dur
             }
 
         }
