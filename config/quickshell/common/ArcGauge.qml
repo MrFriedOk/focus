@@ -43,8 +43,6 @@ Item {
 
 						property list<int> point: root.arcPoint((root.width/2),(root.width/2),(root.height/2),index,root.shapes)
 
-						//Component.onCompleted: console.log(point)
-
             x: point[0]
 						y: point[1]
 

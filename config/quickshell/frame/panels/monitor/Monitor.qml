@@ -8,7 +8,7 @@ import QtQuick.Effects
 Item {
     id: root
 
-    property bool show: false
+    property bool show: monitorArea.on || mArea.hovered
 
     width: show ? 800 : D.General.bar.gap
     height: show ? 600 : 400
@@ -28,8 +28,10 @@ Item {
         MouseArea {
             id: monitorArea
 
+            property bool on: false
+
             hoverEnabled: true
-            onClicked: root.show = true
+            onClicked: on = true
 
             anchors {
                 fill: parent
@@ -47,8 +49,6 @@ Item {
     }
 
     Shape {
-        // Component.onCompleted: console.log("Monitor.qml created", width, height)
-
         id: shape
 
         width: root.width
@@ -64,6 +64,8 @@ Item {
 
         HoverHandler {
             id: mArea
+
+            onHoveredChanged: monitorArea.on = false
         }
 
         Content {
