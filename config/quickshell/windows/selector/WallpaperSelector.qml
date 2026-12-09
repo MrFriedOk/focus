@@ -5,14 +5,15 @@ import qs.data as D
 import "."
 import Qt.labs.folderlistmodel
 import Quickshell.Wayland
-
+import qs.common as C
 LazyLoader {
     //active: progress === 0 ? true : false
 
     id: root
 
     property real progress: D.Wallpaper.active ? 1 : 0
-    readonly property var wallpapers: D.Wallpaper.folders
+		readonly property var wallpapers: D.Wallpaper.folders
+		property list<int> shown: C.Methods.range(0,2,1)
 
     active: true
 

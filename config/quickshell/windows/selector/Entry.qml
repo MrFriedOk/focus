@@ -4,6 +4,8 @@ import QtQuick
 import qs.common as C
 
 Rectangle {
+    //width: 1
+
     id: delegateRoot
 
     //required property string fileName
@@ -13,7 +15,6 @@ Rectangle {
 
     width: 888
     height: 500
-    //width: 1
     scale: PathView.scale
     //opacity: PathView.opacity
     z: PathView.z
@@ -31,8 +32,14 @@ Rectangle {
     Image {
         id: image
 
-        source: delegateRoot.modelData.fileUrl //delegateRoot.fileUrl
+        source: delegateRoot.modelData.fileUrl
         fillMode: Image.PreserveAspectFit
+
+        sourceSize {
+            width: delegateRoot.width
+            height: delegateRoot.height
+        }
+        //delegateRoot.fileUrl
 
         anchors {
             //margins: 5
