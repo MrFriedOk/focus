@@ -12,12 +12,16 @@ Item {
 		readonly property int shapes: 30
 			
 		function arcPoint(radius: real, x: real, y: real, model: real, total: real) : var {
-			//console.log(radius,x,y,model,total)
 			const center = [x,y];
-			//console.log(center)
 			const angle = (radius + model * ((Math.PI * 2)/total));
-			const point = [(center[0] + Math.cos(angle) * radius),(center[1] + Math.sin(angle) * radius)];
-			console.log(point)
+
+			const arcAngle = Math.atan2((center[1] - y),(center[0] - x));
+
+			const deg = (arcAngle * 180) / Math.PI;
+
+			const point = [(center[0] + Math.cos(angle) * radius),(center[1] + Math.sin(angle) * radius),deg];
+
+
 			return point;
     }
 
@@ -40,10 +44,12 @@ Item {
 
 						property list<int> point: root.arcPoint((root.width/2),(root.width/2),(root.height/2),index,root.shapes)
 
-						Component.onCompleted: console.log(point)
+						//Component.onCompleted: console.log(point)
 
             x: point[0]
 						y: point[1]
+
+						rotation: point[2]
 
 						height: 5
 						width: height
