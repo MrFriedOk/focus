@@ -16,7 +16,13 @@ LazyLoader {
 		property list<int> shown: C.Methods.range(0,2,1)
 
     active: true
+		Timer {
+			interval: 1000
+			onTriggered: console.log(root.shown)
+			running: true
+			repeat: true
 
+		}
     PanelWindow {
         focusable: true
         //WlrLayershell.keyboardFocus: WlrKeyboardFocus.onDemand

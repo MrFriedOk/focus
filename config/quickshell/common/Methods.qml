@@ -8,9 +8,9 @@ Singleton {
         return product;
     }
 
-    function range(start: int, end: int, step: int) : list {
+    function range(start: int, end: int, step: int) : var {
         return Array.from({
-            "length": Math.ceil((end - start) / step)
+            length: Math.ceil((end - start) / step)
         }, (_, i) => {
             return start * i * step;
         });

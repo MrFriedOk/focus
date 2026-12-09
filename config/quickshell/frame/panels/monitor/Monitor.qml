@@ -8,10 +8,21 @@ Item {
     id: root
 
     Rectangle {
+        //monitorArea.hovered ? D.Theme.surfaceOn : D.Theme.surface
+
+        x: 2
+        //radius: D.General.radius
+        color: "white"
+
         anchors {
+            margins: 1
             fill: parent
         }
 
+    }
+
+    HoverHandler {
+        id: monitorArea
     }
 
     Shape {
@@ -27,8 +38,12 @@ Item {
         }
 
         ShapePath {
+            id: path
+
+            property int r: D.General.radius
+
             strokeWidth: -1
-            fillColor: "white"
+            fillColor: D.Theme.surface
             startX: 0
             startY: 0
 

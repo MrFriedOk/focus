@@ -76,33 +76,15 @@ Scope {
             id: notifs
         }
 
-        Loader {
-            //height: monitorArea.hovered ? 800 : 300
-            //width: monitorArea.hovered ? 500 : D.General.bar.gap
+        Monitor.Monitor {
+            id: monitor
 
-            id: loader
-
-            active: true
+            height: 400
+            width: D.General.bar.gap
 
             anchors {
-                left: parent.left
                 verticalCenter: parent.verticalCenter
-            }
-
-            sourceComponent: Monitor.Monitor {
-                id: monitor
-
-                height: 200
-                width: D.General.bar.gap
-
-                anchors {
-                    fill: parent
-                }
-
-                HoverHandler {
-                    id: monitorArea
-                }
-
+                left: parent.left
             }
 
         }
