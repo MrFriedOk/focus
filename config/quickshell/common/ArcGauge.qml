@@ -15,11 +15,14 @@ Item {
 			const center = [x,y];
 			const angle = (radius + model * ((Math.PI * 2)/total));
 
-			const arcAngle = Math.atan2((center[1] - y),(center[0] - x));
+			const xNew = (center[0] + Math.cos(angle) * radius);
+			const yNew = (center[1] + Math.sin(angle) * radius);
+
+			const arcAngle = Math.atan2((center[1] - yNew),(center[0] - xNew));
 
 			const deg = (arcAngle * 180) / Math.PI;
 
-			const point = [(center[0] + Math.cos(angle) * radius),(center[1] + Math.sin(angle) * radius),deg];
+			const point = [xNew,yNew,deg];
 
 
 			return point;
