@@ -12,7 +12,7 @@ Item {
     property real progress: notif !== null ? 1 : 0
     readonly property var notif: D.Notifications.notif
     property int min: 125
-    property int max: C.Methods.clamp(min, 200)
+    property int max: C.Methods.clamp(min, 200) * progress
 
     onNotifChanged: {
         if (notif.urgency === NotificationUrgency.Critical)
@@ -140,11 +140,19 @@ Item {
             id: bodyText
 
             text: root.notif.body
+            opacity: mArea.containsMouse ? 1 : 0
+            wrapMode: Text.WrapAnywhere
 
             anchors {
-                bottom: parent.bottom
-                left: parent.left
-                right: parent.right
+                verticalCenter: parent.verticalCenter
+                verticalCenterOffset: 15
+            }
+
+            Behavior on opacity {
+                NumberAnimation {
+                    duration: D.General.anim.dur
+                }
+
             }
 
         }
