@@ -25,36 +25,52 @@ Item {
 
             readonly property real r: C.Methods.clamp(0, D.General.radius / 4) //root.radius //Math.max(0, Math.min(root.radius, (root.thick - root.gap) / 2, root.length / 2))
 
-            startX: 0 //-path.r //-path.r //0 + root.radius
-            startY: 0 //root.gap + path.r
+            startX: -r
+            startY: root.height
             strokeWidth: -1
             fillColor: D.Theme.surface
 
             PathArc {
-                y: 0
-                x: 0
-                radiusY: root.thick - path.r
                 radiusX: path.r
-                direction: PathArc.Counterclockwise
+                radiusY: path.r
+                x: 0
+                y: path.r
+            }
+
+            PathLine {
+                x: 0
+                y: path.r
             }
 
             PathArc {
                 radiusX: path.r
                 radiusY: path.r
-                y: (root.thick - path.r)
+                y: root.height
                 x: path.r
             }
 
             PathLine {
-                y: root.thick - root.gap
-                x: root.length + path.r
+                x: root.width - path.r
+                y: 0
             }
 
             PathArc {
+                x: root.width
+                y: path.r
                 radiusX: path.r
-                radiusY: root.thick
+                radiusY: path.r
+            }
+
+            PathLine {
+                x: root.width
+                y: path.r
+            }
+
+            PathArc {
+                x: root.width + path.r
                 y: 0
-                x: root.length //+ path.r
+                radiusX: path.r
+                radiusY: path.r
             }
 
         }
