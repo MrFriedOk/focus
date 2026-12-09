@@ -68,35 +68,49 @@ Item {
             startX: 0
             startY: -r
 
+            PathArc {
+                x: path.r
+                y: 0
+                radiusX: path.r
+                radiusY: path.r
+                direction: PathArc.Counterclockwise
+            }
+
             PathLine {
-                x: root.width
+                x: shape.width - path.r
                 y: 0
             }
 
-            PathLine {
-                x: root.width
-                y: root.height
+            PathArc {
+                x: shape.width
+                y: path.r
+                radiusX: path.r
+                radiusY: path.r
             }
 
             PathLine {
+                x: shape.width
+                y: shape.height - path.r
+            }
+
+            PathArc {
+                radiusX: path.r
+                radiusY: path.r
+                x: shape.width - path.r
+                y: shape.height
+            }
+
+            PathLine {
+                x: path.r
+                y: shape.height
+            }
+
+            PathArc {
                 x: 0
-                y: root.height
-            }
-
-        }
-
-        Behavior on width {
-            NumberAnimation {
-                duration: D.General.anim.dur
-                easing: Easing.InOutQuad
-            }
-
-        }
-
-        Behavior on height {
-            NumberAnimation {
-                duration: D.General.anim.dur
-                easing: Easing.InOutQuad
+                y: shape.height + path.r
+                radiusY: path.r
+                radiusX: path.r
+                direction: PathArc.Counterclockwise
             }
 
         }
@@ -106,6 +120,22 @@ Item {
     Content {
         anchors {
             fill: shape
+        }
+
+    }
+
+    Behavior on width {
+        NumberAnimation {
+            duration: D.General.anim.durLong
+            easing: Easing.InOutQuad
+        }
+
+    }
+
+    Behavior on height {
+        NumberAnimation {
+            duration: D.General.anim.durShort
+            easing: Easing.InOutQuad
         }
 
     }
