@@ -3,6 +3,7 @@ import Quickshell
 import QtQuick.Shapes
 import qs.data as D
 import "."
+import QtQuick.Effects
 
 Item {
     id: root
@@ -52,6 +53,14 @@ Item {
 
         width: root.width
         height: root.height
+
+        layer {
+            enabled: true
+
+            effect: MultiEffect {
+            }
+
+        }
 
         HoverHandler {
             id: mArea
