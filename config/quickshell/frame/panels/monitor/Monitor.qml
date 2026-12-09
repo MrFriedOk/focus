@@ -7,22 +7,42 @@ import "."
 Item {
     id: root
 
-    Rectangle {
-        //monitorArea.hovered ? D.Theme.surfaceOn : D.Theme.surface
+    property bool show: false
 
-        x: 2
-        //radius: D.General.radius
-        color: "white"
+    width: show ? 800 : D.General.bar.gap
+    height: show ? 600 : 400
+
+    Rectangle {
+        height: 400
+        width: D.General.bar.gap
+        z: 2
+        radius: D.General.radius
+        color: monitorArea.containsMouse ? D.Theme.surfaceOn : D.Theme.surface
 
         anchors {
-            margins: 1
-            fill: parent
+            verticalCenter: parent.verticalCenter
+            left: parent.left
         }
 
-    }
+        MouseArea {
+            id: monitorArea
 
-    HoverHandler {
-        id: monitorArea
+            hoverEnabled: true
+            onClicked: root.show = true
+
+            anchors {
+                fill: parent
+            }
+
+        }
+
+        Behavior on color {
+            ColorAnimation {
+                duration: D.General.anim.dur
+            }
+
+        }
+
     }
 
     Shape {
@@ -34,6 +54,7 @@ Item {
         height: root.height
 
         anchors {
+            leftMargin: D.General.bar.gap
             fill: parent
         }
 
@@ -45,7 +66,7 @@ Item {
             strokeWidth: -1
             fillColor: D.Theme.surface
             startX: 0
-            startY: 0
+            startY: -r
 
             PathLine {
                 x: root.width

@@ -79,9 +79,6 @@ Scope {
         Monitor.Monitor {
             id: monitor
 
-            height: 400
-            width: D.General.bar.gap
-
             anchors {
                 verticalCenter: parent.verticalCenter
                 left: parent.left
@@ -99,7 +96,7 @@ Scope {
             }
 
             Region {
-                item: loader.item
+                item: monitor
             }
 
             Region {
