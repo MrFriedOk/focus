@@ -69,7 +69,7 @@ Item {
 
     Content {
         anchors {
-            fill: parent
+            fill: shape
         }
 
     }

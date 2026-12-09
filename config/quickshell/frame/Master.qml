@@ -95,6 +95,10 @@ Scope {
                 height: 200
                 width: D.General.bar.gap
 
+                anchors {
+                    fill: parent
+                }
+
                 HoverHandler {
                     id: monitorArea
                 }

@@ -23,10 +23,6 @@ Item {
         horizontalCenter: side ? false : parent.horizontalCenter
     }
 
-    Rectangle {
-        anchors.fill: parent
-    }
-
     Shape {
         anchors {
             fill: parent
