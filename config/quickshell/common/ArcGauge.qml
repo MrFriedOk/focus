@@ -8,11 +8,14 @@ Item {
     required property int total
     required property int used
     required property string icon
-
-		function arcPoint(radius: int, x: int, y: int, model: int, total: int) : list {
+		
+		readonly property int shapes: 30
+			
+		function arcPoint(radius: int, x: int, y: int, model: int, total: int) : var {
+			console.log(radius,x,y,model,total)
 			const center = [x,y]
 			const angle = (radius + model * ((Math.PI * 2)/total))
-			return [(center[0] + Math.cos(angle)),(center[1] + Math.sin(angle))]
+			return [(center[0] + Math.cos(angle)),(center[1] + Math.sin(angle))];
     }
 
     width: 100
@@ -25,12 +28,16 @@ Item {
     Repeater {
         id: repeater
 
-        model: 30
+        model: root.shapes
 
-        delegate: Rectangle {
+				delegate: Rectangle {
+					z: 3
+					color: "black"
             required property int index
 
-						property list<int> point: root.arcPoint((root.height/2),(root.width/2),index,repeater.model)
+						property list<int> point: root.arcPoint((root.width/2),(root.width/2),(root.height/2),index,root.shapes)
+
+						Component.onCompleted: console.log(point)
 
             x: point[0]
 						y: point[1]
