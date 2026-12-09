@@ -4,16 +4,10 @@ import QtQuick.Shapes
 import qs.data as D
 import "."
 
-Scope {
+Item {
     id: root
 
-    required property int width
-    required property int height
-
     Rectangle {
-        height: 100
-        width: D.General.bar.gap
-
         anchors {
             fill: parent
         }

@@ -92,6 +92,9 @@ Scope {
             sourceComponent: Monitor.Monitor {
                 id: monitor
 
+                height: 200
+                width: D.General.bar.gap
+
                 HoverHandler {
                     id: monitorArea
                 }
