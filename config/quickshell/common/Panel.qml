@@ -23,6 +23,10 @@ Item {
         horizontalCenter: side ? false : parent.horizontalCenter
     }
 
+    Rectangle {
+        anchors.fill: parent
+    }
+
     Shape {
         anchors {
             fill: parent
@@ -31,7 +35,7 @@ Item {
         ShapePath {
             id: path
 
-            readonly property real r: Methods.clamp(0, root.radius / 2) //root.radius //Math.max(0, Math.min(root.radius, (root.thick - root.gap) / 2, root.length / 2))
+            readonly property real r: Methods.clamp(0, root.radius / 4) //root.radius //Math.max(0, Math.min(root.radius, (root.thick - root.gap) / 2, root.length / 2))
 
             startX: 0 //-path.r //-path.r //0 + root.radius
             startY: 0 //root.gap + path.r
@@ -41,16 +45,16 @@ Item {
             PathArc {
                 y: 0
                 x: 0
-                radiusY: path.r
+                radiusY: root.thick - path.r
                 radiusX: path.r
                 direction: PathArc.Counterclockwise
             }
 
             PathArc {
                 radiusX: path.r
-                radiusY: root.thick
-                y: (root.thick - root.gap)
-                x: 0 - path.r
+                radiusY: path.r
+                y: (root.thick - path.r)
+                x: path.r
             }
 
             PathLine {

@@ -3,6 +3,7 @@ import Quickshell
 import QtQuick
 import qs.common as C
 import "."
+import QtQuick.Shapes
 
 Item {
     id: root
@@ -10,12 +11,52 @@ Item {
     width: 500
     height: 20
 
-    C.Panel {
-        thick: parent.height
-        length: parent.width
+    anchors {
+        bottomMargin: D.General.bar.gap
+    }
 
+    Shape {
         anchors {
             fill: parent
+        }
+
+        ShapePath {
+            id: path
+
+            readonly property real r: C.Methods.clamp(0, D.General.radius / 4) //root.radius //Math.max(0, Math.min(root.radius, (root.thick - root.gap) / 2, root.length / 2))
+
+            startX: 0 //-path.r //-path.r //0 + root.radius
+            startY: 0 //root.gap + path.r
+            strokeWidth: -1
+            fillColor: D.Theme.surface
+
+            PathArc {
+                y: 0
+                x: 0
+                radiusY: root.thick - path.r
+                radiusX: path.r
+                direction: PathArc.Counterclockwise
+            }
+
+            PathArc {
+                radiusX: path.r
+                radiusY: path.r
+                y: (root.thick - path.r)
+                x: path.r
+            }
+
+            PathLine {
+                y: root.thick - root.gap
+                x: root.length + path.r
+            }
+
+            PathArc {
+                radiusX: path.r
+                radiusY: root.thick
+                y: 0
+                x: root.length //+ path.r
+            }
+
         }
 
     }
