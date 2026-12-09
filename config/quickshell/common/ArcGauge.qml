@@ -11,11 +11,14 @@ Item {
 		
 		readonly property int shapes: 30
 			
-		function arcPoint(radius: int, x: int, y: int, model: int, total: int) : var {
-			console.log(radius,x,y,model,total)
-			const center = [x,y]
-			const angle = (radius + model * ((Math.PI * 2)/total))
-			return [(center[0] + Math.cos(angle)),(center[1] + Math.sin(angle))];
+		function arcPoint(radius: real, x: real, y: real, model: real, total: real) : var {
+			//console.log(radius,x,y,model,total)
+			const center = [x,y];
+			//console.log(center)
+			const angle = (radius + model * ((Math.PI * 2)/total));
+			const point = [(center[0] + Math.cos(angle) * radius),(center[1] + Math.sin(angle) * radius)];
+			console.log(point)
+			return point;
     }
 
     width: 100
