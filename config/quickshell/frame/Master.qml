@@ -77,6 +77,9 @@ Scope {
         }
 
         Loader {
+            //height: monitorArea.hovered ? 800 : 300
+            //width: monitorArea.hovered ? 500 : D.General.bar.gap
+
             id: loader
 
             active: true
@@ -88,9 +91,6 @@ Scope {
 
             sourceComponent: Monitor.Monitor {
                 id: monitor
-
-                height: monitorArea.hovered ? 800 : 300
-                width: monitorArea.hovered ? 500 : D.General.bar.gap
 
                 HoverHandler {
                     id: monitorArea

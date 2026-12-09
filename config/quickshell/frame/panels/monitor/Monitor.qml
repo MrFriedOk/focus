@@ -10,6 +10,16 @@ Scope {
     required property int width
     required property int height
 
+    Rectangle {
+        height: 100
+        width: D.General.bar.gap
+
+        anchors {
+            fill: parent
+        }
+
+    }
+
     Shape {
         // Component.onCompleted: console.log("Monitor.qml created", width, height)
 
