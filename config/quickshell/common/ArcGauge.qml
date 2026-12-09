@@ -9,7 +9,7 @@ Item {
     required property int used
     required property string icon
 		
-		readonly property int shapes: 30
+		readonly property int shapes: 50
 			
 		function arcPoint(radius: real, x: real, y: real, model: real, total: real) : var {
 			const center = [x,y];
@@ -31,10 +31,6 @@ Item {
     width: 100
     height: 100
 
-    Rectangle {
-        anchors.fill: parent
-    }
-
     Repeater {
         id: repeater
 
@@ -42,7 +38,7 @@ Item {
 
 				delegate: Rectangle {
 					z: 3
-					color: "black"
+					color: D.Theme.surfaceOn
             required property int index
 
 						property list<int> point: root.arcPoint((root.width/2),(root.width/2),(root.height/2),index,root.shapes)
@@ -54,8 +50,8 @@ Item {
 
 						rotation: point[2]
 
-						height: 5
-						width: height
+						height: 1
+						width: 8
         }
 
     }
