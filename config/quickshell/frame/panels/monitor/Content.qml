@@ -36,7 +36,23 @@ Item {
 
     }
 
-    ArcGauge {
+    Row {
+        height: 200
+        spacing: 30
+
+        anchors {
+            top: parent.top
+            left: parent.left
+            right: parent.right
+            margins: 10
+        }
+
+        ArcGauge {
+        }
+
+        ArcGauge {
+        }
+
     }
 
 }

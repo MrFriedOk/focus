@@ -53,6 +53,17 @@ Item {
         width: root.width
         height: root.height
 
+        HoverHandler {
+            id: mArea
+        }
+
+        Content {
+            anchors {
+                fill: shape
+            }
+
+        }
+
         anchors {
             leftMargin: D.General.bar.gap
             fill: parent
@@ -113,13 +124,6 @@ Item {
                 direction: PathArc.Counterclockwise
             }
 
-        }
-
-    }
-
-    Content {
-        anchors {
-            fill: shape
         }
 
     }
