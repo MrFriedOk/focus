@@ -150,7 +150,7 @@ Item {
     Behavior on width {
         NumberAnimation {
             duration: D.General.anim.durLong
-            easing: Easing.InOutQuad
+            easing.type: Easing.InOutQuad
         }
 
     }
@@ -158,7 +158,7 @@ Item {
     Behavior on height {
         NumberAnimation {
             duration: D.General.anim.durShort
-            easing: Easing.InOutQuad
+            easing.type: Easing.InOutQuad
         }
 
     }

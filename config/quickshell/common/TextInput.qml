@@ -11,7 +11,7 @@ TextInput {
     font {
         family: D.General.font.family
         pointSize: 12
-        weight: 300
+        weight: 3000
     }
 
 }

@@ -81,7 +81,7 @@ PanelWindow {
         Behavior on progress {
             NumberAnimation {
                 duration: D.General.anim.durShort
-                easing: Easing.InOutQuad
+                easing.type: Easing.InOutQuad
             }
 
         }

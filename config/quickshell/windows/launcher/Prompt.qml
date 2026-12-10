@@ -5,18 +5,11 @@ import qs.common as C
 import Quickshell.Io
 
 Item {
+    //property bool running: false
+
     id: root
 
-    property bool running: false
-
     width: 400
-
-    Process {
-        id: fuzzel
-
-        running: root.running
-        command: ["fuzzel"]
-    }
 
     Rectangle {
         radius: D.General.radius
