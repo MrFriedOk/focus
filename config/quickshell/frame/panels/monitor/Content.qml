@@ -1,7 +1,7 @@
 import Quickshell
 import QtQuick
 import qs.data as D
-import qs.common
+import qs.common as C
 import Quickshell.Io
 
 Item {
@@ -62,13 +62,13 @@ Item {
                 margins: 10
             }
 
-            ArcGauge {
+            C.ArcGauge {
                 icon: "cpu"
                 used: root.cpu.cpu_global
                 total: 100
             }
 
-            ArcGauge {
+            C.ArcGauge {
                 icon: "mem"
                 used: root.memory.used
                 total: root.memory.total
@@ -76,16 +76,37 @@ Item {
 
         }
 
+        Rectangle {
+            height: 100
+
+            anchors {
+                left: parent.left
+                right: parent.right
+            }
+
+        }
+
         Repeater {
             model: root.disks
+            onModelChanged: console.log("model:", typeof model, Array.isArray(model), model ? model.length : "none")
+            onCountChanged: console.log("count:", count)
+            onItemAdded: (index, item) => {
+                return console.log("added", index);
+            }
 
-            delegate: BarGraph {
+            anchors {
+                fill: parent
+            }
+
+            delegate: C.BarGraph {
                 required property var modelData
 
                 icon: modelData.mp
+                height: 100
 
                 anchors {
-                    horizontalCenter: parent.horizontalCenter
+                    left: parent.left
+                    right: parent.right
                 }
 
             }

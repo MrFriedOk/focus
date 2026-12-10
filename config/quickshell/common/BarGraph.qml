@@ -11,12 +11,10 @@ Item {
     Component.onCompleted: console.log(icon)
 
     Rectangle {
-        color: D.Theme.surfaceContainerLow
-        height: 100
+        color: "white" //D.Theme.surfaceContainerLow
 
         anchors {
-            left: parent.left
-            right: parent.right
+            fill: parent
         }
 
     }
