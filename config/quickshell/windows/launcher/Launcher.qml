@@ -38,7 +38,16 @@ PanelWindow {
         }
 
         Row {
+            id: row
+
+            spacing: 5
+
             Prompt {
+                anchors {
+                    top: parent.top
+                    bottom: parent.bottom
+                }
+
             }
 
             anchors {

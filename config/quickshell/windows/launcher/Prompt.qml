@@ -4,10 +4,12 @@ import qs.data as D
 import qs.common as C
 import Quickshell.Io
 
-Scope {
+Item {
     id: root
 
     property bool running: false
+
+    width: 400
 
     Process {
         id: fuzzel
@@ -17,14 +19,11 @@ Scope {
     }
 
     Rectangle {
-        width: 400
         radius: D.General.radius
-        color: D.Theme.secondaryContainerOn
+        color: D.Theme.surface
 
         anchors {
-            left: parent.left
-            top: parent.top
-            bottom: parent.bottom
+            fill: parent
         }
 
         Rectangle {
@@ -41,6 +40,8 @@ Scope {
 
             C.TextInput {
                 anchors {
+                    leftMargin: 15
+                    rightMargin: leftMargin
                     fill: parent
                 }
 
