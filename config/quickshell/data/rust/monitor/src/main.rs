@@ -206,7 +206,7 @@ fn main() {
     loop {
         std::thread::sleep(dur);
         sys.update(&mut system, &mut components);
-        let Ok(output) = to_string_pretty(&sys) else {
+        let Ok(output) = to_string(&sys) else {
             break;
         };
         // totally not  being lazy on error handling. look, if these commands are failing, then this
