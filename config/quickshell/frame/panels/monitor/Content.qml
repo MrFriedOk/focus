@@ -13,6 +13,12 @@ Item {
     readonly property var memory: content.mem
     readonly property var cores: cpu.cores
 
+    Timer {
+        interval: 1000
+        onTriggered: console.log(root.disks)
+        running: false
+    }
+
     Process {
         //console.log(data);
 
