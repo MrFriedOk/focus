@@ -40,6 +40,7 @@ Item {
         model: root.shapes
 
 				delegate: Rectangle {
+					radius: D.General.radius
 					z: 3
 					color: D.Theme.surfaceOn
             required property int index

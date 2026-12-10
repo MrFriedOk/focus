@@ -33,12 +33,7 @@ struct Disks {
 
 #[derive(Serialize)]
 struct Disk {
-    #[serde[flatten]]
-    content: BTreeMap<String, DiskInfo>,
-}
-
-#[derive(Serialize)]
-struct DiskInfo {
+    dev: String,
     fs: String,
     mp: String,
     total: u64,
@@ -158,17 +153,6 @@ impl Mem {
     }
 }
 
-impl DiskInfo {
-    fn new(disk: &sysinfo::Disk) -> Self {
-        Self {
-            fs: disk.file_system().to_string_lossy().to_string(),
-            mp: disk.mount_point().to_string_lossy().to_string(),
-            total: disk.total_space(),
-            available: disk.available_space(),
-        }
-    }
-}
-
 impl Disks {
     fn new() -> Self {
         let mut disks = sysinfo::Disks::new().unwrap();
@@ -184,10 +168,11 @@ impl Disks {
                         != "overlay"
                 })
                 .map(|disk| Disk {
-                    content: BTreeMap::from([(
-                        disk.name().to_string_lossy().to_string(),
-                        DiskInfo::new(disk),
-                    )]),
+                    dev: disk.name().to_string_lossy().to_string(),
+                    fs: disk.file_system().to_string_lossy().to_string(),
+                    available: disk.available_space(),
+                    mp: disk.mount_point().to_string_lossy().to_string(),
+                    total: disk.total_space(),
                 })
                 .collect::<Vec<Disk>>(),
         }
@@ -221,7 +206,7 @@ fn main() {
     loop {
         std::thread::sleep(dur);
         sys.update(&mut system, &mut components);
-        let Ok(output) = to_string(&sys) else {
+        let Ok(output) = to_string_pretty(&sys) else {
             break;
         };
         // totally not  being lazy on error handling. look, if these commands are failing, then this

@@ -76,16 +76,6 @@ Item {
 
         }
 
-        Rectangle {
-            height: 100
-
-            anchors {
-                left: parent.left
-                right: parent.right
-            }
-
-        }
-
         Repeater {
             model: root.disks
             onModelChanged: console.log("model:", typeof model, Array.isArray(model), model ? model.length : "none")
