@@ -3,6 +3,7 @@ import QtQuick
 import qs.data as D
 import qs.common as C
 import Quickshell.Io
+import "."
 
 Item {
     //property bool running: false
@@ -36,6 +37,27 @@ Item {
                     leftMargin: 15
                     rightMargin: leftMargin
                     fill: parent
+                }
+
+            }
+
+        }
+
+    }
+
+    Column {
+        anchors {
+            fill: parent
+            margins: 10
+        }
+
+        Repeater {
+            model: D.Desktop.entries
+
+            delegate: LaunchEntry {
+                anchors {
+                    left: parent.left
+                    right: parent.right
                 }
 
             }

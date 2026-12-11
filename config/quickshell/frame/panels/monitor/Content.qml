@@ -13,12 +13,6 @@ Item {
     readonly property var memory: content.mem
     readonly property var cores: cpu.cores
 
-    Timer {
-        interval: 1000
-        onTriggered: console.log(root.disks)
-        running: false
-    }
-
     Process {
         //console.log(data);
 
@@ -56,10 +50,9 @@ Item {
             spacing: 50
 
             anchors {
+                margins: 20
                 top: parent.top
                 left: parent.left
-                right: parent.right
-                margins: 10
             }
 
             C.ArcGauge {
@@ -82,10 +75,6 @@ Item {
             onCountChanged: console.log("count:", count)
             onItemAdded: (index, item) => {
                 return console.log("added", index);
-            }
-
-            anchors {
-                fill: parent
             }
 
             delegate: C.BarGraph {
