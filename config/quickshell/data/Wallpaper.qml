@@ -10,6 +10,7 @@ import Qt.labs.folderlistmodel
 Singleton {
     id: root
 
+    readonly property bool nothing: false
     property bool active: false
     property bool configuring: false
     property alias curWallpaper: json.curWallpaper
