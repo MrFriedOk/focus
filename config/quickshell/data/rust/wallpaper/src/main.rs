@@ -1,9 +1,11 @@
+use std::path::{Path, PathBuf};
+
 use clap::Parser;
 
 #[derive(Parser)]
 struct Arg {
     #[arg(short, long)]
-    path: Sring,
+    path: String,
 }
 
 struct Wallpaper {
@@ -12,8 +14,11 @@ struct Wallpaper {
     name: String,
 }
 
-fn walk() -> Vec<Path> {}
+fn walk(path: &PathBuf) -> Vec<&PathBuf> {}
+
+fn wallpaper(paths: Vec<&PathBuf>) -> Vec<Wallpaper> {}
 
 fn main() {
-    let wallpapers: Vec<Wallpaper> = walk();
+    let path = &PathBuf::from(Arg::parse().path);
+    let wallpapers: Vec<Wallpaper> = wallpaper(walk(path));
 }
