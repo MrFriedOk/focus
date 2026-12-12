@@ -9,8 +9,6 @@ use clap::Parser;
 use filetime::FileTime;
 use walkdir::WalkDir;
 
-const CACHE: PathBuf = "focus/wallpapers/";
-
 #[derive(Parser)]
 struct Arg {
     #[arg(short, long)]
@@ -35,10 +33,16 @@ fn cache(path: &PathBuf) -> String {
     let cache_dir = BaseDirs::new()
         .expect("get base dirs")
         .cache_dir()
-        .join(CACHE);
+        .join("focus/wallpapers/");
     let metadata = fs::metadata(path).expect("get file metadata");
+    let name = path
+        .file_name()
+        .expect("get file name")
+        .to_string_lossy()
+        .to_string();
     let mtime = FileTime::from_last_modification_time(&metadata);
-    println!("{}", mtime);
+
+    println!("{:?}", cache_dir);
     String::new()
 }
 
