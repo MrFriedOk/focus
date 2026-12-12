@@ -1,6 +1,10 @@
-use std::path::{Path, PathBuf};
+use std::{
+    fs,
+    path::{Path, PathBuf},
+};
 
 use clap::Parser;
+use filetime::FileTime;
 use walkdir::WalkDir;
 
 #[derive(Parser)]
@@ -23,6 +27,13 @@ fn walk(path: &PathBuf) -> Vec<PathBuf> {
         .collect::<Vec<PathBuf>>()
 }
 
+fn cache(path: &PathBuf) -> String {
+    let metadata = fs::metadata(path).expect("get file metadata");
+    let mtime = FileTime::from_last_modification_time(&metadata);
+    println!("{}", mtime);
+    String::new()
+}
+
 fn wallpaper(paths: Vec<PathBuf>) -> Vec<Wallpaper> {
     for path in &paths {
         println!("{:?}", path);
@@ -31,7 +42,7 @@ fn wallpaper(paths: Vec<PathBuf>) -> Vec<Wallpaper> {
         .iter()
         .map(|path| Wallpaper {
             path: path.to_string_lossy().to_string(),
-            thumb: String::new(),
+            thumb: cache(path),
             name: path
                 .file_name()
                 .expect("get file name")
