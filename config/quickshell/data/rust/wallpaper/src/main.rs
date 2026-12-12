@@ -1,6 +1,7 @@
 use std::path::{Path, PathBuf};
 
 use clap::Parser;
+use walkdir::WalkDir;
 
 #[derive(Parser)]
 struct Arg {
@@ -14,7 +15,14 @@ struct Wallpaper {
     name: String,
 }
 
-fn walk(path: &PathBuf) -> Vec<&PathBuf> {}
+fn walk(path: &PathBuf) -> Vec<&PathBuf> {
+    let paths = WalkDir::new(path)
+        .into_iter()
+        .map(|result| result.expect("open file").path().to_path_buf())
+        .collect::<Vec<PathBuf>>();
+
+    &paths.iter().collect::<Vec<&PathBuf>>().to_owned()
+}
 
 fn wallpaper(paths: Vec<&PathBuf>) -> Vec<Wallpaper> {}
 
