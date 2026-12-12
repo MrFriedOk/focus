@@ -3,9 +3,13 @@ use std::{
     path::{Path, PathBuf},
 };
 
+use directories::BaseDirs;
+
 use clap::Parser;
 use filetime::FileTime;
 use walkdir::WalkDir;
+
+const CACHE: PathBuf = "focus/wallpapers/";
 
 #[derive(Parser)]
 struct Arg {
@@ -28,6 +32,10 @@ fn walk(path: &PathBuf) -> Vec<PathBuf> {
 }
 
 fn cache(path: &PathBuf) -> String {
+    let cache_dir = BaseDirs::new()
+        .expect("get base dirs")
+        .cache_dir()
+        .join(CACHE);
     let metadata = fs::metadata(path).expect("get file metadata");
     let mtime = FileTime::from_last_modification_time(&metadata);
     println!("{}", mtime);

@@ -5,6 +5,7 @@ edition = "2024"
 
 [dependencies]
 clap = { version = "4.6.10", features = ["derive"] }
+directories = "6.0.0"
 filetime = "0.2.30"
 image = "0.25.10"
 serde = { version = "1.0.230", features = ["derive"] }
