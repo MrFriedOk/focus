@@ -17,6 +17,7 @@ struct Wallpaper {
 
 fn walk(path: &PathBuf) -> Vec<PathBuf> {
     WalkDir::new(path)
+        .min_depth(1)
         .into_iter()
         .map(|result| result.expect("open file").path().to_path_buf())
         .collect::<Vec<PathBuf>>()
