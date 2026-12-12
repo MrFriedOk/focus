@@ -8,6 +8,7 @@ use directories::BaseDirs;
 use clap::Parser;
 use filetime::FileTime;
 use image::{ImageFormat, ImageReader, imageops::FilterType};
+use serde::Serialize;
 use walkdir::WalkDir;
 
 #[derive(Parser)]
@@ -16,6 +17,7 @@ struct Arg {
     path: String,
 }
 
+#[derive(Serialize)]
 struct Wallpaper {
     path: String,
     thumb: String,
@@ -85,4 +87,5 @@ fn wallpaper(paths: Vec<PathBuf>) -> Vec<Wallpaper> {
 fn main() {
     let path = &PathBuf::from(Arg::parse().path);
     let wallpapers: Vec<Wallpaper> = wallpaper(walk(path));
+    println!("{:?}", serde_json::to_string_pretty(&wallpapers));
 }
