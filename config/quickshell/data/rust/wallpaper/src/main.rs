@@ -1,5 +1,6 @@
 use std::{
     fs,
+    fs::File,
     path::{Path, PathBuf},
 };
 
@@ -7,7 +8,7 @@ use directories::BaseDirs;
 
 use clap::Parser;
 use filetime::FileTime;
-use image::{ImageReader, imageops::FilterType};
+use image::{ImageFormat, ImageReader, imageops::FilterType};
 use walkdir::WalkDir;
 
 #[derive(Parser)]
@@ -35,16 +36,15 @@ fn cache(path: &PathBuf) -> String {
         .expect("get base dirs")
         .cache_dir()
         .join("focus/wallpapers/");
+
     let metadata = fs::metadata(path).expect("get file metadata");
     let mtime = FileTime::from_last_modification_time(&metadata);
 
-    let mut name = path
-        .file_name()
-        .expect("get file name")
-        .to_string_lossy()
-        .to_string();
-
-    name;
+    let name = format!(
+        "{}{}",
+        mtime,
+        path.file_name().expect("get file name").to_string_lossy()
+    );
 
     let image = ImageReader::open(path)
         .expect("open wallpaper")
@@ -53,8 +53,15 @@ fn cache(path: &PathBuf) -> String {
 
     let thumb = image.resize(888, 500, FilterType::Nearest);
 
+    println!("{:?}", &name);
+
     thumb
-        .save(cache_dir.join(&name))
+        .write_to(
+            File::create(cache_dir.join(&name))
+                .create_dir_all()
+                .expect("f"),
+            ImageFormat::Jpeg,
+        )
         .expect("write the thumbnail file");
 
     cache_dir.join(name).to_string_lossy().to_string()
