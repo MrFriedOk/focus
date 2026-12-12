@@ -38,6 +38,7 @@ Item {
         id: urgent
 
         ColorAnimation {
+            easing.type: Easing.InOutQuad
             target: path
             property: "fillColor"
             to: D.Theme.error
@@ -45,6 +46,7 @@ Item {
         }
 
         ColorAnimation {
+            easing.type: Easing.InOutQuad
             target: path
             property: "fillColor"
             to: D.Theme.surface
@@ -250,6 +252,7 @@ Item {
 
     Behavior on height {
         NumberAnimation {
+            easing.type: Easing.InOutQuad
             duration: D.General.anim.dur
         }
 

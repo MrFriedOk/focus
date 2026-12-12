@@ -16,9 +16,9 @@ use serde::Serialize;
 use std::io::Write;
 use walkdir::WalkDir;
 
-const HEIGHT: u32 = 100;
+const HEIGHT: u32 = 500;
 const RATIO: f32 = 16. / 9.;
-const WIDTH: u32 = HEIGHT * RATIO as u32;
+const WIDTH: u32 = (HEIGHT as f32 * RATIO) as u32;
 
 #[derive(Parser)]
 struct Arg {
@@ -70,7 +70,7 @@ fn cache(path: &PathBuf) -> String {
             return String::from("null");
         };
 
-        let thumb = thumbnail(&image, WIDTH, HEIGHT);
+        let thumb = thumbnail(&image.to_rgb8(), WIDTH, HEIGHT);
         thumb.save(&file).expect("write the thumbnail file");
     }
 
