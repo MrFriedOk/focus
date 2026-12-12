@@ -1,6 +1,5 @@
 use std::{
-    fs,
-    fs::File,
+    fs::{self, File, create_dir_all},
     path::{Path, PathBuf},
 };
 
@@ -55,16 +54,22 @@ fn cache(path: &PathBuf) -> String {
 
     println!("{:?}", &name);
 
-    thumb
-        .write_to(
-            File::create(cache_dir.join(&name))
-                .create_dir_all()
-                .expect("f"),
-            ImageFormat::Jpeg,
-        )
-        .expect("write the thumbnail file");
+    create_dir_all(&cache_dir).expect("create cache dir");
 
-    cache_dir.join(name).to_string_lossy().to_string()
+    let file = cache_dir.join(&name);
+
+    if !file.is_empty() {
+        thumb
+            .write_to(
+                File::create_new(&file).expect("create new file to hold thumbnail"),
+                ImageFormat::Jpeg,
+            )
+            .expect("write the thumbnail file");
+    } else {
+        return name.to_string();
+    }
+
+    name.to_string()
 }
 
 fn wallpaper(paths: Vec<PathBuf>) -> Vec<Wallpaper> {
