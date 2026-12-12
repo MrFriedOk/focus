@@ -7,6 +7,7 @@ use directories::BaseDirs;
 
 use clap::Parser;
 use filetime::FileTime;
+use image::{ImageReader, imageops::FilterType};
 use walkdir::WalkDir;
 
 #[derive(Parser)]
@@ -35,15 +36,28 @@ fn cache(path: &PathBuf) -> String {
         .cache_dir()
         .join("focus/wallpapers/");
     let metadata = fs::metadata(path).expect("get file metadata");
-    let name = path
+    let mtime = FileTime::from_last_modification_time(&metadata);
+
+    let mut name = path
         .file_name()
         .expect("get file name")
         .to_string_lossy()
         .to_string();
-    let mtime = FileTime::from_last_modification_time(&metadata);
 
-    println!("{:?}", cache_dir);
-    String::new()
+    name;
+
+    let image = ImageReader::open(path)
+        .expect("open wallpaper")
+        .decode()
+        .expect("decode wallpaper");
+
+    let thumb = image.resize(888, 500, FilterType::Nearest);
+
+    thumb
+        .save(cache_dir.join(&name))
+        .expect("write the thumbnail file");
+
+    cache_dir.join(name).to_string_lossy().to_string()
 }
 
 fn wallpaper(paths: Vec<PathBuf>) -> Vec<Wallpaper> {
