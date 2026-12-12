@@ -40,7 +40,7 @@ struct Wallpaper {
 fn walk(path: &PathBuf) -> Vec<PathBuf> {
     WalkDir::new(path)
         .min_depth(1)
-        .into_iter()
+        .into_iter().filter(|result| if ImageReader::open(result.expect("check file")).is_ok())
         .map(|result| result.expect("open file").path().to_path_buf())
         .collect::<Vec<PathBuf>>()
 }
@@ -67,6 +67,10 @@ fn cache(path: &PathBuf) -> String {
     if !file.exists() {
         //println!("{:?} does not exist", file);
         let Ok(image) = ImageReader::open(path).expect("open wallpaper").decode() else {
+            eprintln!(
+                "thumb file failed for {}",
+                &path.file_name().unwrap().to_string_lossy().to_string()
+            );
             return String::from("null");
         };
 
@@ -99,7 +103,7 @@ fn main() {
     };
 
     let mut out = stdout().lock();
-    let output = serde_json::to_string(&wallpapers).expect("serialize");
+    let output = serde_json::to_string_pretty(&wallpapers).expect("serialize");
 
     out.flush().expect("flush stdout");
     writeln!(out, "{}", output).expect("output");
