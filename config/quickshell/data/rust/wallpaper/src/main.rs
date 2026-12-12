@@ -15,16 +15,30 @@ struct Wallpaper {
     name: String,
 }
 
-fn walk(path: &PathBuf) -> Vec<&PathBuf> {
-    let paths = WalkDir::new(path)
+fn walk(path: &PathBuf) -> Vec<PathBuf> {
+    WalkDir::new(path)
         .into_iter()
         .map(|result| result.expect("open file").path().to_path_buf())
-        .collect::<Vec<PathBuf>>();
-
-    &paths.iter().collect::<Vec<&PathBuf>>().to_owned()
+        .collect::<Vec<PathBuf>>()
 }
 
-fn wallpaper(paths: Vec<&PathBuf>) -> Vec<Wallpaper> {}
+fn wallpaper(paths: Vec<PathBuf>) -> Vec<Wallpaper> {
+    for path in &paths {
+        println!("{:?}", path);
+    }
+    paths
+        .iter()
+        .map(|path| Wallpaper {
+            path: path.to_string_lossy().to_string(),
+            thumb: String::new(),
+            name: path
+                .file_name()
+                .expect("get file name")
+                .to_string_lossy()
+                .to_string(),
+        })
+        .collect::<Vec<Wallpaper>>()
+}
 
 fn main() {
     let path = &PathBuf::from(Arg::parse().path);
