@@ -45,37 +45,29 @@ fn cache(path: &PathBuf) -> String {
         path.file_name().expect("get file name").to_string_lossy()
     );
 
-    let image = ImageReader::open(path)
-        .expect("open wallpaper")
-        .decode()
-        .expect("decode wallpaper");
-
-    let thumb = image.resize(888, 500, FilterType::Nearest);
-
-    println!("{:?}", &name);
-
     create_dir_all(&cache_dir).expect("create cache dir");
 
     let file = cache_dir.join(&name);
 
-    if !file.is_empty() {
+    if !file.exists() {
+        println!("{:?} does not exist", file);
+        let Ok(image) = ImageReader::open(path).expect("open wallpaper").decode() else {
+            return String::from("null");
+        };
+
+        let thumb = image.resize(888, 500, FilterType::Nearest);
         thumb
             .write_to(
                 File::create_new(&file).expect("create new file to hold thumbnail"),
                 ImageFormat::Jpeg,
             )
             .expect("write the thumbnail file");
-    } else {
-        return name.to_string();
     }
 
     name.to_string()
 }
 
 fn wallpaper(paths: Vec<PathBuf>) -> Vec<Wallpaper> {
-    for path in &paths {
-        println!("{:?}", path);
-    }
     paths
         .iter()
         .map(|path| Wallpaper {
