@@ -1,5 +1,6 @@
 use std::{
     fs::{self, File, create_dir_all},
+    io::stdout,
     path::{Path, PathBuf},
 };
 
@@ -9,12 +10,17 @@ use clap::Parser;
 use filetime::FileTime;
 use image::{ImageFormat, ImageReader, imageops::FilterType};
 use serde::Serialize;
+use std::io::Write;
 use walkdir::WalkDir;
 
 #[derive(Parser)]
 struct Arg {
     #[arg(short, long)]
     path: String,
+}
+#[derive(Serialize)]
+struct Wallpapers {
+    wallpapers: Vec<Wallpaper>,
 }
 
 #[derive(Serialize)]
@@ -86,6 +92,13 @@ fn wallpaper(paths: Vec<PathBuf>) -> Vec<Wallpaper> {
 
 fn main() {
     let path = &PathBuf::from(Arg::parse().path);
-    let wallpapers: Vec<Wallpaper> = wallpaper(walk(path));
-    println!("{:?}", serde_json::to_string_pretty(&wallpapers));
+    let wallpapers = Wallpapers {
+        wallpapers: wallpaper(walk(path)),
+    };
+
+    let mut out = stdout().lock();
+    let output = serde_json::to_string_pretty(&wallpapers).expect("serialize");
+
+    out.flush().expect("flush stdout");
+    writeln!(out, "{}", output).expect("output");
 }
