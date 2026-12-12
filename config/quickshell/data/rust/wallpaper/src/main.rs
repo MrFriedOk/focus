@@ -58,21 +58,16 @@ fn cache(path: &PathBuf) -> String {
     let file = cache_dir.join(&name);
 
     if !file.exists() {
-        println!("{:?} does not exist", file);
+        //println!("{:?} does not exist", file);
         let Ok(image) = ImageReader::open(path).expect("open wallpaper").decode() else {
             return String::from("null");
         };
 
-        let thumb = image.resize(888, 500, FilterType::Nearest);
-        thumb
-            .write_to(
-                File::create_new(&file).expect("create new file to hold thumbnail"),
-                ImageFormat::Jpeg,
-            )
-            .expect("write the thumbnail file");
+        let thumb = image.thumbnail(888, 500).to_rgb8();
+        thumb.save(&file).expect("write the thumbnail file");
     }
 
-    name.to_string()
+    file.to_string_lossy().to_string()
 }
 
 fn wallpaper(paths: Vec<PathBuf>) -> Vec<Wallpaper> {
@@ -97,7 +92,7 @@ fn main() {
     };
 
     let mut out = stdout().lock();
-    let output = serde_json::to_string_pretty(&wallpapers).expect("serialize");
+    let output = serde_json::to_string(&wallpapers).expect("serialize");
 
     out.flush().expect("flush stdout");
     writeln!(out, "{}", output).expect("output");
