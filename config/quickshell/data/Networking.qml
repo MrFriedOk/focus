@@ -19,10 +19,10 @@ Singleton {
 		const properties = ["bluetoothPanel","networkPanel"].filter(item => item !== tProperty);
 		for (const p of properties) {
 			root[p] = false;
-			console.log(p,root[p]);
+			//console.log(p,root[p]);
 		};
 		root[tProperty] = !root[tProperty];
-		console.log(tProperty,root[tProperty]);
+		//console.log(tProperty,root[tProperty]);
 	}
 
 	function rfkillToggle(): void {
@@ -31,6 +31,10 @@ Singleton {
 
 	function check(): void {
 		Networking.checkConnectivity();
+	}
+
+	function stateToString(state: var): string {
+		console.log(Networking.ConnectionState[state])
 	}
 
 	//idk

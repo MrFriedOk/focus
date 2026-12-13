@@ -2,6 +2,7 @@ import Quickshell
 import QtQuick
 import qs.data as D
 import qs.common as C
+import Quickshell.Networking
 
 Item {
     id: root
@@ -175,25 +176,37 @@ Item {
                 id: delegateRt
 
                 required property var modelData
-                required property int index
 
                 height: 40
                 radius: D.General.radius
-                color: D.Theme.surfaceContainerLow
+                color: deviceArea.containsMouse ? D.Theme.surfaceContainerHigh : D.Theme.surfaceContainerLow
 
                 anchors {
                     left: parent.left
                     right: parent.right
                 }
 
+                MouseArea {
+                    id: deviceArea
+
+                    hoverEnabled: true
+
+                    anchors {
+                        fill: parent
+                    }
+
+                }
+
                 Row {
+                    spacing: 10
+
                     anchors {
                         fill: parent
                         leftMargin: D.General.radius
                     }
 
                     C.Text {
-                        text: delegateRt.index
+                        text: delegateRt.modelData.name
                         animate: false
                         color: D.Theme.surfaceOn
                         verticalAlignment: Text.AlignVCenter
@@ -207,6 +220,30 @@ Item {
                             pointSize: 12
                         }
 
+                    }
+
+                    C.Text {
+                        text: D.Networking.stateToString(delegateRt.modelData.state)
+                        animate: false
+                        color: D.Theme.surfaceOn
+                        verticalAlignment: Text.AlignVCenter
+
+                        anchors {
+                            bottom: parent.bottom
+                            top: parent.top
+                        }
+
+                        font {
+                            pointSize: 12
+                        }
+
+                    }
+
+                }
+
+                Behavior on color {
+                    ColorAnimation {
+                        duration: D.General.anim.dur
                     }
 
                 }
