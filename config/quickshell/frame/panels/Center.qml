@@ -6,150 +6,137 @@ import qs.data as D
 import qs.common as C
 import "networking"
 
-Item {
-    id: rootRoot
+Shape {
+    id: root
 
-    readonly property int spacing: D.General.radius
+    readonly property bool showBt: D.Networking.bluetoothPanel
+    readonly property bool showNetwork: D.Networking.networkPanel
+    readonly property var screen: {
+        if (showBt)
+            return bt;
 
-    width: 500 + spacing
-    height: 200
+        if (showNetwork)
+            return network;
 
-    Shape {
-        id: root
+    }
+    readonly property bool none: D.Networking.none
+    property real progress: D.Networking.none ? 0 : 1
 
-        readonly property bool showBt: D.Networking.bluetoothPanel
-        readonly property bool showNetwork: D.Networking.networkPanel
-        readonly property var screen: {
-            if (showBt)
-                return bt;
+    height: 200 * progress
+    width: 500 + D.General.radius
 
-            if (showNetwork)
-                return network;
+    layer {
+        enabled: true
 
+        effect: MultiEffect {
         }
-        readonly property bool none: D.Networking.none
-        property real progress: D.Networking.none ? 0 : 1
 
-        height: rootRoot.height * progress
-        width: rootRoot.width - rootRoot.spacing
+    }
+
+    Rectangle {
+        z: 1
+        visible: false
+        color: D.Theme.surface
+
+        layer {
+            enabled: true
+        }
 
         anchors {
             fill: parent
         }
 
-        layer {
-            enabled: true
+    }
 
-            effect: MultiEffect {
-            }
+    Loader {
+        id: loader
 
+        active: !root.none //item.visible
+        sourceComponent: root.screen
+
+        anchors {
+            fill: parent
         }
 
-        Rectangle {
-            z: 1
-            color: D.Theme.surface
+    }
 
-            layer {
-                enabled: true
-            }
+    Component {
+        id: network
 
-            anchors {
-                fill: parent
-            }
-
+        Network {
         }
 
-        Loader {
-            id: loader
+    }
 
-            active: !root.none //item.visible
-            sourceComponent: root.screen
+    Component {
+        id: bt
 
-            anchors {
-                fill: parent
-            }
-
+        Bluetooth {
         }
 
-        Component {
-            id: network
+    }
 
-            Network {
-            }
+    ShapePath {
+        id: path
 
+        property int r: D.General.radius
+
+        fillColor: D.Theme.surface
+        strokeWidth: -1
+        startX: 0
+        startY: 0
+
+        PathArc {
+            radiusX: path.r
+            radiusY: path.r
+            x: path.r
+            y: path.r
         }
 
-        Component {
-            id: bt
-
-            Bluetooth {
-            }
-
+        PathLine {
+            x: 0
+            y: root.height - path.r
         }
 
-        ShapePath {
-            id: path
-
-            property int r: D.General.radius
-
-            fillColor: D.Theme.surface
-            strokeWidth: -1
-            startX: -r
-            startY: 0
-
-            PathArc {
-                radiusX: path.r
-                radiusY: path.r
-                x: 0
-                y: path.r
-            }
-
-            PathLine {
-                x: 0
-                y: root.height - path.r
-            }
-
-            PathArc {
-                direction: PathArc.Counterclockwise
-                x: path.r
-                y: root.height
-                radiusX: path.r
-                radiusY: path.r
-            }
-
-            PathLine {
-                y: root.height
-                x: root.width - path.r
-            }
-
-            PathArc {
-                y: root.height - path.r
-                x: root.width
-                radiusX: path.r
-                direction: PathArc.Counterclockwise
-                radiusY: path.r
-            }
-
-            PathLine {
-                x: root.width
-                y: path.r
-            }
-
-            PathArc {
-                x: root.width + path.r
-                y: 0
-                radiusX: path.r
-                radiusY: path.r
-            }
-
+        PathArc {
+            direction: PathArc.Counterclockwise
+            x: path.r
+            y: root.height
+            radiusX: path.r
+            radiusY: path.r
         }
 
-        Behavior on progress {
-            NumberAnimation {
-                duration: D.General.anim.dur
-                easing: Easing.InOutQuad
-            }
+        PathLine {
+            y: root.height
+            x: root.width - path.r
+        }
 
+        PathArc {
+            y: root.height - path.r
+            x: root.width
+            radiusX: path.r
+            direction: PathArc.Counterclockwise
+            radiusY: path.r
+        }
+
+        PathLine {
+            x: root.width
+            y: path.r
+        }
+
+        PathArc {
+            x: root.width + path.r
+            y: 0
+            radiusX: path.r
+            radiusY: path.r
+        }
+
+    }
+
+    Behavior on progress {
+        NumberAnimation {
+            duration: D.General.anim.dur
+            easing: Easing.InOutQuad
         }
 
     }
