@@ -52,10 +52,15 @@ Singleton {
         running: true
         command: ["./wallpaper", "--path", root.path]
         workingDirectory: Quickshell.shellPath("data/rust/wallpaper/")
+        Component.onCompleted: {
+            console.log(root.errors);
+            console.log(root.folders);
+        }
 
         stdout: SplitParser {
             onRead: (data) => {
-                root.folders = data;
+                root.folders = JSON.parse(data);
+                console.log("done?");
             }
         }
 
