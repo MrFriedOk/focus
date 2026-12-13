@@ -14,6 +14,7 @@ Shape {
             return bt;
 
     }
+    readonly property bool none: D.Networking.none
     property real progress: !D.Networking.none ? 0 : 1
 
     height: 200 * progress
@@ -34,7 +35,7 @@ Shape {
     Loader {
         id: loader
 
-        active: item.visible
+        active: !root.none //item.visible
         sourceComponent: root.screen
     }
 

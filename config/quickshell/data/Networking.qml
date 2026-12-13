@@ -11,21 +11,15 @@ Singleton {
 		
 
 	function toggle(tProperty: var): void {
-		const properties = [bluetoothPanel];
+		const properties = ["bluetoothPanel"];
 		for (const p of properties) {
 			root[p] = !root[p]
 		}
 		root[tProperty] = !root[tProperty]
 	}
 
-	function switchScreen(screenIn: int): void {
-		root[screenIn] = true
-		console.log(root[screenIn])
-	}
-
 	//idk
 	function nullify(): void {
-		root.screenEnum = Screen.None
 	}
 
 }
