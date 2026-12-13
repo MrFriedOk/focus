@@ -21,23 +21,33 @@ Item {
         }
 
         Rectangle {
-            width: parent.width * root.percentage
-
             anchors {
-                top: parent.top
-                left: parent.left
-                bottom: parent.bottom
+                fill: parent
+            }
+
+            Rectangle {
+                color: D.Theme.surfaceContainerLow
+                width: parent.width * root.percentage
+
+                anchors {
+                    top: parent.top
+                    right: parent.right
+                    bottom: parent.bottom
+                }
+
             }
 
             gradient: Gradient {
-                GradientStop {
-                    position: 0
-                    color: D.Theme.surfaceOn
-                }
+                orientation: Gradient.Horizontal
 
                 GradientStop {
                     position: 0
-                    color: D.Theme.tertiaryOn
+                    color: D.Theme.primary
+                }
+
+                GradientStop {
+                    position: 1
+                    color: D.Theme.error
                 }
 
             }

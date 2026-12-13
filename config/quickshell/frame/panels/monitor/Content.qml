@@ -68,13 +68,9 @@ Item {
             ///onItemAdded: (index, item) => {
             //    return console.log("added", index);
             ///}
+            //onModelChanged: console.log("model:", typeof model, Array.isArray(model), model ? model.length : "none")
 
             model: root.disks
-
-            anchors {
-                bottom: parent.bottom
-            }
-            //onModelChanged: console.log("model:", typeof model, Array.isArray(model), model ? model.length : "none")
 
             delegate: C.BarGraph {
                 required property var modelData
@@ -82,7 +78,7 @@ Item {
                 total: modelData.total
                 used: total - modelData.available
                 icon: modelData.mp
-                height: 100
+                height: 50
 
                 anchors {
                     margins: 5
