@@ -7,7 +7,7 @@ Singleton {
 	id: root
 
 	readonly property bool wifiHardware: Networking.wifiHardwareEnabled
-	property bool wifi: Networking.wifiEnabled && wifiHardware
+	readonly property bool wifi: Networking.wifiEnabled && wifiHardware
 	readonly property var devices: Networking.devices
 
 	property bool bluetoothPanel: false
@@ -26,7 +26,7 @@ Singleton {
 	}
 
 	function rfkillToggle(): void {
-		root.wifi = !root.wifi;
+		Networking.wifiEnabled = !Networking.wifiEnabled
 	}
 
 	function check(): void {

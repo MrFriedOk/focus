@@ -22,20 +22,27 @@ Item {
             left: parent.left
         }
 
+        C.Text {
+            text: D.Networking.wifi ? "I" : "O"
+            color: rfkillArea.containsMouse ? D.Theme.primary : D.Theme.primaryOn
+            verticalAlignment: Text.AlignVCenter
+            horizontalAlignment: Text.AlignHCenter
+
+            anchors {
+                fill: parent
+            }
+
+            font {
+                weight: 600
+            }
+
+        }
+
         MouseArea {
             id: rfkillArea
 
             hoverEnabled: true
             onClicked: D.Networking.rfkillToggle()
-
-            C.Text {
-                text: D.Networking.wifi ? "I" : "O"
-
-                font {
-                    weight: 600
-                }
-
-            }
 
             anchors {
                 fill: parent
