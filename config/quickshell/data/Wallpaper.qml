@@ -23,7 +23,7 @@ Singleton {
     property bool configuring: false
     property alias curWallpaper: json.curWallpaper
     //property alias folders: folder
-    property var folders: null
+    property var folders: []
     property alias path: json.wallpaperDir
     property var errors: null
     property string home: Quickshell.env("HOME") + "/" //StandardPaths.writableLocation(StandardPaths.HomeLocation) a url, annoying
@@ -35,7 +35,13 @@ Singleton {
     function change_wallpaper(name: string) : string {
         //if (curWallpaper + name)
         json.wallpaperName = name;
+        console.log(name);
         colorChange.running = true;
+    }
+
+    Component.onCompleted: {
+        console.log(root.errors);
+        console.log(root.folders);
     }
 
     //console.log(folder.rootFolder);
@@ -52,15 +58,10 @@ Singleton {
         running: true
         command: ["./wallpaper", "--path", root.path]
         workingDirectory: Quickshell.shellPath("data/rust/wallpaper/")
-        Component.onCompleted: {
-            console.log(root.errors);
-            console.log(root.folders);
-        }
 
         stdout: SplitParser {
             onRead: (data) => {
                 root.folders = JSON.parse(data);
-                console.log("done?");
             }
         }
 
