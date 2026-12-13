@@ -23,7 +23,7 @@ Shape {
     property real progress: D.Networking.none ? 0 : 1
 
     height: 200 * progress
-    width: 500 + 2 * D.General.radius
+    width: 500 + 5 * D.General.radius
 
     layer {
         enabled: true
@@ -55,6 +55,9 @@ Shape {
         sourceComponent: root.screen
 
         anchors {
+            bottomMargin: D.General.radius
+            leftMargin: D.General.radius
+            rightMargin: D.General.radius * 2
             fill: parent
         }
 
@@ -108,15 +111,15 @@ Shape {
 
         PathLine {
             y: root.height
-            x: root.width - path.r
+            x: root.width - path.r * 3
         }
 
         PathArc {
+            radiusY: path.r
             y: root.height - path.r
             x: root.width - path.r * 2
             radiusX: path.r
             direction: PathArc.Counterclockwise
-            radiusY: path.r
         }
 
         PathLine {
