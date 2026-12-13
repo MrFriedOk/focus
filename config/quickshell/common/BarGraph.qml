@@ -16,6 +16,12 @@ Item {
         z: 5
         text: root.icon
         color: D.Theme.surfaceOn
+        verticalAlignment: Text.AlignVCenter
+        horizontalAlignment: Text.AlignHCenter
+
+        font {
+            weight: 800
+        }
 
         anchors {
             fill: parent
@@ -38,7 +44,7 @@ Item {
 
             Rectangle {
                 color: D.Theme.surfaceContainerLow
-                width: parent.width * root.percentage
+                width: parent.width - (parent.width * root.percentage)
 
                 anchors {
                     top: parent.top
