@@ -23,7 +23,7 @@ Shape {
     property real progress: D.Networking.none ? 0 : 1
 
     height: 200 * progress
-    width: 500 + D.General.radius
+    width: 500 + 2 * D.General.radius
 
     layer {
         enabled: true
@@ -94,13 +94,13 @@ Shape {
         }
 
         PathLine {
-            x: 0
+            x: path.r
             y: root.height - path.r
         }
 
         PathArc {
             direction: PathArc.Counterclockwise
-            x: path.r
+            x: path.r * 2
             y: root.height
             radiusX: path.r
             radiusY: path.r
@@ -113,19 +113,19 @@ Shape {
 
         PathArc {
             y: root.height - path.r
-            x: root.width
+            x: root.width - path.r * 2
             radiusX: path.r
             direction: PathArc.Counterclockwise
             radiusY: path.r
         }
 
         PathLine {
-            x: root.width
+            x: root.width - path.r * 2
             y: path.r
         }
 
         PathArc {
-            x: root.width + path.r
+            x: root.width - path.r
             y: 0
             radiusX: path.r
             radiusY: path.r
