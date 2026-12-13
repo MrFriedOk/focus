@@ -9,9 +9,13 @@ Shape {
     id: root
 
     readonly property bool showBt: D.Networking.bluetoothPanel
+    readonly property bool showNetwork: D.Networking.networkPanel
     readonly property var screen: {
         if (showBt)
             return bt;
+
+        if (showNetwork)
+            return ;
 
     }
     readonly property bool none: D.Networking.none
@@ -37,6 +41,14 @@ Shape {
 
         active: !root.none //item.visible
         sourceComponent: root.screen
+    }
+
+    Component {
+        id: network
+
+        Network {
+        }
+
     }
 
     Component {
