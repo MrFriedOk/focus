@@ -7,18 +7,36 @@ Item {
     id: root
 
     readonly property string tProperty: "networkPanel"
+    readonly property int btnSize: 25
 
     anchors {
         fill: parent
     }
 
+    C.Text {
+        horizontalAlignment: Text.AlignHCenter
+        text: "Network"
+
+        anchors {
+            top: parent.top
+            left: parent.left
+            right: parent.right
+        }
+
+        font {
+            weight: 800
+            pointSize: 18
+        }
+
+    }
+
     Rectangle {
         id: close
 
-        width: 25
+        width: root.btnSize
         height: width
         radius: width
-        color: closeArea.containsMouse ? D.Theme.primaryOn : D.Theme.primary
+        color: closeArea.containsMouse ? D.Theme.secondaryOn : D.Theme.secondary
 
         anchors {
             margins: 10
@@ -28,7 +46,7 @@ Item {
 
         C.Text {
             text: "x"
-            color: closeArea.containsMouse ? D.Theme.primary : D.Theme.primaryOn
+            color: closeArea.containsMouse ? D.Theme.secondary : D.Theme.secondaryOn
             verticalAlignment: Text.AlignVCenter
             horizontalAlignment: Text.AlignHCenter
 
@@ -66,7 +84,7 @@ Item {
     Rectangle {
         id: rfkill
 
-        width: 25
+        width: root.btnSize
         height: width
         radius: width
         color: rfkillArea.containsMouse ? D.Theme.primaryOn : D.Theme.primary
@@ -110,6 +128,17 @@ Item {
                 duration: D.General.anim.dur
             }
 
+        }
+
+    }
+
+    ListView {
+        height: 100
+
+        anchors {
+            bottom: parent.bottom
+            left: parent.left
+            right: parent.right
         }
 
     }
