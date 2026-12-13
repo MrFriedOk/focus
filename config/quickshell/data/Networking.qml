@@ -2,6 +2,7 @@ pragma Singleton
 import Quickshell
 import QtQuick
 import Quickshell.Networking
+import Quickshell.Networking.ConnectionState
 import "../frame/panels/networking"
 Singleton {
 	id: root
@@ -33,8 +34,8 @@ Singleton {
 		Networking.checkConnectivity();
 	}
 
-	function stateToString(state: var): string {
-		console.log(Networking.ConnectionState[state])
+	function stateToString(state: int): string {
+		console.log(ConnectionState[state])
 	}
 
 	//idk
