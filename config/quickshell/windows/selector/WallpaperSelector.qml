@@ -18,15 +18,11 @@ LazyLoader {
 		readonly property var wallpapers: D.Wallpaper.folders
 		property list<int> shown: C.Methods.range(0,2,1)
 
-    active: true
-		Timer {
-			interval: 1000
-			onTriggered: console.log(root.shown)
-			running: true
-			repeat: true
+		active: true
+		
 
-		}
-    PanelWindow {
+		PanelWindow {
+			Component.onCompleted: console.log(root.wallpapers)
         focusable: true
         //WlrLayershell.keyboardFocus: WlrKeyboardFocus.onDemand
         visible: root.progress == 1

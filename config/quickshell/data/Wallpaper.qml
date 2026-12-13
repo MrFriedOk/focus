@@ -26,7 +26,7 @@ Singleton {
     property var folders: []
     property alias path: json.wallpaperDir
     property var errors: null
-    property string home: Quickshell.env("HOME") + "/" //StandardPaths.writableLocation(StandardPaths.HomeLocation) a url, annoying
+    readonly property string home: Quickshell.env("HOME") + "/" //StandardPaths.writableLocation(StandardPaths.HomeLocation) a url, annoying
 
     function toggle() {
         active = !active;
@@ -62,12 +62,14 @@ Singleton {
         stdout: SplitParser {
             onRead: (data) => {
                 root.folders = JSON.parse(data);
+                console.log(root.folders.length);
             }
         }
 
         stderr: SplitParser {
             onRead: (err) => {
-                return root.errors = err;
+                console.log(err);
+                root.errors = err;
             }
         }
 
@@ -86,7 +88,7 @@ Singleton {
 
             property string custom: "Wallpapers/"
             property string wallpaperDir: root.home + custom
-            property string wallpaperName: "reimu8.jpg"
+            property string wallpaperName: "hideri.png"
             property string curWallpaper: wallpaperDir + wallpaperName
         }
 
