@@ -61,8 +61,8 @@ Singleton {
 
         stdout: SplitParser {
             onRead: (data) => {
-                root.folders = JSON.parse(data);
-                console.log(root.folders.length);
+                const parsed = JSON.parse(data).wallpapers;
+                root.folders = parsed;
             }
         }
 
