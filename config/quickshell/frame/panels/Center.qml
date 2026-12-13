@@ -40,11 +40,6 @@ Shape {
         interval: 250
     }
 
-    Rectangle {
-        color: "transparent"
-        anchors.fill: parent
-    }
-
     Loader {
         id: loader
 
@@ -53,8 +48,9 @@ Shape {
     }
 
     Component {
+        id: network
+
         Network {
-            id: network
         }
 
     }

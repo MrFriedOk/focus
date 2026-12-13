@@ -8,10 +8,11 @@ Singleton {
 
 	readonly property bool wifiHardware: Networking.wifiHardwareEnabled
 	property bool wifi: Networking.wifiEnabled && wifiHardware
+	readonly property var devices: Networking.devices
 
 	property bool bluetoothPanel: false
 	property bool networkPanel: false
-		readonly property bool none: !bluetoothPanel && !networkPanel
+	readonly property bool none: !bluetoothPanel && !networkPanel
 		
 
 	function toggle(tProperty: var): void {
