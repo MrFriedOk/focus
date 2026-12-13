@@ -23,7 +23,7 @@ Item {
         ShapePath {
             id: path
 
-            readonly property real r: C.Methods.clamp(0, D.General.radius / 4) //root.radius //Math.max(0, Math.min(root.radius, (root.thick - root.gap) / 2, root.length / 2))
+            readonly property real r: C.Methods.clamp(0, D.General.radius) //root.radius //Math.max(0, Math.min(root.radius, (root.thick - root.gap) / 2, root.length / 2))
 
             startX: -r
             startY: root.height
@@ -39,7 +39,7 @@ Item {
 
             PathLine {
                 x: 0
-                y: path.r
+                y: root.height - path.r
             }
 
             PathArc {
