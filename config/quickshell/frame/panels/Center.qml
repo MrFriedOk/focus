@@ -8,19 +8,17 @@ import "networking"
 Shape {
     id: root
 
-    property var screen: switch (D.Networking.screenEnum) {
-    case 0:
-        bt;
-    }
+    readonly property bool bt: D.Networking.bluetoothPanel
     property real progress: 0 //!D.Networking.none ? 1 : 0
 
     height: 200 * progress
     width: 500
 
     Timer {
+        //onTriggered: D.Networking.nullify()
+
         running: true
         interval: 250
-        onTriggered: D.Networking.nullify()
     }
 
     Rectangle {

@@ -5,16 +5,9 @@ import Quickshell.Networking
 import "../frame/panels/networking"
 Singleton {
 	id: root
- enum Screen {
-        Bluetooth,
-				Other,
-				None
-			}
-		readonly property bool none: screenEnum === Screen.None
 
-		property bool bluetoothPanel: screenEnum === Screen.Bluetooth
+		property bool bluetoothPanel: false
 		
-		property int screenEnum: Screen.None
 
 	function toggle(tProperty: var): void {
 		const properties = [bluetoothPanel];
@@ -25,7 +18,8 @@ Singleton {
 	}
 
 	function switchScreen(screenIn: int): void {
-		root.screenEnum = screenIn
+		root[screenIn] = true
+		console.log(root[screenIn])
 	}
 
 	//idk

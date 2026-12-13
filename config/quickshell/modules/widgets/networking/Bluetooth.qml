@@ -8,5 +8,5 @@ C.NetworkingWidget {
     icon: "BT"
     colorOn: D.Theme.tertiaryContainerOn
     colorBase: D.Theme.tertiaryContainer
-    onClick: D.Networking.switchScreen(D.Networking.Screen.Bluetooth)
+    onClick: D.Networking.switchScreen("bluetoothPanel")
 }
