@@ -8,6 +8,10 @@ import QtQuick.Layouts
 import qs.data as D
 
 Item {
+    id: root
+
+    readonly property int margins: 1
+
     height: D.General.bar.size
 
     anchors {
@@ -37,6 +41,7 @@ Item {
 
         Bluetooth {
             anchors {
+                margins: root.margins
                 top: parent.top
                 bottom: parent.bottom
             }
@@ -45,6 +50,7 @@ Item {
 
         Network {
             anchors {
+                margins: root.margins
                 top: parent.top
                 bottom: parent.bottom
             }

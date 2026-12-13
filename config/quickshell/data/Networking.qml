@@ -6,7 +6,8 @@ import "../frame/panels/networking"
 Singleton {
 	id: root
 
-	property bool wifi: Networking.wifiEnabled
+	readonly property bool wifiHardware: Networking.wifiHardwareEnabled
+	property bool wifi: Networking.wifiEnabled && wifiHardware
 
 	property bool bluetoothPanel: false
 	property bool networkPanel: false
@@ -16,15 +17,19 @@ Singleton {
 	function toggle(tProperty: var): void {
 		const properties = ["bluetoothPanel","networkPanel"].filter(item => item !== tProperty);
 		for (const p of properties) {
-			root[p] = false
-			console.log(p,root[p])
-		}
-		root[tProperty] = !root[tProperty]
-		console.log(tProperty,root[tProperty])
+			root[p] = false;
+			console.log(p,root[p]);
+		};
+		root[tProperty] = !root[tProperty];
+		console.log(tProperty,root[tProperty]);
 	}
 
 	function rfkillToggle(): void {
-		root.wifi = !root.wifi
+		root.wifi = !root.wifi;
+	}
+
+	function check(): void {
+		Networking.checkConnectivity();
 	}
 
 	//idk
