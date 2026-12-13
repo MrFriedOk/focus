@@ -104,7 +104,7 @@ fn main() {
     };
 
     let mut out = stdout().lock();
-    let output = serde_json::to_string_pretty(&wallpapers).expect("serialize");
+    let output = serde_json::to_string(&wallpapers).expect("serialize");
 
     out.flush().expect("flush stdout");
     writeln!(out, "{}", output).expect("output");

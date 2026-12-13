@@ -22,8 +22,10 @@ Singleton {
     property bool active: false
     property bool configuring: false
     property alias curWallpaper: json.curWallpaper
-    property alias folders: folder
+    //property alias folders: folder
+    property var folders: null
     property alias path: json.wallpaperDir
+    property var errors: null
     property string home: Quickshell.env("HOME") + "/" //StandardPaths.writableLocation(StandardPaths.HomeLocation) a url, annoying
 
     function toggle() {
@@ -48,8 +50,21 @@ Singleton {
         id: folder
 
         running: true
-        command: ["./wallpaper", "--path", D.Wallpaper.path]
+        command: ["./wallpaper", "--path", root.path]
         workingDirectory: Quickshell.shellPath("data/rust/wallpaper/")
+
+        stdout: SplitParser {
+            onRead: (data) => {
+                root.folders = data;
+            }
+        }
+
+        stderr: SplitParser {
+            onRead: (err) => {
+                return root.errors = err;
+            }
+        }
+
     }
 
     FileView {
