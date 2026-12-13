@@ -41,8 +41,8 @@ fn walk(path: &PathBuf) -> Vec<PathBuf> {
     WalkDir::new(path)
         .min_depth(1)
         .into_iter()
-        .filter_entry(|entry| entry.file_type().is_dir())
         .map(|result| result.expect("open file").path().to_path_buf())
+        .filter(|path| path.is_file())
         .collect::<Vec<PathBuf>>()
 }
 
