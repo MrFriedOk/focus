@@ -35,13 +35,7 @@ Singleton {
     function change_wallpaper(name: string) : string {
         //if (curWallpaper + name)
         json.wallpaperName = name;
-        console.log(name);
         colorChange.running = true;
-    }
-
-    Component.onCompleted: {
-        console.log(root.errors);
-        console.log(root.folders);
     }
 
     //console.log(folder.rootFolder);

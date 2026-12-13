@@ -49,12 +49,6 @@ Item {
             height: 200
             spacing: 50
 
-            anchors {
-                margins: 20
-                top: parent.top
-                left: parent.left
-            }
-
             C.ArcGauge {
                 icon: "cpu"
                 used: root.cpu.cpu_global
@@ -70,13 +64,17 @@ Item {
         }
 
         Repeater {
-            //onModelChanged: console.log("model:", typeof model, Array.isArray(model), model ? model.length : "none")
             //onCountChanged: console.log("count:", count)
             ///onItemAdded: (index, item) => {
             //    return console.log("added", index);
             ///}
 
             model: root.disks
+
+            anchors {
+                bottom: parent.bottom
+            }
+            //onModelChanged: console.log("model:", typeof model, Array.isArray(model), model ? model.length : "none")
 
             delegate: C.BarGraph {
                 required property var modelData
@@ -87,6 +85,7 @@ Item {
                 height: 100
 
                 anchors {
+                    margins: 5
                     left: parent.left
                     right: parent.right
                 }
