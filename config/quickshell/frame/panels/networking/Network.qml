@@ -133,13 +133,55 @@ Item {
 
     }
 
-    ListView {
+    Item {
+        id: devicesList
+
         height: 100
 
+        C.Text {
+            text: "devices"
+            color: D.Theme.surfaceOn
+            verticalAlignment: Text.AlignVCenter
+            horizontalAlignment: Text.AlignHCenter
+
+            anchors {
+                top: parent.top
+            }
+
+            font {
+                weight: 600
+            }
+
+        }
+
         anchors {
+            margins: 15
             bottom: parent.bottom
             left: parent.left
             right: parent.right
+        }
+
+        ListView {
+            spacing: 5
+            model: D.Networking.devices
+
+            anchors {
+                topMargin: 10
+                fill: parent
+            }
+
+            delegate: Rectangle {
+                height: 40
+                radius: D.General.radius
+                color: D.Theme.surfaceContainerLow
+
+                anchors {
+                    left: parent.left
+                    right: parent.right
+                }
+
+            }
+
         }
 
     }
