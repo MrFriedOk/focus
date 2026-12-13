@@ -4,7 +4,7 @@ import qs.data as D
 import qs.common as C
 
 Item {
-    width: hover.hovered ? 300 : 100
+    width: hover.hovered ? 150 : 75
 
     Rectangle {
         radius: D.General.radius
@@ -18,13 +18,24 @@ Item {
         C.Text {
             text: "%1 : %2".arg(D.Time.hrs, D.Time.mins)
             verticalAlignment: Text.AlignVCenter
-            horizontalAlignment: Text.AlignHCenter
+            horizontalAlignment: hover.hovered ? Text.AlignRight : Text.AlignHCenter
 
             anchors {
-                top: parent.top
-                bottom: parent.bottom
-                left: parent.left
-                right: hover.hovered ? parent.right : false
+                fill: parent
+                margins: 15
+            }
+
+        }
+
+        C.Text {
+            visible: hover.hovered
+            text: D.Time.date
+            verticalAlignment: Text.AlignVCenter
+            horizontalAlignment: Text.AlignLeft
+
+            anchors {
+                fill: parent
+                margins: 15
             }
 
         }

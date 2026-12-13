@@ -9,7 +9,7 @@ Item {
     id: root
 
     width: 500
-    height: 200
+    height: 20
 
     anchors {
         bottomMargin: D.General.bar.gap
