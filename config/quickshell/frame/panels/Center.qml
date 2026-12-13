@@ -15,7 +15,7 @@ Shape {
 
     }
     readonly property bool none: D.Networking.none
-    property real progress: !D.Networking.none ? 0 : 1
+    property real progress: D.Networking.none ? 0 : 1
 
     height: 200 * progress
     width: 500

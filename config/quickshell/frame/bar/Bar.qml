@@ -43,6 +43,14 @@ Item {
 
         }
 
+        Network {
+            anchors {
+                top: parent.top
+                bottom: parent.bottom
+            }
+
+        }
+
     }
 
     Row {
