@@ -15,7 +15,7 @@ Item {
 
     C.Text {
         horizontalAlignment: Text.AlignHCenter
-        text: "Network"
+        text: "network"
         color: D.Theme.surfaceOn
 
         anchors {
@@ -136,20 +136,21 @@ Item {
     Item {
         id: devicesList
 
-        height: 100
+        height: root.height * (2 / 3) - root.btnSize
 
         C.Text {
             text: "devices"
             color: D.Theme.surfaceOn
-            verticalAlignment: Text.AlignVCenter
             horizontalAlignment: Text.AlignHCenter
 
             anchors {
+                left: parent.left
+                right: parent.right
                 top: parent.top
             }
 
             font {
-                weight: 600
+                pointSize: 14
             }
 
         }
@@ -166,11 +167,16 @@ Item {
             model: D.Networking.devices
 
             anchors {
-                topMargin: 10
+                topMargin: root.btnSize + 5
                 fill: parent
             }
 
             delegate: Rectangle {
+                id: delegateRt
+
+                required property var modelData
+                required property int index
+
                 height: 40
                 radius: D.General.radius
                 color: D.Theme.surfaceContainerLow
@@ -178,6 +184,31 @@ Item {
                 anchors {
                     left: parent.left
                     right: parent.right
+                }
+
+                Row {
+                    anchors {
+                        fill: parent
+                        leftMargin: D.General.radius
+                    }
+
+                    C.Text {
+                        text: delegateRt.index
+                        animate: false
+                        color: D.Theme.surfaceOn
+                        verticalAlignment: Text.AlignVCenter
+
+                        anchors {
+                            bottom: parent.bottom
+                            top: parent.top
+                        }
+
+                        font {
+                            pointSize: 12
+                        }
+
+                    }
+
                 }
 
             }
