@@ -24,6 +24,16 @@ Item {
     BarShape {
     }
 
+    W.Time {
+        anchors {
+            horizontalCenter: parent.horizontalCenter
+            top: parent.top
+            bottom: parent.bottom
+            margins: 1
+        }
+
+    }
+
     Row {
         spacing: 5
 
