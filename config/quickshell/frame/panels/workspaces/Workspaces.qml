@@ -9,7 +9,7 @@ Item {
     id: root
 
     width: 500
-    height: 200
+    height: 20
 
     anchors {
         bottomMargin: D.General.bar.gap
@@ -23,7 +23,7 @@ Item {
         ShapePath {
             id: path
 
-            readonly property real r: C.Methods.clamp(0, D.General.radius) //root.radius //Math.max(0, Math.min(root.radius, (root.thick - root.gap) / 2, root.length / 2))
+            readonly property real r: C.Methods.clamp(0, D.General.radius / 2)
 
             startX: -r
             startY: root.height
@@ -83,17 +83,20 @@ Item {
     Row {
         id: row
 
+        readonly property int count: 10
+
         spacing: 5
 
         anchors {
+            leftMargin: row.count + 2
+            topMargin: D.General.bar.gap
             fill: parent
-            margins: 8
         }
 
         Repeater {
             id: repeater
 
-            model: 10
+            model: row.count
 
             delegate: Pill {
                 implicitWidth: (root.width / (repeater.model + 1)) - (row.anchors.margins / repeater.model) // divide total width by how many pill there should be + 1 cuz idk. also subtract the margins, something's wrong tho.
