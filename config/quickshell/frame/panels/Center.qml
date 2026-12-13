@@ -35,15 +35,20 @@ Shape {
 
     Rectangle {
         z: 1
-        visible: false
         color: D.Theme.surface
+        width: parent.width - D.General.radius * 3
+        height: parent.height - D.General.radius
 
         layer {
             enabled: true
         }
 
         anchors {
-            fill: parent
+            bottom: parent.bottom
+            left: parent.left
+            right: parent.right
+            leftMargin: D.General.radius
+            horizontalCenter: parent.horizontalCenterCenter
         }
 
     }
