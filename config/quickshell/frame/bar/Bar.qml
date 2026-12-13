@@ -6,6 +6,7 @@ import QtQuick.Shapes
 import Quickshell
 import QtQuick.Layouts
 import qs.data as D
+import qs.common as C
 
 Item {
     id: root
@@ -67,6 +68,49 @@ Item {
             top: parent.top
             bottom: parent.bottom
             rightMargin: D.General.bar.gap
+        }
+
+        Rectangle {
+            width: height
+            radius: height
+            color: modeArea.containsMouse ? D.Theme.surfaceContainerLow : D.Theme.surfaceContainerHigh
+
+            MouseArea {
+                id: modeArea
+
+                hoverEnabled: true
+                onClicked: D.Theme.dark = !D.Theme.dark
+
+                anchors {
+                    fill: parent
+                }
+
+            }
+
+            anchors {
+                top: parent.top
+                bottom: parent.bottom
+                margins: 1
+            }
+
+            C.Text {
+                horizontalAlignment: Text.AlignHCenter
+                verticalAlignment: Text.AlignVCenter
+                text: D.Theme.dark ? "D" : "L"
+
+                anchors {
+                    fill: parent
+                }
+
+            }
+
+            Behavior on color {
+                ColorAnimation {
+                    duration: D.General.anim.dur
+                }
+
+            }
+
         }
 
         W.Cpu {

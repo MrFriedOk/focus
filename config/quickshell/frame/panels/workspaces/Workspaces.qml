@@ -9,7 +9,7 @@ Item {
     id: root
 
     width: 500
-    height: 20
+    height: 200
 
     anchors {
         bottomMargin: D.General.bar.gap
@@ -43,9 +43,10 @@ Item {
             }
 
             PathArc {
+                direction: PathArc.Counterclockwise
                 radiusX: path.r
                 radiusY: path.r
-                y: root.height
+                y: 0
                 x: path.r
             }
 

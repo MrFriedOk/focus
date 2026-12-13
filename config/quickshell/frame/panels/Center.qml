@@ -25,6 +25,9 @@ Shape {
     height: 200 * progress
     width: 500 + 5 * D.General.radius
 
+    SequentialAnimation {
+    }
+
     layer {
         enabled: true
 
