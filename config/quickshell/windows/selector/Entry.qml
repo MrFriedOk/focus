@@ -11,7 +11,9 @@ Rectangle {
     //required property string fileName
     //required property url fileUrl
     required property var modelData
-    readonly property string path: modelData.fileName
+    readonly property string path: modelData.path
+    readonly property string thumbnail: modelData.thumb
+    readonly property string name: modelData.name
 
     width: 888
     height: 500
@@ -32,7 +34,7 @@ Rectangle {
     Image {
         id: image
 
-        source: delegateRoot.modelData.fileUrl
+        source: delegateRoot.thumbnail
         fillMode: Image.PreserveAspectFit
 
         sourceSize {
@@ -54,7 +56,7 @@ Rectangle {
 
     C.Text {
         color: PathView.isCurrentItem ? D.Theme.primaryOn : D.Theme.surfaceVarOn
-        text: delegateRoot.modelData.fileName
+        text: delegateRoot.name
         horizontalAlignment: Text.AlignHCenter
 
         anchors {

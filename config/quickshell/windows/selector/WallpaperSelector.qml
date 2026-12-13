@@ -70,8 +70,8 @@ LazyLoader {
                     incrementCurrentIndex();
                 }
                 Keys.onSpacePressed: {
-                    const path = currentItem.path;
-                    D.Wallpaper.change_wallpaper(path);
+                    const name = currentItem.name;
+                    D.Wallpaper.change_wallpaper(name);
                 }
                 model: root.wallpapers
 
