@@ -8,8 +8,13 @@ import "networking"
 Shape {
     id: root
 
-    readonly property bool bt: D.Networking.bluetoothPanel
-    property real progress: 0 //!D.Networking.none ? 1 : 0
+    readonly property bool showBt: D.Networking.bluetoothPanel
+    readonly property var screen: {
+        if (showBt)
+            return bt;
+
+    }
+    property real progress: !D.Networking.none ? 0 : 1
 
     height: 200 * progress
     width: 500

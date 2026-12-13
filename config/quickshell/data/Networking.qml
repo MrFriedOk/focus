@@ -6,7 +6,8 @@ import "../frame/panels/networking"
 Singleton {
 	id: root
 
-		property bool bluetoothPanel: false
+	property bool bluetoothPanel: false
+		readonly property bool none: !bluetoothPanel
 		
 
 	function toggle(tProperty: var): void {
