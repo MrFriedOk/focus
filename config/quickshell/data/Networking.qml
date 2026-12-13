@@ -6,6 +6,8 @@ import "../frame/panels/networking"
 Singleton {
 	id: root
 
+	property bool wifi: Networking.wifiEnabled
+
 	property bool bluetoothPanel: false
 	property bool networkPanel: false
 		readonly property bool none: !bluetoothPanel && !networkPanel
@@ -19,6 +21,10 @@ Singleton {
 		}
 		root[tProperty] = !root[tProperty]
 		console.log(tProperty,root[tProperty])
+	}
+
+	function rfkillToggle(): void {
+		root.wifi = !root.wifi
 	}
 
 	//idk

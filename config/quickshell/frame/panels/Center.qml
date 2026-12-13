@@ -1,6 +1,7 @@
 import Quickshell
 import QtQuick
 import QtQuick.Shapes
+import QtQuick.Effects
 import qs.data as D
 import qs.common as C
 import "networking"
@@ -15,7 +16,7 @@ Shape {
             return bt;
 
         if (showNetwork)
-            return ;
+            return network;
 
     }
     readonly property bool none: D.Networking.none
@@ -23,6 +24,14 @@ Shape {
 
     height: 200 * progress
     width: 500
+
+    layer {
+        enabled: true
+
+        effect: MultiEffect {
+        }
+
+    }
 
     Timer {
         //onTriggered: D.Networking.nullify()
@@ -44,9 +53,8 @@ Shape {
     }
 
     Component {
-        id: network
-
         Network {
+            id: network
         }
 
     }

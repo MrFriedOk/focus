@@ -8,4 +8,16 @@ Item {
         fill: parent
     }
 
+    Rectangle {
+        width: 25
+        height: width
+        radius: width
+
+        anchors {
+            top: parent.top
+            left: parent.left
+        }
+
+    }
+
 }
