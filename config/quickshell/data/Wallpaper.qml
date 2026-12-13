@@ -8,6 +8,14 @@ import Quickshell.Io
 import Qt.labs.folderlistmodel
 
 Singleton {
+    //FolderListModel {
+    //    id: folder
+    //    showDirs: false
+    //    folder: "file://" + root.path
+    //    //rootFolder: folder.folder
+    //    nameFilters: ["*.png", "*.jpg", ".jpeg", ".webp", ".bmp"]
+    //}
+
     id: root
 
     readonly property bool nothing: false
@@ -36,13 +44,12 @@ Singleton {
         workingDirectory: Quickshell.shellPath("data/rust/colors")
     }
 
-    FolderListModel {
+    Process {
         id: folder
 
-        showDirs: false
-        folder: "file://" + root.path
-        //rootFolder: folder.folder
-        nameFilters: ["*.png", "*.jpg", ".jpeg", ".webp", ".bmp"]
+        running: true
+        command: ["./wallpaper", "--path", D.Wallpaper.path]
+        workingDirectory: Quickshell.shellPath("data/rust/wallpaper/")
     }
 
     FileView {
@@ -56,7 +63,8 @@ Singleton {
         JsonAdapter {
             id: json
 
-            property string wallpaperDir: root.home + "Wallpapers/"
+            property string custom: "Wallpapers/"
+            property string wallpaperDir: root.home + custom
             property string wallpaperName: "reimu8.jpg"
             property string curWallpaper: wallpaperDir + wallpaperName
         }

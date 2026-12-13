@@ -6,10 +6,13 @@ import "."
 import Qt.labs.folderlistmodel
 import Quickshell.Wayland
 import qs.common as C
+import Quickshell.Io
 LazyLoader {
     //active: progress === 0 ? true : false
 
-    id: root
+		id: root
+
+		
 
     property real progress: D.Wallpaper.active ? 1 : 0
 		readonly property var wallpapers: D.Wallpaper.folders
