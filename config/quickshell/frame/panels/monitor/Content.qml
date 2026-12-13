@@ -70,16 +70,19 @@ Item {
         }
 
         Repeater {
+            //onModelChanged: console.log("model:", typeof model, Array.isArray(model), model ? model.length : "none")
+            //onCountChanged: console.log("count:", count)
+            ///onItemAdded: (index, item) => {
+            //    return console.log("added", index);
+            ///}
+
             model: root.disks
-            onModelChanged: console.log("model:", typeof model, Array.isArray(model), model ? model.length : "none")
-            onCountChanged: console.log("count:", count)
-            onItemAdded: (index, item) => {
-                return console.log("added", index);
-            }
 
             delegate: C.BarGraph {
                 required property var modelData
 
+                total: modelData.total
+                used: total - modelData.available
                 icon: modelData.mp
                 height: 100
 
