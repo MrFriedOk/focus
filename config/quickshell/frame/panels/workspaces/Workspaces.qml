@@ -31,19 +31,20 @@ Item {
             fillColor: D.Theme.surface
 
             PathArc {
+                direction: PathArc.Counterclockwise
                 radiusX: path.r
                 radiusY: path.r
-                x: 0
-                y: path.r
-            }
-
-            PathLine {
                 x: 0
                 y: root.height - path.r
             }
 
+            PathLine {
+                x: 0
+                y: path.r
+            }
+
             PathArc {
-                direction: PathArc.Counterclockwise
+                //direction: PathArc.Counterclockwise
                 radiusX: path.r
                 radiusY: path.r
                 y: 0
