@@ -12,6 +12,17 @@ Item {
     required property var icon
     readonly property real percentage: (used / total)
 
+    C.Text {
+        z: 5
+        text: root.icon
+        color: D.Theme.surfaceOn
+
+        anchors {
+            fill: parent
+        }
+
+    }
+
     ClippingRectangle {
         radius: D.General.radius
         color: D.Theme.surfaceContainerLow
