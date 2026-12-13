@@ -45,6 +45,11 @@ Shape {
 
         active: !root.none //item.visible
         sourceComponent: root.screen
+
+        anchors {
+            fill: parent
+        }
+
     }
 
     Component {

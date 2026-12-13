@@ -16,6 +16,7 @@ Item {
     C.Text {
         horizontalAlignment: Text.AlignHCenter
         text: "Network"
+        color: D.Theme.surfaceOn
 
         anchors {
             top: parent.top
