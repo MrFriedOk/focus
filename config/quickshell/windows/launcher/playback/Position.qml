@@ -9,9 +9,10 @@ import QtQuick.Shapes
 			id: root
 			height: 50
 			Rectangle {
+				id: indicator
 				height: 2
 				color: D.Theme.surfaceContainer
-				width: root.width * (D.Audio.pos / D.Audio.length)
+				width: root.width - (root.width * (D.Audio.pos / D.Audio.length))
 				anchors{
 					right: parent.right
 					//horizontalCenter: parent.horizontalCenter
@@ -20,7 +21,7 @@ import QtQuick.Shapes
 
 				readonly property real amplitude: 5
 				readonly property real period: .3
-        readonly property list<int> range: C.Methods.range(1, 51, 1)
+        readonly property list<int> range: C.Methods.range(1, indicator.width, 1)
         readonly property var points: {
             const points = [];
             for (const x of root.range) {
