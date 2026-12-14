@@ -10,6 +10,19 @@ import QtQuick.Shapes
 			height: 50
 
 			property real gap: 5
+
+			DragHandler {
+
+			}
+
+			Rectangle {
+				radius: width
+				color: D.General.tertiary
+				x: root.width * (D.Audio.pos / D.Audio.length)
+				height: 25
+				width: 2
+			}
+
 			Rectangle {
 				id: indicator
 				height: 2
