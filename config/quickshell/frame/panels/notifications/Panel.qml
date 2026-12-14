@@ -9,17 +9,17 @@ import Quickshell.Services.Notifications
 Item {
     id: root
 
-    property real progress: notif !== null ? 1 : 0
+    property real progress: 1 //notif !== null ? 1 : 0
     readonly property var notif: D.Notifications.notif
-    property int min: 125
-    property int max: C.Methods.clamp(min, 200) * progress
+    property int min: 125 + D.General.radius
+    property int max: C.Methods.clamp(min, 200 + D.General.radius) * progress
 
     onNotifChanged: {
         if (notif.urgency === NotificationUrgency.Critical)
             urgent.start();
 
     }
-    width: 300
+    width: 300 + D.General.radius
     height: mArea.containsMouse ? max : (min * progress)
 
     MouseArea {
@@ -206,24 +206,24 @@ Item {
 
             strokeWidth: -1
             fillColor: D.Theme.surface
-            startX: -path.r
+            startX: 0
             startY: 0
 
             PathArc {
-                x: 0
+                x: path.r
                 y: path.r
                 radiusX: path.r
                 radiusY: path.r
             }
 
             PathLine {
-                x: 0
-                y: root.height - path.r
+                x: path.r
+                y: root.height - path.r * 2
             }
 
             PathArc {
-                x: path.r
-                y: root.height
+                x: path.r * 2
+                y: root.height - path.r
                 radiusX: path.r
                 radiusY: path.r
                 direction: PathArc.Counterclockwise
@@ -231,14 +231,14 @@ Item {
 
             PathLine {
                 x: root.width - path.r
-                y: root.height
+                y: root.height - path.r
             }
 
             PathArc {
-                x: root.width
+                //radiusX: path.r
+                //radiusY: path.r
+                x: root.width + path.r
                 y: root.height + path.r
-                radiusX: path.r
-                radiusY: path.r
             }
 
             PathLine {
