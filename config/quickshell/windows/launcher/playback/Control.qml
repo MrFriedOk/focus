@@ -3,5 +3,17 @@ import Quickshell.Services.Mpris
 import Quickshell
 import QtQuick
 
-Item {
+Row {
+    id: root
+
+    readonly property real w: (width / 4) - 3
+    readonly property var model: [{
+        "text": "hi",
+        "action": D.Audio.togglePlaying()
+    }]
+
+    Repeater {
+        model: root.model
+    }
+
 }
