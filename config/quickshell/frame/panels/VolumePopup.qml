@@ -17,10 +17,6 @@ Shape {
     width: 75 * progress
     height: 700
 
-    Rectangle {
-        anchors.fill: parent
-    }
-
     Connections {
         function onVolChanged() {
             root.show = true;
@@ -95,35 +91,36 @@ Shape {
 
         readonly property real r: D.General.radius
 
-        startX: 0
-        startY: 0
+        startX: root.width
+        startY: -r
         strokeWidth: -1
         fillColor: D.Theme.surface
 
         PathArc {
             radiusX: path.r
             radiusY: path.r
-            x: (root.width - root.gap)
-            y: -path.r
+            x: root.width - path.r
+            y: 0
             direction: PathArc.Clockwise
         }
 
         PathLine {
-            x: root.width - root.gap
-            y: root.height
+            x: path.r
+            y: 0
         }
 
         PathArc {
             radiusX: path.r
             radiusY: path.r
-            x: root.gap
-            y: root.height - path.r
+            x: path.r
+            y: path.r
         }
 
     }
 
     Behavior on progress {
         NumberAnimation {
+            easing.type: Easing.InOutQuad
             duration: D.General.anim.dur
         }
 
