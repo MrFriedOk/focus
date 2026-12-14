@@ -6,7 +6,7 @@ import Quickshell.Io
 Singleton {
     id: root
 
-    property bool dark: true
+		property alias dark: adapter.dark
 		readonly property var data: JSON.parse(file.text())
 		readonly property var lightO: data.schemes.light
 		readonly property var darkO: data.schemes.dark
@@ -53,9 +53,12 @@ Singleton {
 			blockLoading: true
 			watchChanges: true
 			onFileChanged: this.reload()
+			onAdapterUpdated: writeAdapter()
 
-			JsonAdapter {
-				
+			adapter: JsonAdapter {
+				id: adapter
+
+    property bool dark: true
 			}
 		}
 
