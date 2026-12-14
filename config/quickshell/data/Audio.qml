@@ -14,7 +14,7 @@ Singleton {
 		readonly property real length: player.length
 		readonly property real pos: player.position
 		readonly property var players: Mpris.players
-		readonly property MprisPlayer player: {
+		property MprisPlayer player: {
 			players.values.find(player => {
 				return player.isPlaying;
 			}) ?? players[0] ?? null //fallbacks, first trying the first player (probably most applicable anyway), then sends null which is fine
@@ -49,7 +49,7 @@ Singleton {
 				}
 				function togglePlaying(): void {
 					if (root.player.canPause && root.player.canPlay && root.player.canControl) {
-						root.player.togglePlaying()
+						root.player.isPlaying = !root.player.isPlaying
 					}
 					else
 					return
