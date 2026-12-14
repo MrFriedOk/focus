@@ -8,6 +8,15 @@ import QtQuick.Shapes
     Shape {
 			id: root
 			height: 50
+			Rectangle {
+				height: 2
+				color: D.Theme.surfaceContainer
+				width: D.Audio.player.pos / D.Audio.player.length
+				anchors{
+					right: parent.right
+					horizontalCenter: parent.horizontalCenter
+				}
+			}
 
 				readonly property real amplitude: 5
 				readonly property real period: .3

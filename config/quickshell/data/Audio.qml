@@ -11,6 +11,8 @@ Singleton {
 
     id: root
 
+		readonly property real length: player.length
+		readonly property real pos: player.position
 		readonly property var players: Mpris.players
 		readonly property MprisPlayer player: {
 			players.values.find(player => {
