@@ -17,7 +17,7 @@ ClippingRectangle {
     color: D.Theme.surface
 
     FrameAnimation {
-        running: D.Audio.player.playbackState == MprisPlaybackState.Playing && root.show
+        running: root.show && D.Launcher.active
         onTriggered: D.Audio.player.positionChanged()
     }
 
