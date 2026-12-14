@@ -13,6 +13,8 @@ Singleton {
 
 		readonly property real length: player.length
 		readonly property real pos: player.position
+		readonly property MprisLoopState loop: player.loopState
+		readonly property string loopString: MprisLoopState.toString(loop).toLowerCase()
 		readonly property var players: Mpris.players
 		property MprisPlayer player: {
 			players.values.find(player => {
@@ -53,5 +55,11 @@ Singleton {
 					}
 					else
 					return
+				}
+
+				function cycleLoop():void {
+					if (root.player.loopSupported) {
+						root.player.loopState = (root.player.loopState + 1) % 3
+					}
 				}
 }

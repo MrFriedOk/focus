@@ -7,13 +7,24 @@ import qs.common as C
 Row {
     id: root
 
-    readonly property real w: (width / 4) - 3
+    readonly property real w: (width / 4) - 2.5
     readonly property var model: [{
+        "text": "next"
+    }, {
         "text": D.Audio.player.isPlaying ? "pause" : "play",
         "action": () => {
-            console.log("hi");
+            return D.Audio.togglePlaying();
         }
+    }, {
+        "text": D.Audio.loopString,
+        "action": () => {
+            return D.Audio.cycleLoop();
+        }
+    }, {
+        "text": "prev"
     }]
+
+    spacing: 3
 
     Repeater {
         model: root.model
@@ -44,6 +55,10 @@ Row {
                 text: delegateRt.modelData.text
                 horizontalAlignment: Text.AlignHCenter
                 verticalAlignment: Text.AlignVCenter
+
+                font {
+                    pointSize: 6
+                }
 
                 anchors {
                     fill: parent
