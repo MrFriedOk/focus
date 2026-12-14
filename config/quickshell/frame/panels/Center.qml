@@ -36,6 +36,7 @@ Shape {
         z: 1
         color: D.Theme.surface
         height: parent.height - D.General.radius
+        visible: false
 
         layer {
             enabled: true
@@ -46,7 +47,7 @@ Shape {
             left: parent.left
             right: parent.right
             leftMargin: D.General.radius
-            rightMargin: D.General.radius * 2
+            rightMargin: D.General.radius
             bottomMargin: D.General.radius
             horizontalCenter: parent.horizontalCenterCenter
         }
@@ -62,7 +63,7 @@ Shape {
         anchors {
             bottomMargin: D.General.radius + 5
             leftMargin: D.General.radius
-            rightMargin: D.General.radius * 2
+            rightMargin: D.General.radius
             fill: parent
         }
 

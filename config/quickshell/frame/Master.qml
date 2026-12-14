@@ -67,6 +67,7 @@ Scope {
         }
 
         L.Launcher {
+            id: launcher
         }
 
         P.VolumePopup {
@@ -105,6 +106,10 @@ Scope {
 
             Region {
                 item: center
+            }
+
+            Region {
+                item: launcher
             }
 
         }

@@ -34,7 +34,7 @@ Row {
 
             required property var modelData
 
-            z: 2
+            z: 5
             radius: height
             height: 13
             color: controlArea.containsMouse ? D.Theme.surfaceContainer : D.Theme.surfaceContainerHigh
@@ -44,7 +44,7 @@ Row {
                 id: controlArea
 
                 hoverEnabled: true
-                onClicked: console.log("hi") //delegateRt.modelData.action()
+                onClicked: delegateRt.modelData.action()
 
                 anchors {
                     fill: parent
