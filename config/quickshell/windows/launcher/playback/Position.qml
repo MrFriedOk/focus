@@ -8,11 +8,13 @@ import QtQuick.Shapes
     Shape {
 			id: root
 			height: 50
+
+			property real gap: 5
 			Rectangle {
 				id: indicator
 				height: 2
-				color: D.Theme.surfaceContainer
-				width: root.width - (root.width * (D.Audio.pos / D.Audio.length))
+				color: D.Theme.surfaceContainerHighest
+				width: (root.width - (root.width * (D.Audio.pos / D.Audio.length))) - root.gap
 				anchors{
 					right: parent.right
 					//horizontalCenter: parent.horizontalCenter
@@ -22,7 +24,7 @@ import QtQuick.Shapes
 				required property real amplitude
 				required property real period
 				required property real hShift
-        readonly property list<int> range: C.Methods.range(1, indicator.width, 1)
+        readonly property list<int> range: C.Methods.range(1, root.width - (indicator.width) - root.gap, 1)
         readonly property var points: {
             const points = [];
             for (const x of root.range) {
@@ -38,9 +40,10 @@ import QtQuick.Shapes
 
         }
 
-        ShapePath {
+				ShapePath {
+					capStyle: ShapePath.RoundCap
             strokeWidth: 3
-            strokeColor: D.Theme.surfaceOn
+            strokeColor: D.Theme.tertiary //D.Theme.surfaceContainerHighest
             fillColor: "transparent"
 
             PathPolyline {
