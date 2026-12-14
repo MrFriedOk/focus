@@ -19,13 +19,14 @@ import QtQuick.Shapes
 				}
 			}
 
-				readonly property real amplitude: 5
-				readonly property real period: .3
+				required property real amplitude
+				required property real period
+				required property real hShift
         readonly property list<int> range: C.Methods.range(1, indicator.width, 1)
         readonly property var points: {
             const points = [];
             for (const x of root.range) {
-                points.push(Qt.point(x, root.amplitude * Math.sin(root.period * x)));
+                points.push(Qt.point(x, root.amplitude * Math.sin(root.period * x - root.hShift)));
             }
             return points;
         }

@@ -16,13 +16,6 @@ ClippingRectangle {
     radius: D.General.radius
     color: D.Theme.surface
 
-    Timer {
-        interval: 250
-        repeat: true
-        running: root.show && D.Launcher.active
-        onTriggered: D.Audio.player.positionChanged()
-    }
-
     C.Text {
         visible: !root.show
         text: "nothing playing?"

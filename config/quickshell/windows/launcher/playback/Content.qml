@@ -9,10 +9,21 @@ Rectangle {
     id: root
 
     required property MprisPlayer player
+    property real amplitude: 3
+    property real period: 0.2
+    property real hShift: 0
 
     color: D.Theme.alpha(D.Theme.surface, 0.9)
     radius: D.General.radius
     z: 1
+
+    FrameAnimation {
+        running: D.Launcher.active
+        onTriggered: {
+            D.Audio.player.positionChanged();
+            root.hShift += 0.02;
+        }
+    }
 
     C.PlaybackText {
         y: 5
@@ -40,6 +51,10 @@ Rectangle {
     }
 
     Position {
+        amplitude: root.amplitude
+        period: root.period
+        hShift: root.hShift
+
         anchors {
             verticalCenter: parent.verticalCenter
             verticalCenterOffset: 8
