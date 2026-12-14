@@ -6,7 +6,7 @@ a placeholder name.
 
 # Notice
 
-As of this latest release, a lot of features (Rust backend stuff) function but are not easily accessible via QML, so please refer to the steps below to configure your shell. This is **_not_** permanent by any means, I intend to fix this as soon as I can. As of now, it's probably just best _not_ to use this shell, it's nothing special.
+As of the latest release, the palette generator, system monitor and wallpaper selector are all in UI. The monitor doesn't display every bit of info that the script exposes yet, but it should work. The wallpaper selector is subject to change and the only directory that it can read is located at `~/Wallpapers`. This can be adjusted manually, however, and in a future release will be easier to access and change.
 
 ## Wallpaper
 
@@ -69,6 +69,8 @@ Hyprland/Kitty/Fish, the basics. They're setup for ease of use (and highly subje
 My problem with maurice was how the code was barely reusable, I genuinely sucked at not making spaghetti code and it caught up to me once I had put a lot of hours into it.
 
 My aim with this project was to try to reuse code more, and I think I did do better (`Graph`, `Gauge`, for example). It's obviously not much and honestly a poor excuse for a "rice", but I would like to work on it more and try to implement features I had planned. Quickshell makes reusing code stupid easy, you just make your own custom component and design it in a way that can actually be reused. I'm going to be doing this more, but I think it's fair to say I have cut down a little on the bloat of code that is maurice.
+
+Shapes, shapes, shapes. A lot of this project consists of `Shape`s and their paths. I realy learned a lot about how to make them work though, and I, in all honesty, am starting to _tolerate_ my project. It's not done, it needs work, but I am starting to notice genuine benefits of putting effort into this project.
 
 ## Installing
 
@@ -150,9 +152,9 @@ Use arrows to navigate the selected wallpaper, then hit space to run the script 
 
 ##### Clear cache
 
-The wallpaper cache directory is located at `~/.cache/focus/wallpapers`, which contains all of the wallpapers that the script finds (on Quickshell first run). The script leaves thumbnails that are already cached alone, so no new ones are added. To clear it, just remove the contents however you like.
+The wallpaper cache directory is located at `~/.cache/focus/wallpapers`, which contains all of the wallpapers' thumbnails that the script finds (on Quickshell first run). The script leaves thumbnails that are already cached alone, so no new ones are added. To clear it, just remove the contents however you like.
 
-For example, (IN `~/.cache/focus/wallpapers/`) `rm ./*`.
+For example, (in `~/.cache/focus/wallpapers/`) `rm ./*`.
 
 > [!NOTE]
 > Wallpapers no longer in the wallpaper directory are _not_ cleared in cache.
