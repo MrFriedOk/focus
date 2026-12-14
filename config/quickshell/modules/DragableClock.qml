@@ -55,6 +55,13 @@ C.Dragable {
                 y: shape.height
             }
 
+            Behavior on fillColor {
+                ColorAnimation {
+                    duration: D.General.anim.durLong
+                }
+
+            }
+
         }
 
     }

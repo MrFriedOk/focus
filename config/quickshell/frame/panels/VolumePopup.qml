@@ -17,6 +17,10 @@ Shape {
     width: 75 * progress
     height: 700
 
+    Rectangle {
+        anchors.fill: parent
+    }
+
     Connections {
         function onVolChanged() {
             root.show = true;
@@ -35,8 +39,7 @@ Shape {
     }
 
     anchors {
-        //leftMargin: root.gap
-
+        rightMargin: root.gap
         right: parent.right
         verticalCenter: parent.verticalCenter
     }
@@ -92,10 +95,10 @@ Shape {
 
         readonly property real r: D.General.radius
 
-        startX: 0 + root.gap
+        startX: 0
         startY: 0
         strokeWidth: -1
-        fillColor: "transparent" //D.Theme.surface
+        fillColor: D.Theme.surface
 
         PathArc {
             radiusX: path.r

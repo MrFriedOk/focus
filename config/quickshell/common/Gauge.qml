@@ -25,6 +25,13 @@ ClippingRectangle {
             fill: parent
         }
 
+        Behavior on color {
+            ColorAnimation {
+                duration: D.General.anim.durLong
+            }
+
+        }
+
     }
 
     Rectangle {
@@ -49,6 +56,20 @@ ClippingRectangle {
                 bottom: parent.bottom
             }
 
+        }
+
+        Behavior on color {
+            ColorAnimation {
+                duration: D.General.anim.durLong
+            }
+
+        }
+
+    }
+
+    Behavior on color {
+        ColorAnimation {
+            duration: D.General.anim.durLong
         }
 
     }
