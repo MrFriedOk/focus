@@ -17,6 +17,12 @@ Rectangle {
 		radius: focused ? height : D.General.radius
 		color: empty ? D.Theme.surfaceContainerLow : focused ? D.Theme.surfaceOn : D.Theme.surfaceContainer
 
+		Behavior on color {
+			ColorAnimation {
+					duration: D.General.anim.durLong
+			}
+		}
+
 		Behavior on width {
 			NumberAnimation{
 				duration: D.General.anim.durShort

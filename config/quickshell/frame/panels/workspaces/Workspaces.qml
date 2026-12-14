@@ -76,6 +76,13 @@ Item {
                 radiusY: path.r
             }
 
+            Behavior on fillColor {
+                ColorAnimation {
+                    duration: D.General.anim.durLong
+                }
+
+            }
+
         }
 
     }
