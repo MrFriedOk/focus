@@ -41,11 +41,19 @@ Item {
 
 				delegate: Rectangle {
 					
-					visible: (index/root.shapes) < (root.quotient)
+				
 
-					radius: D.General.radius
+					radius:  D.General.radius
 					z: 3
-					color: D.Theme.surfaceOn
+					color:(index/root.shapes) > (root.quotient) ? D.Theme.surfaceContainerLow :
+					D.Theme.surfaceOn
+	
+					Behavior on color {
+						ColorAnimation{
+							duration: D.General.anim.dur
+						}
+					}
+
             required property int index
 
 						property list<int> point: root.arcPoint((root.width/2),(root.width/2),(root.height/2),index,root.shapes)
