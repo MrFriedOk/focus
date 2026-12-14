@@ -12,14 +12,10 @@ Row {
         "text": "next"
     }, {
         "text": D.Audio.player.isPlaying ? "pause" : "play",
-        "action": () => {
-            return D.Audio.togglePlaying();
-        }
+        "action": "toggle"
     }, {
         "text": D.Audio.loopString,
-        "action": () => {
-            return D.Audio.cycleLoop();
-        }
+        "action": "loop"
     }, {
         "text": "prev"
     }]
@@ -43,7 +39,16 @@ Row {
                 id: controlArea
 
                 hoverEnabled: true
-                onClicked: delegateRt.modelData.action()
+                onClicked: {
+                    switch (delegateRt.modelData.action) {
+                    case "loop":
+                        D.Audio.cycleLoop();
+                        break;
+                    case "toggle":
+                        D.Audio.togglePlaying();
+                        break;
+                    }
+                }
 
                 anchors {
                     fill: parent
