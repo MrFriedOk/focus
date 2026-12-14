@@ -2,36 +2,50 @@
 
 a placeholder name.
 
-![screenshot of a desktop. super exciting](assets/demo2.png)
+![screenshot of a desktop. super exciting](assets/demo3.png)
 
 # Notice
-As of this latest release, a lot of features (Rust backend stuff) function but are not easily accessible via QML, so please refer to the steps below to configure your shell. This is ***not*** permanent by any means, I intend to fix this as soon as I can. As of now, it's probably just best *not* to use this shell, it's nothing special. 
+
+As of this latest release, a lot of features (Rust backend stuff) function but are not easily accessible via QML, so please refer to the steps below to configure your shell. This is **_not_** permanent by any means, I intend to fix this as soon as I can. As of now, it's probably just best _not_ to use this shell, it's nothing special.
+
 ## Wallpaper
-The convenience is there, it just isn't in the UI yet. A singleton reads and writes to a JSON file located in Quickshell's `data/json/wallpaper.json` folder. It is gitignored so my configs don't leak into the remote. To set a wallpaper, this exact format must be followed and ONLY assuming that there is a directory called `Wallpapers` DIRECTLY under user home. I intend to make this configurable, for obvious reasons. 
+
+The convenience is there, it just isn't in the UI yet. A singleton reads and writes to a JSON file located in Quickshell's `data/json/wallpaper.json` folder. It is gitignored so my configs don't leak into the remote. To set a wallpaper, this exact format must be followed and ONLY assuming that there is a directory called `Wallpapers` DIRECTLY under user home. I intend to make this configurable, for obvious reasons.
+
 ```json
 // ~/.config/quickshell/data/json/wallpaper.json
 {
-	"wallpaperName": "yourWallpaper.imageExtension" 
+  "wallpaperName": "yourWallpaper.imageExtension"
 }
 ```
-If this is set correctly and the format is followed, Quickshell should read the changes and adjust the wallpaper. 
+
+If this is set correctly and the format is followed, Quickshell should read the changes and adjust the wallpaper.
+
 ## Palette generator
-This is also tedious to use and hasn't yet been implemented, but a path needs to be provided as an argument. You can use ~ to get to a directory (`~/Wallpapers`, for example), I assume because of how terminals work. 
-Navigate to the binary located at `data/rust/colors/colors` (relative to the Quickshell root). Run the binary by... running it, then you *must* provide a path. Again, it doesn't have to be absolute because of the terminal I believe. For example, in the `colors` directory (not to be confused with the binary)
+
+This is also tedious to use and hasn't yet been implemented, but a path needs to be provided as an argument. You can use ~ to get to a directory (`~/Wallpapers`, for example), I assume because of how terminals work.
+Navigate to the binary located at `data/rust/colors/colors` (relative to the Quickshell root). Run the binary by... running it, then you _must_ provide a path. Again, it doesn't have to be absolute because of the terminal I believe. For example, in the `colors` directory (not to be confused with the binary)
+
 ```shell
 ./colors ~/Wallpapers/hideri.png
 ```
+
 The script will update the `md3Generated.json` and Quickshell will adapt.
+
 ## Monitor
-This one is less tedious to run, but doesn't look great right now.. because it isn't supposed to be read by humans. 
+
+This one is less tedious to run, but doesn't look great right now.. because it isn't supposed to be read by humans.
 Same thing, relative to the Quickshell path, binary can be found`data/rust/monitor/monitor`. Navigate to the parent directory and call the binary like,
+
 ```shell
 ./monitor
 ```
-and it just runs... until you Ctrcl C it. It should genuinely show stats, but they aren't very readable, as mentioned. 
+
+and it just runs... until you Ctrcl C it. It should genuinely show stats, but they aren't very readable, as mentioned.
 
 ---
-Again, I do *not* plan to keep these as inconvenient as they are, I just never got around to implementing them in UI. I wrote them in Rust because it removed the need for some dependencies (matugen, for example) and I could not help myself from writing Rust. 
+
+Again, I do _not_ plan to keep these as inconvenient as they are, I just never got around to implementing them in UI. I wrote them in Rust because it removed the need for some dependencies (matugen, for example) and I could not help myself from writing Rust.
 
 # About
 
@@ -43,13 +57,12 @@ Not really a "rice", it's mostly just a Quickshell.. shell. It does come with th
 The most visual aspect of the project, it's the bar, lock screen (WIP) and background (no wallpaper yet). The engine reacts to any changes, so any change to a value gives immediate visual feedback, and you don't need to worry about drawing a frame or updating stuff like you would literally anywhere else.
 
 ### Redundancy
+
 I tried to build this shell around not being redundant, previous projects absolutely were. I have more work to do, but the main screen is the only thing with every feature visible. A lot of features are not created at all on extra monitors.
-
-
 
 ## Everything Else
 
-Hyprland/Kitty/Fish, the basics. They're setup for ease of use (and highly subjective configs), but they do work with Quickshell to make a desktop look more uniform. The whole project needs work, so everything looks bland right now (as you can see with that super *cool* screenshot).
+Hyprland/Kitty/Fish, the basics. They're setup for ease of use (and highly subjective configs), but they do work with Quickshell to make a desktop look more uniform. The whole project needs work, so everything looks bland right now (as you can see with that super _cool_ screenshot).
 
 ## Process
 
@@ -66,7 +79,9 @@ System-level configuring/installs are not handled.
 Ensure you have the below installed. Configuration may not be necessary
 
 ### Dependencies
+
 A minimum of 6MiB disk space is required. Not huge, but custom binaries are included besides Quickshell (and all the other dependencies) which add up. Quickshell also doesn't fare well against low RAM, you'll probably want ["the standard"](https://www.hp.com/us-en/tech-takes/components/buyers-guide/how-much-ram-do-i-need-every-use.html) free. Haven't tried on anything below 16GB though. From what I have seen, Quickshell can use 200MB-500MB memory, which is diabolical. I should try to optimize, but even completely unconfigured Quickshell lands in that range. For now, Sam Altman might be satisfied with the current usage. Just be sure to sprinkle in a few Chrome tabs too.
+
 - `hyprland`, this is a Hyprland rice.
 - `pipewire`, required for audio ctl and monitoring.
 - `quickshell`, Quickshell is the majority of this rice.
@@ -106,6 +121,8 @@ It may also be helpful to run `hyprctl reload` to refresh the Hyprland config. D
 
 ## Using
 
+### Keybinds
+
 Mentioned before, highly subjective keybinds. Hyprland's keybinding is the bare minimum _for me_, I haven't looked into what objectively works better but this is just what I am used to. Hyprland is also set to the dwindle layout.
 
 - Super T, open Kitty
@@ -117,13 +134,55 @@ Mentioned before, highly subjective keybinds. Hyprland's keybinding is the bare 
 - Some audio keys bindings set up (vol up/down), just set the XF86 bindings so your keyboard may not have them
 - Super arrow, focus in direction
 - Super Shift arrow, move window in direction
-- Super W, wallpaper selector (does **_NOT_** work right now)
+- Super W, wallpaper selector, see below
 - Left Super, open the launcher (major WIP, MPRIS is the only implemented widget)
 - Super L, lock session. UI not finished, PAM auth works.
 
-Nothing in the Quickshell aspect is really interactive as of now, but the clock, being the only one of its kind for now (a `Dragable`, horrid spelling) can be moved around and stuff. Its position is saved to disk when placed down, so it will stay.
+### Features
 
-The volume gauge can be scrolled to increase/decrease. I really need to fix it tho. Be careful with this one, it isn't particularly strong in terms of scrolling, but you shouldn't raise it too high (especially if you use a trackpad).
+#### Wallpaper
+
+Using the wallpaper selector keybind, you can show a list of your wallpapers. Please do keep in mind that (currently) the directory that the script reads is `~/Wallpapers` (subject to be customizable).
+
+Give it a little time, especially if you have quite a few wallpapers. The scripts caches all of your wallpapers to speed up UI (which may be controversial). Every image is set to a fixed aspect ratio at a fixed width and height, but this directory can get bloated. I **_DO NOT_** have a feature to clear cache, and will not add one, because I don't want to deal with deleting user files. See below to clear cache.
+
+Use arrows to navigate the selected wallpaper, then hit space to run the script to set it and adjust colors (I know space is weird, enter didn't work for some reason).
+
+##### Clear cache
+
+The wallpaper cache directory is located at `~/.cache/focus/wallpapers`, which contains all of the wallpapers that the script finds (on Quickshell first run). The script leaves thumbnails that are already cached alone, so no new ones are added. To clear it, just remove the contents however you like.
+
+For example, (IN `~/.cache/focus/wallpapers/`) `rm ./*`.
+
+> [!NOTE]
+> Wallpapers no longer in the wallpaper directory are _not_ cleared in cache.
+
+> [!WARNING]
+> PLEASE be careful deleting stuff. I don't mean to insult your intelligience, I just want to cover everything. I didn't include cache clearing in the script for this reason, I don't trust myself, so I put all the trust on the user, sorry...
+
+#### Monitor
+
+To display the monitor, hover over the left frame, you will see a little shape change color. This is the indicator, click on it to display the monitor. Hovering over the monitor area transfers hover status to the shape, so leaving the shape dismisses it.
+
+#### Notification
+
+The panel shows up only on notification, hovering over the panel expands the UI, and you can then dismiss it early if you wish. Staying hovered resets the auto-dimiss timer.
+
+#### Center Panel
+
+Hitting the "network buttons" ("BT","N") (subject to change) shows an enumeration-like panel in the center, only one screen can be active at a time, and you can dismiss the center panel by hitting the "x" or the respective network button.
+
+An IO button in N's screen allows you to soft rfkill your WiFi device. I don't know how Quickshell does it, I guess it just rfkills all of the devices, I'm not sure.
+
+#### Dark/Light Mode
+
+The button in the top left, labeled "D"/"L" lets you toggle the color mode. Whichever mode it is, it's saved to JSON, so your choice persists across sessions.
+
+#### Launcher
+
+This is the most unfinished feature, text input is supported but does nothing.
+
+The playback widget runs on a frame animation, so beware that running it (playing a song and keeping the launcher open) can be expensive. The buttons also don't work, for some reason. Their actions are blocked due to some UI error, I need to fix this.
 
 ## References
 
