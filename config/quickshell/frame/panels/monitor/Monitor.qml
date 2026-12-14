@@ -97,37 +97,37 @@ Item {
             }
 
             PathLine {
-                x: shape.width - path.r * 2
+                x: shape.width - path.r
                 y: path.r
             }
 
             PathArc {
                 x: shape.width
-                y: path.r
+                y: path.r * 2
                 radiusX: path.r
                 radiusY: path.r
             }
 
             PathLine {
                 x: shape.width
-                y: shape.height - path.r
+                y: shape.height - path.r * 2
             }
 
             PathArc {
                 radiusX: path.r
                 radiusY: path.r
                 x: shape.width - path.r
-                y: shape.height
+                y: shape.height - path.r
             }
 
             PathLine {
                 x: path.r
-                y: shape.height
+                y: shape.height - path.r
             }
 
             PathArc {
                 x: 0
-                y: shape.height + path.r
+                y: shape.height
                 radiusY: path.r
                 radiusX: path.r
                 direction: PathArc.Counterclockwise

@@ -40,6 +40,9 @@ Item {
         model: root.shapes
 
 				delegate: Rectangle {
+					
+					visible: (index/root.shapes) < (root.quotient)
+
 					radius: D.General.radius
 					z: 3
 					color: D.Theme.surfaceOn
@@ -78,11 +81,16 @@ Item {
 
 					
 				}
-Text{
+				Text{
+anchors{
+						horizontalCenterOffset: 5
+						horizontalCenter: parent.horizontalCenter
+					}
 	text: root.icon
 font{
 						family: D.General.font.family
 					}
+					color: D.Theme.surfaceOn
 					}
 			}
 
