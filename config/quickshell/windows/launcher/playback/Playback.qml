@@ -1,6 +1,6 @@
 import QtQuick
 import Quickshell
-//import Quickshell.Services.Mpris
+import Quickshell.Services.Mpris
 import qs.data as D
 import qs.common as C
 import QtQuick.Effects
@@ -15,6 +15,11 @@ ClippingRectangle {
     height: 100
     radius: D.General.radius
     color: D.Theme.surface
+
+    FrameAnimation {
+        running: D.Audio.player.playbackState == MprisPlaybackState.Playing && root.show
+        onTriggered: D.Audio.player.positionChanged()
+    }
 
     C.Text {
         visible: !root.show

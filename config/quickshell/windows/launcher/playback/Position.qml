@@ -11,10 +11,10 @@ import QtQuick.Shapes
 			Rectangle {
 				height: 2
 				color: D.Theme.surfaceContainer
-				width: D.Audio.player.pos / D.Audio.player.length
+				width: root.width * (D.Audio.pos / D.Audio.length)
 				anchors{
 					right: parent.right
-					horizontalCenter: parent.horizontalCenter
+					//horizontalCenter: parent.horizontalCenter
 				}
 			}
 
