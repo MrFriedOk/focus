@@ -168,3 +168,6 @@ The playback widget runs on a frame animation, so beware that running it (playin
 - [`clap`](https://docs.rs/clap/latest/clap/)
 - [`dominant-color`](https://docs.rs/dominant-color-rs/latest/dominant_color_rs/)
 - [`image`](https://docs.rs/image/latest/image/)
+- [`walkdir`](https://docs.rs/walkdir/latest/walkdir/)
+- [`directories`](https://docs.rs/directories/latest/directories/)
+- [Desmos graphing](https://www.desmos.com/calculator) (mostly included this because funny but it's a fair "citation")
