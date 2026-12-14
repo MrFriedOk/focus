@@ -58,6 +58,8 @@ Shape {
             fill: parent
             horizontalCenterOffset: path.r
             margins: 20
+            topMargin: path.r * 2.25
+            bottomMargin: path.r * 2.25
         }
 
         ClippingRectangle {
