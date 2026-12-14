@@ -51,16 +51,12 @@ Item {
     Shape {
         id: shape
 
-        width: root.width
+        width: root.width + D.General.radius
         height: root.height
         opacity: root.show ? 1 : 0
 
         layer {
             enabled: true
-
-            effect: MultiEffect {
-            }
-
         }
 
         HoverHandler {
@@ -72,6 +68,7 @@ Item {
         Content {
             anchors {
                 fill: shape
+                margins: path.r * 2
             }
 
         }
@@ -89,19 +86,19 @@ Item {
             strokeWidth: -1
             fillColor: D.Theme.surface
             startX: 0
-            startY: -r
+            startY: 0
 
             PathArc {
                 x: path.r
-                y: 0
+                y: path.r
                 radiusX: path.r
                 radiusY: path.r
                 direction: PathArc.Counterclockwise
             }
 
             PathLine {
-                x: shape.width - path.r
-                y: 0
+                x: shape.width - path.r * 2
+                y: path.r
             }
 
             PathArc {
