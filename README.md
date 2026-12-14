@@ -8,7 +8,7 @@ a placeholder name.
 
 As of the latest release, the palette generator, system monitor and wallpaper selector are all in UI. The monitor doesn't display every bit of info that the script exposes yet, but it should work. The wallpaper selector is subject to change and the only directory that it can read is located at `~/Wallpapers`. This can be adjusted manually (in QML), however, and in a future release will be easier to access and change.
 
-Manually editing `data/json/wallpaper.json` isn't recommended, as it will break in most cases. If it does break, delete the file and reload Quickshell. The JSON isn't supposed to be edited anyway. If you wanat it (the shell) to read your wallpapers, the best way to do so is by placing some in `~/Wallpapers`. I apologize for the inconvenience. Because the Rust script is run at startup, you will need to reload Quickshell for the wallpapers to be cached and added to the model.
+Manually editing `data/json/wallpaper.json` isn't recommended, as it will break in most cases. If it does break, delete the file and reload Quickshell. The JSON isn't supposed to be edited anyway. If you want the shell to read your wallpapers, the best way to do so is by placing some in `~/Wallpapers`. I apologize for the inconvenience. Because the Rust script is run at startup, you will need to reload Quickshell for the wallpapers to be cached and added to the model.
 
 ---
 
@@ -49,7 +49,7 @@ Ensure you have the below installed. Configuration may not be necessary
 
 ### Dependencies
 
-A minimum of 6MiB disk space is required. Not huge, but custom binaries are included besides Quickshell (and all the other dependencies) which add up. Quickshell also doesn't fare well against low RAM, you'll probably want ["the standard"](https://www.hp.com/us-en/tech-takes/components/buyers-guide/how-much-ram-do-i-need-every-use.html) free. Haven't tried on anything below 16GB though. From what I have seen, Quickshell can use 200MB-500MB memory, which is diabolical. I should try to optimize, but even completely unconfigured Quickshell lands in that range. For now, Sam Altman might be satisfied with the current usage. Just be sure to sprinkle in a few Chrome tabs too.
+A minimum of 6MiB disk space is required (not including packages listed below nor cached wallpapers, which vary heavily). Not huge, but custom binaries are included besides Quickshell (and all the other dependencies) which add up. Quickshell also doesn't fare well against low RAM, you'll probably want ["the standard"](https://www.hp.com/us-en/tech-takes/components/buyers-guide/how-much-ram-do-i-need-every-use.html) free. Haven't tried on anything below 16GB though. From what I have seen, Quickshell can use 200MB-500MB memory, which is diabolical. I should try to optimize, but even completely unconfigured Quickshell lands in that range. For now, Sam Altman might be satisfied with the current usage. Just be sure to sprinkle in a few Chrome tabs too.
 
 - `hyprland`, this is a Hyprland rice.
 - `pipewire`, required for audio ctl and monitoring.
