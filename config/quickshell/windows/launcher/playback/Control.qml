@@ -9,7 +9,10 @@ Row {
 
     readonly property real w: (width / 4) - 2.5
     readonly property var model: [{
-        "text": "next"
+        "text": "prev",
+        "action": () => {
+            return D.Audio.previous();
+        }
     }, {
         "text": D.Audio.player.isPlaying ? "pause" : "play",
         "action": () => {
@@ -21,7 +24,10 @@ Row {
             return D.Audio.cycleLoop();
         }
     }, {
-        "text": "prev"
+        "text": "next",
+        "action": () => {
+            return D.Audio.next();
+        }
     }]
 
     spacing: 3

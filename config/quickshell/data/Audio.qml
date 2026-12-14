@@ -62,4 +62,20 @@ Singleton {
 						root.player.loopState = (root.player.loopState + 1) % 3
 					}
 				}
+
+				function next():void {
+					if (root.player.canGoNext) {
+						root.player.next()
+					}
+					else
+					return
+				}
+
+				function previous():void {
+					if (root.player.canGoNext) {
+						root.player.previous()
+					}
+					else
+					return
+				}
 }
