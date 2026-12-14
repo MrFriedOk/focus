@@ -8,18 +8,33 @@ import QtQuick.Shapes
 Rectangle {
     height: 10
     color: "transparent"
+    Component.onCompleted: console.log(root.points)
 
     Shape {
+        id: root
+
+        readonly property var range: C.Methods.range(1, 51, 1)
+        readonly property var points: {
+            const points = [];
+            for (const x of root.range) {
+                points.push(Qt.point(x, Math.sin(x)));
+            }
+            return points;
+        }
+
         anchors {
             fill: parent
         }
 
-        PathPolyline {
-            path: {
-                for (let i = 0; i < 50; i++) {
-                    return Qt.point(i, Math.sin(i));
-                }
+        ShapePath {
+            strokeWidth: 3
+            strokeColor: D.Theme.surfaceOn
+            fillColor: "transparent"
+
+            PathPolyline {
+                path: root.points
             }
+
         }
 
     }
