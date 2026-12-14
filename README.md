@@ -8,6 +8,8 @@ a placeholder name.
 
 As of the latest release, the palette generator, system monitor and wallpaper selector are all in UI. The monitor doesn't display every bit of info that the script exposes yet, but it should work. The wallpaper selector is subject to change and the only directory that it can read is located at `~/Wallpapers`. This can be adjusted manually (in QML), however, and in a future release will be easier to access and change.
 
+Manually editing `data/json/wallpaper.json` isn't recommended, as it will break in most cases. If it does break, delete the file and reload Quickshell. The JSON isn't supposed to be edited anyway. If you wanat it (the shell) to read your wallpapers, the best way to do so is by placing some in `~/Wallpapers`. I apologize for the inconvenience. Because the Rust script is run at startup, you will need to reload Quickshell for the wallpapers to be cached and added to the model.
+
 ---
 
 These features are intended to be updated to be more convenient.
