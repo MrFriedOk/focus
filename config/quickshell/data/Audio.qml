@@ -38,5 +38,20 @@ Singleton {
 					sink.audio.volume = 0
 
 					//vol = vol;
-	}
+				}
+
+				function seek():void {
+					if (root.player.canSeek) {
+						root.player.seek()
+					}
+					else
+					return 
+				}
+				function togglePlaying(): void {
+					if (root.player.canPause && root.player.canPlay && root.player.canControl) {
+						root.player.togglePlaying()
+					}
+					else
+					return
+				}
 }

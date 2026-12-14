@@ -57,7 +57,7 @@ Rectangle {
 
         anchors {
             verticalCenter: parent.verticalCenter
-            verticalCenterOffset: 8
+            verticalCenterOffset: 22
             left: parent.left
             right: parent.right
             margins: 5

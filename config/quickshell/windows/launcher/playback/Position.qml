@@ -17,8 +17,9 @@ import QtQuick.Shapes
 
 			Rectangle {
 				radius: width
-				color: D.General.tertiary
-				x: root.width * (D.Audio.pos / D.Audio.length)
+				color: D.Theme.tertiary
+				x: root.width * (D.Audio.pos / D.Audio.length) + 1
+				y: -(height/2 - 2)
 				height: 25
 				width: 2
 			}
