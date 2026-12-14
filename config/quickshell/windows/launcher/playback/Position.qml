@@ -19,8 +19,8 @@ import QtQuick.Shapes
 				radius: width
 				color: D.Theme.tertiary
 				x: root.width * (D.Audio.pos / D.Audio.length) + 1
-				y: -(height/2 - 2)
-				height: 25
+				y: -(height/2 )
+				height: 18
 				width: 2
 			}
 
@@ -28,6 +28,7 @@ import QtQuick.Shapes
 				id: indicator
 				height: 2
 				color: D.Theme.surfaceContainerHighest
+				y: -(height/2)
 				width: (root.width - (root.width * (D.Audio.pos / D.Audio.length))) - root.gap
 				anchors{
 					right: parent.right
