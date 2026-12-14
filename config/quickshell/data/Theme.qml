@@ -27,7 +27,7 @@ Singleton {
     readonly property color primaryContainer: dark ? parseCol(darkO.primary_container) : parseCol(lightO.primary_container)
     readonly property color secondaryContainer: dark ? parseCol(darkO.secondary_container) : parseCol(lightO.secondary_container)
     readonly property color tertiaryContainer: dark ? parseCol(darkO.tertiary_container) : parseCol(lightO.tertiary_container)
-    readonly property color primaryContainerOn: dark ? parseCol(darkO.on_primary_container) : parseCol(lightO.on_primary_containe)
+    readonly property color primaryContainerOn: dark ? parseCol(darkO.on_primary_container) : parseCol(lightO.on_primary_container)
 		readonly property color secondaryContainerOn: dark ? parseCol(darkO.on_secondary_container) : parseCol(lightO.on_secondary_container)
     readonly property color tertiaryContainerOn: dark ? parseCol(darkO.on_tertiary_container) : parseCol(lightO.on_tertiary_container)
     readonly property color errorContainer: dark ? parseCol(darkO.error_container) : parseCol(lightO.error_container)
