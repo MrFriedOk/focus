@@ -117,6 +117,11 @@ Give it a little time, especially if you have quite a few wallpapers. The script
 
 Use arrows to navigate the selected wallpaper, then hit space to run the script to set it and adjust colors (I know space is weird, enter didn't work for some reason).
 
+> [!NOTE]
+> There are currently no defaults for the colors generated or the coordinates for the clock. Same with values of the wallpaper JSON, except for `hideri.png` lol. So unless you have an image called `hideri.png` in `~/Wallpapers`, you're not going to see anything without using the selector. After that, colors will also change.
+>
+> It's not intended this way, but `moving.json` and `md3Generated.json` come from my system. This needs to be changed.
+
 ##### Clear cache
 
 The wallpaper cache directory is located at `~/.cache/focus/wallpapers`, which contains all of the wallpapers' thumbnails that the script finds (on Quickshell first run). The script leaves thumbnails that are already cached alone, so no new ones are added. To clear it, just remove the contents however you like.
