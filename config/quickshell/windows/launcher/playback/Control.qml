@@ -12,10 +12,14 @@ Row {
         "text": "next"
     }, {
         "text": D.Audio.player.isPlaying ? "pause" : "play",
-        "action": "toggle"
+        "action": () => {
+            return D.Audio.togglePlaying();
+        }
     }, {
         "text": D.Audio.loopString,
-        "action": "loop"
+        "action": () => {
+            return D.Audio.cycleLoop();
+        }
     }, {
         "text": "prev"
     }]
@@ -30,6 +34,7 @@ Row {
 
             required property var modelData
 
+            z: 2
             radius: height
             height: 13
             color: controlArea.containsMouse ? D.Theme.surfaceContainer : D.Theme.surfaceContainerHigh
@@ -39,16 +44,7 @@ Row {
                 id: controlArea
 
                 hoverEnabled: true
-                onClicked: {
-                    switch (delegateRt.modelData.action) {
-                    case "loop":
-                        D.Audio.cycleLoop();
-                        break;
-                    case "toggle":
-                        D.Audio.togglePlaying();
-                        break;
-                    }
-                }
+                onClicked: console.log("hi") //delegateRt.modelData.action()
 
                 anchors {
                     fill: parent
