@@ -6,46 +6,11 @@ a placeholder name.
 
 # Notice
 
-As of the latest release, the palette generator, system monitor and wallpaper selector are all in UI. The monitor doesn't display every bit of info that the script exposes yet, but it should work. The wallpaper selector is subject to change and the only directory that it can read is located at `~/Wallpapers`. This can be adjusted manually, however, and in a future release will be easier to access and change.
-
-## Wallpaper
-
-The convenience is there, it just isn't in the UI yet. A singleton reads and writes to a JSON file located in Quickshell's `data/json/wallpaper.json` folder. It is gitignored so my configs don't leak into the remote. To set a wallpaper, this exact format must be followed and ONLY assuming that there is a directory called `Wallpapers` DIRECTLY under user home. I intend to make this configurable, for obvious reasons.
-
-```json
-// ~/.config/quickshell/data/json/wallpaper.json
-{
-  "wallpaperName": "yourWallpaper.imageExtension"
-}
-```
-
-If this is set correctly and the format is followed, Quickshell should read the changes and adjust the wallpaper.
-
-## Palette generator
-
-This is also tedious to use and hasn't yet been implemented, but a path needs to be provided as an argument. You can use ~ to get to a directory (`~/Wallpapers`, for example), I assume because of how terminals work.
-Navigate to the binary located at `data/rust/colors/colors` (relative to the Quickshell root). Run the binary by... running it, then you _must_ provide a path. Again, it doesn't have to be absolute because of the terminal I believe. For example, in the `colors` directory (not to be confused with the binary)
-
-```shell
-./colors ~/Wallpapers/hideri.png
-```
-
-The script will update the `md3Generated.json` and Quickshell will adapt.
-
-## Monitor
-
-This one is less tedious to run, but doesn't look great right now.. because it isn't supposed to be read by humans.
-Same thing, relative to the Quickshell path, binary can be found`data/rust/monitor/monitor`. Navigate to the parent directory and call the binary like,
-
-```shell
-./monitor
-```
-
-and it just runs... until you Ctrcl C it. It should genuinely show stats, but they aren't very readable, as mentioned.
+As of the latest release, the palette generator, system monitor and wallpaper selector are all in UI. The monitor doesn't display every bit of info that the script exposes yet, but it should work. The wallpaper selector is subject to change and the only directory that it can read is located at `~/Wallpapers`. This can be adjusted manually (in QML), however, and in a future release will be easier to access and change.
 
 ---
 
-Again, I do _not_ plan to keep these as inconvenient as they are, I just never got around to implementing them in UI. I wrote them in Rust because it removed the need for some dependencies (matugen, for example) and I could not help myself from writing Rust.
+These features are intended to be updated to be more convenient.
 
 # About
 
