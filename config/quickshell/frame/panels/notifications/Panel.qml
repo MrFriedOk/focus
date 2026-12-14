@@ -9,7 +9,7 @@ import Quickshell.Services.Notifications
 Item {
     id: root
 
-    property real progress: 1 //notif !== null ? 1 : 0
+    property real progress: notif !== null ? 1 : 0
     readonly property var notif: D.Notifications.notif
     property int min: 125 + D.General.radius
     property int max: C.Methods.clamp(min, 200 + D.General.radius) * progress
@@ -235,10 +235,15 @@ Item {
             }
 
             PathArc {
-                //radiusX: path.r
-                //radiusY: path.r
-                x: root.width + path.r
+                radiusX: path.r
+                radiusY: path.r
+                x: root.width - path.r
                 y: root.height + path.r
+            }
+
+            PathLine {
+                x: root.width
+                y: root.height + path.r * 2
             }
 
             PathLine {
