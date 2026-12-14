@@ -45,6 +45,19 @@ Singleton {
 				//console.log(object.red,object.green,object.blue);
 				return Qt.rgba(object.red/255,object.green/255,object.blue/255);
 			}
+		
+		FileView{
+			id: mode
+
+			path: Quickshell.shellPath("data/json/mode.json")
+			blockLoading: true
+			watchChanges: true
+			onFileChanged: this.reload()
+
+			JsonAdapter {
+				
+			}
+		}
 
     FileView {
         id: file

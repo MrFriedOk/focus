@@ -25,6 +25,13 @@ Item {
                 margins: 15
             }
 
+            Behavior on width {
+                NumberAnimation {
+                    duration: D.General.anim.durShort
+                }
+
+            }
+
         }
 
         C.Text {
@@ -36,6 +43,13 @@ Item {
             anchors {
                 fill: parent
                 margins: 15
+            }
+
+        }
+
+        Behavior on color {
+            ColorAnimation {
+                duration: D.General.anim.durLong
             }
 
         }
