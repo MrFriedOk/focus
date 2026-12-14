@@ -86,6 +86,8 @@ Item {
         layer.enabled: true
 
         anchors {
+            horizontalCenterOffset: D.General.radius
+            margins: D.General.radius
             fill: parent
         }
 
@@ -171,7 +173,7 @@ Item {
 
             anchors {
                 bottom: parent.bottom
-                bottomMargin: 5
+                bottomMargin: 5 + D.General.radius
             }
 
             Behavior on progress {

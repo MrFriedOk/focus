@@ -7,6 +7,7 @@ import QtQuick.Shapes
 
 Rectangle {
     height: 10
+    color: "transparent"
 
     Shape {
         anchors {
@@ -14,7 +15,11 @@ Rectangle {
         }
 
         PathPolyline {
-            path: []
+            path: {
+                for (let i = 0; i < 50; i++) {
+                    return Qt.point(i, Math.sin(i));
+                }
+            }
         }
 
     }
