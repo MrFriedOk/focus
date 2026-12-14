@@ -1,15 +1,15 @@
 {
   "source": {
-    "red": 176,
-    "green": 176,
-    "blue": 176
+    "red": 119,
+    "green": 86,
+    "blue": 123
   },
   "schemes": {
     "light": {
       "primary": {
-        "red": 0,
-        "green": 104,
-        "blue": 116
+        "red": 122,
+        "green": 79,
+        "blue": 129
       },
       "on_primary": {
         "red": 255,
@@ -17,44 +17,44 @@
         "blue": 255
       },
       "primary_container": {
-        "red": 158,
-        "green": 239,
-        "blue": 253
+        "red": 254,
+        "green": 214,
+        "blue": 255
       },
       "on_primary_container": {
-        "red": 0,
-        "green": 79,
-        "blue": 88
+        "red": 96,
+        "green": 55,
+        "blue": 103
       },
       "inverse_primary": {
-        "red": 130,
-        "green": 211,
-        "blue": 224
+        "red": 233,
+        "green": 181,
+        "blue": 238
       },
       "primary_fixed": {
-        "red": 158,
-        "green": 239,
-        "blue": 253
+        "red": 254,
+        "green": 214,
+        "blue": 255
       },
       "primary_fixed_dim": {
-        "red": 130,
-        "green": 211,
-        "blue": 224
+        "red": 233,
+        "green": 181,
+        "blue": 238
       },
       "on_primary_fixed": {
-        "red": 0,
-        "green": 31,
-        "blue": 36
+        "red": 48,
+        "green": 9,
+        "blue": 57
       },
       "on_primary_fixed_variant": {
-        "red": 0,
-        "green": 79,
-        "blue": 88
+        "red": 96,
+        "green": 55,
+        "blue": 103
       },
       "secondary": {
-        "red": 74,
-        "green": 98,
-        "blue": 103
+        "red": 107,
+        "green": 89,
+        "blue": 107
       },
       "on_secondary": {
         "red": 255,
@@ -62,39 +62,39 @@
         "blue": 255
       },
       "secondary_container": {
-        "red": 205,
-        "green": 231,
-        "blue": 236
+        "red": 243,
+        "green": 219,
+        "blue": 242
       },
       "on_secondary_container": {
-        "red": 51,
-        "green": 75,
-        "blue": 79
+        "red": 82,
+        "green": 65,
+        "blue": 83
       },
       "secondary_fixed": {
-        "red": 205,
-        "green": 231,
-        "blue": 236
+        "red": 243,
+        "green": 219,
+        "blue": 242
       },
       "secondary_fixed_dim": {
-        "red": 177,
-        "green": 203,
-        "blue": 208
+        "red": 215,
+        "green": 191,
+        "blue": 214
       },
       "on_secondary_fixed": {
-        "red": 5,
-        "green": 31,
-        "blue": 35
+        "red": 37,
+        "green": 23,
+        "blue": 39
       },
       "on_secondary_fixed_variant": {
-        "red": 51,
-        "green": 75,
-        "blue": 79
+        "red": 82,
+        "green": 65,
+        "blue": 83
       },
       "tertiary": {
-        "red": 82,
-        "green": 94,
-        "blue": 125
+        "red": 130,
+        "green": 82,
+        "blue": 76
       },
       "on_tertiary": {
         "red": 255,
@@ -102,34 +102,34 @@
         "blue": 255
       },
       "tertiary_container": {
-        "red": 218,
-        "green": 226,
-        "blue": 255
+        "red": 255,
+        "green": 218,
+        "blue": 213
       },
       "on_tertiary_container": {
-        "red": 59,
-        "green": 70,
-        "blue": 100
+        "red": 103,
+        "green": 59,
+        "blue": 53
       },
       "tertiary_fixed": {
-        "red": 218,
-        "green": 226,
-        "blue": 255
+        "red": 255,
+        "green": 218,
+        "blue": 213
       },
       "tertiary_fixed_dim": {
-        "red": 186,
-        "green": 198,
-        "blue": 234
+        "red": 245,
+        "green": 184,
+        "blue": 175
       },
       "on_tertiary_fixed": {
-        "red": 14,
-        "green": 27,
-        "blue": 55
+        "red": 51,
+        "green": 17,
+        "blue": 13
       },
       "on_tertiary_fixed_variant": {
-        "red": 59,
-        "green": 70,
-        "blue": 100
+        "red": 103,
+        "green": 59,
+        "blue": 53
       },
       "error": {
         "red": 186,
@@ -152,24 +152,24 @@
         "blue": 10
       },
       "surface_dim": {
-        "red": 213,
-        "green": 219,
-        "blue": 220
+        "red": 226,
+        "green": 215,
+        "blue": 222
       },
       "surface": {
-        "red": 245,
-        "green": 250,
-        "blue": 251
+        "red": 255,
+        "green": 247,
+        "blue": 250
       },
       "surface_tint": {
-        "red": 0,
-        "green": 104,
-        "blue": 116
+        "red": 122,
+        "green": 79,
+        "blue": 129
       },
       "surface_bright": {
-        "red": 245,
-        "green": 250,
-        "blue": 251
+        "red": 255,
+        "green": 247,
+        "blue": 250
       },
       "surface_container_lowest": {
         "red": 255,
@@ -177,69 +177,69 @@
         "blue": 255
       },
       "surface_container_low": {
-        "red": 239,
-        "green": 245,
-        "blue": 246
+        "red": 252,
+        "green": 241,
+        "blue": 248
       },
       "surface_container": {
-        "red": 233,
-        "green": 239,
-        "blue": 240
+        "red": 246,
+        "green": 235,
+        "blue": 242
       },
       "surface_container_high": {
-        "red": 227,
-        "green": 233,
-        "blue": 234
+        "red": 240,
+        "green": 229,
+        "blue": 236
       },
       "surface_container_highest": {
-        "red": 222,
-        "green": 227,
-        "blue": 229
+        "red": 234,
+        "green": 223,
+        "blue": 231
       },
       "on_surface": {
-        "red": 23,
-        "green": 29,
-        "blue": 30
+        "red": 31,
+        "green": 26,
+        "blue": 31
       },
       "on_surface_variant": {
-        "red": 63,
-        "green": 72,
-        "blue": 74
+        "red": 77,
+        "green": 68,
+        "blue": 76
       },
       "outline": {
-        "red": 111,
-        "green": 121,
-        "blue": 122
+        "red": 126,
+        "green": 116,
+        "blue": 125
       },
       "outline_variant": {
-        "red": 191,
-        "green": 200,
-        "blue": 202
+        "red": 207,
+        "green": 195,
+        "blue": 205
       },
       "inverse_surface": {
-        "red": 43,
-        "green": 49,
-        "blue": 51
+        "red": 52,
+        "green": 47,
+        "blue": 52
       },
       "inverse_on_surface": {
-        "red": 236,
-        "green": 242,
-        "blue": 243
+        "red": 249,
+        "green": 238,
+        "blue": 245
       },
       "surface_variant": {
-        "red": 219,
-        "green": 228,
-        "blue": 230
+        "red": 236,
+        "green": 223,
+        "blue": 233
       },
       "background": {
-        "red": 245,
-        "green": 250,
-        "blue": 251
+        "red": 255,
+        "green": 247,
+        "blue": 250
       },
       "on_background": {
-        "red": 23,
-        "green": 29,
-        "blue": 30
+        "red": 31,
+        "green": 26,
+        "blue": 31
       },
       "shadow": {
         "red": 0,
@@ -254,129 +254,129 @@
     },
     "dark": {
       "primary": {
-        "red": 130,
-        "green": 211,
-        "blue": 224
+        "red": 233,
+        "green": 181,
+        "blue": 238
       },
       "on_primary": {
-        "red": 0,
-        "green": 54,
-        "blue": 61
+        "red": 71,
+        "green": 33,
+        "blue": 79
       },
       "primary_container": {
-        "red": 0,
-        "green": 79,
-        "blue": 88
+        "red": 96,
+        "green": 55,
+        "blue": 103
       },
       "on_primary_container": {
-        "red": 158,
-        "green": 239,
-        "blue": 253
+        "red": 254,
+        "green": 214,
+        "blue": 255
       },
       "inverse_primary": {
-        "red": 0,
-        "green": 104,
-        "blue": 116
+        "red": 122,
+        "green": 79,
+        "blue": 129
       },
       "primary_fixed": {
-        "red": 158,
-        "green": 239,
-        "blue": 253
+        "red": 254,
+        "green": 214,
+        "blue": 255
       },
       "primary_fixed_dim": {
-        "red": 130,
-        "green": 211,
-        "blue": 224
+        "red": 233,
+        "green": 181,
+        "blue": 238
       },
       "on_primary_fixed": {
-        "red": 0,
-        "green": 31,
-        "blue": 36
+        "red": 48,
+        "green": 9,
+        "blue": 57
       },
       "on_primary_fixed_variant": {
-        "red": 0,
-        "green": 79,
-        "blue": 88
+        "red": 96,
+        "green": 55,
+        "blue": 103
       },
       "secondary": {
-        "red": 177,
-        "green": 203,
-        "blue": 208
+        "red": 215,
+        "green": 191,
+        "blue": 214
       },
       "on_secondary": {
-        "red": 28,
-        "green": 52,
-        "blue": 56
+        "red": 59,
+        "green": 43,
+        "blue": 60
       },
       "secondary_container": {
-        "red": 51,
-        "green": 75,
-        "blue": 79
+        "red": 82,
+        "green": 65,
+        "blue": 83
       },
       "on_secondary_container": {
-        "red": 205,
-        "green": 231,
-        "blue": 236
+        "red": 243,
+        "green": 219,
+        "blue": 242
       },
       "secondary_fixed": {
-        "red": 205,
-        "green": 231,
-        "blue": 236
+        "red": 243,
+        "green": 219,
+        "blue": 242
       },
       "secondary_fixed_dim": {
-        "red": 177,
-        "green": 203,
-        "blue": 208
+        "red": 215,
+        "green": 191,
+        "blue": 214
       },
       "on_secondary_fixed": {
-        "red": 5,
-        "green": 31,
-        "blue": 35
+        "red": 37,
+        "green": 23,
+        "blue": 39
       },
       "on_secondary_fixed_variant": {
-        "red": 51,
-        "green": 75,
-        "blue": 79
+        "red": 82,
+        "green": 65,
+        "blue": 83
       },
       "tertiary": {
-        "red": 186,
-        "green": 198,
-        "blue": 234
+        "red": 245,
+        "green": 184,
+        "blue": 175
       },
       "on_tertiary": {
-        "red": 36,
-        "green": 48,
-        "blue": 77
+        "red": 76,
+        "green": 37,
+        "blue": 33
       },
       "tertiary_container": {
-        "red": 59,
-        "green": 70,
-        "blue": 100
+        "red": 103,
+        "green": 59,
+        "blue": 53
       },
       "on_tertiary_container": {
-        "red": 218,
-        "green": 226,
-        "blue": 255
+        "red": 255,
+        "green": 218,
+        "blue": 213
       },
       "tertiary_fixed": {
-        "red": 218,
-        "green": 226,
-        "blue": 255
+        "red": 255,
+        "green": 218,
+        "blue": 213
       },
       "tertiary_fixed_dim": {
-        "red": 186,
-        "green": 198,
-        "blue": 234
+        "red": 245,
+        "green": 184,
+        "blue": 175
       },
       "on_tertiary_fixed": {
-        "red": 14,
-        "green": 27,
-        "blue": 55
+        "red": 51,
+        "green": 17,
+        "blue": 13
       },
       "on_tertiary_fixed_variant": {
-        "red": 59,
-        "green": 70,
-        "blue": 100
+        "red": 103,
+        "green": 59,
+        "blue": 53
       },
       "error": {
         "red": 255,
@@ -399,94 +399,94 @@
         "blue": 214
       },
       "surface_dim": {
-        "red": 14,
-        "green": 20,
-        "blue": 21
+        "red": 23,
+        "green": 18,
+        "blue": 23
       },
       "surface": {
-        "red": 14,
-        "green": 20,
-        "blue": 21
+        "red": 23,
+        "green": 18,
+        "blue": 23
       },
       "surface_tint": {
-        "red": 130,
-        "green": 211,
-        "blue": 224
+        "red": 233,
+        "green": 181,
+        "blue": 238
       },
       "surface_bright": {
-        "red": 52,
-        "green": 58,
-        "blue": 59
+        "red": 61,
+        "green": 55,
+        "blue": 61
       },
       "surface_container_lowest": {
-        "red": 9,
-        "green": 15,
-        "blue": 16
+        "red": 17,
+        "green": 13,
+        "blue": 17
       },
       "surface_container_low": {
-        "red": 23,
-        "green": 29,
-        "blue": 30
+        "red": 31,
+        "green": 26,
+        "blue": 31
       },
       "surface_container": {
-        "red": 27,
-        "green": 33,
-        "blue": 34
+        "red": 35,
+        "green": 30,
+        "blue": 35
       },
       "surface_container_high": {
-        "red": 37,
-        "green": 43,
-        "blue": 44
+        "red": 46,
+        "green": 40,
+        "blue": 45
       },
       "surface_container_highest": {
-        "red": 48,
-        "green": 54,
-        "blue": 55
+        "red": 57,
+        "green": 51,
+        "blue": 56
       },
       "on_surface": {
-        "red": 222,
-        "green": 227,
-        "blue": 229
+        "red": 234,
+        "green": 223,
+        "blue": 231
       },
       "on_surface_variant": {
-        "red": 191,
-        "green": 200,
-        "blue": 202
+        "red": 207,
+        "green": 195,
+        "blue": 205
       },
       "outline": {
-        "red": 137,
-        "green": 146,
-        "blue": 148
+        "red": 152,
+        "green": 141,
+        "blue": 151
       },
       "outline_variant": {
-        "red": 63,
-        "green": 72,
-        "blue": 74
+        "red": 77,
+        "green": 68,
+        "blue": 76
       },
       "inverse_surface": {
-        "red": 222,
-        "green": 227,
-        "blue": 229
+        "red": 234,
+        "green": 223,
+        "blue": 231
       },
       "inverse_on_surface": {
-        "red": 43,
-        "green": 49,
-        "blue": 51
+        "red": 52,
+        "green": 47,
+        "blue": 52
       },
       "surface_variant": {
-        "red": 63,
-        "green": 72,
-        "blue": 74
+        "red": 77,
+        "green": 68,
+        "blue": 76
       },
       "background": {
-        "red": 14,
-        "green": 20,
-        "blue": 21
+        "red": 23,
+        "green": 18,
+        "blue": 23
       },
       "on_background": {
-        "red": 222,
-        "green": 227,
-        "blue": 229
+        "red": 234,
+        "green": 223,
+        "blue": 231
       },
       "shadow": {
         "red": 0,
@@ -502,72 +502,72 @@
   },
   "palettes": {
     "primary": {
-      "hue": 209.4931163096542,
+      "hue": 325.63896111791087,
       "chroma": 48.0,
       "key_color": {
-        "hue": 209.10013676139272,
-        "chroma": 48.013869277282765,
-        "tone": 67.10027659375355,
+        "hue": 325.3031953390926,
+        "chroma": 48.17120296920654,
+        "tone": 49.9248394138795,
         "rgb": {
-          "red": 7,
-          "green": 180,
-          "blue": 198
+          "red": 158,
+          "green": 95,
+          "blue": 170
         }
       }
     },
     "secondary": {
-      "hue": 209.4931163096542,
+      "hue": 325.63896111791087,
       "chroma": 16.0,
       "key_color": {
-        "hue": 211.50748431333588,
-        "chroma": 15.789866940918557,
-        "tone": 49.95030672231323,
+        "hue": 324.55818547802573,
+        "chroma": 16.04562646386562,
+        "tone": 49.98875998627575,
         "rgb": {
-          "red": 99,
-          "green": 123,
-          "blue": 128
+          "red": 132,
+          "green": 113,
+          "blue": 133
         }
       }
     },
     "tertiary": {
-      "hue": 269.49311630965417,
+      "hue": 385.63896111791087,
       "chroma": 24.0,
       "key_color": {
-        "hue": 270.18094536999837,
-        "chroma": 23.909194124965744,
-        "tone": 49.87839720114433,
+        "hue": 25.96219146187238,
+        "chroma": 24.127121663165514,
+        "tone": 50.07083742770435,
         "rgb": {
-          "red": 107,
-          "green": 118,
-          "blue": 151
+          "red": 158,
+          "green": 106,
+          "blue": 99
         }
       }
     },
     "neutral": {
-      "hue": 209.4931163096542,
+      "hue": 325.63896111791087,
       "chroma": 4.0,
       "key_color": {
-        "hue": 201.60032669940915,
-        "chroma": 4.449109107078188,
-        "tone": 50.09941827720597,
+        "hue": 325.5410150013737,
+        "chroma": 4.160860151900236,
+        "tone": 49.87477326728342,
         "rgb": {
-          "red": 116,
-          "green": 120,
-          "blue": 120
+          "red": 123,
+          "green": 117,
+          "blue": 121
         }
       }
     },
     "neutral_variant": {
-      "hue": 209.4931163096542,
+      "hue": 325.63896111791087,
       "chroma": 8.0,
       "key_color": {
-        "hue": 204.96115124941562,
-        "chroma": 8.125435023607269,
-        "tone": 50.04862640879575,
+        "hue": 324.471486530092,
+        "chroma": 8.106480510877226,
+        "tone": 49.986164028242015,
         "rgb": {
-          "red": 111,
-          "green": 121,
-          "blue": 122
+          "red": 126,
+          "green": 116,
+          "blue": 125
         }
       }
     },

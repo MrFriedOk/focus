@@ -16,7 +16,7 @@ Item {
         }
 
         C.Text {
-            text: "%1 : %2".arg(D.Time.hrs, D.Time.mins)
+            text: "%1 : %2".arg(String(D.Time.hrs).padStart(2, "0"), String(D.Time.mins).padStart(2, "0"))
             verticalAlignment: Text.AlignVCenter
             horizontalAlignment: hover.hovered ? Text.AlignRight : Text.AlignHCenter
 
