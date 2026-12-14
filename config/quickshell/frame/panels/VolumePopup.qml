@@ -47,6 +47,7 @@ Shape {
 
         anchors {
             fill: parent
+            horizontalCenterOffset: path.r
             margins: 20
         }
 
@@ -110,10 +111,36 @@ Shape {
         }
 
         PathArc {
+            direction: PathArc.Counterclockwise
             radiusX: path.r
             radiusY: path.r
-            x: path.r
+            x: 0
             y: path.r
+        }
+
+        PathLine {
+            x: 0
+            y: root.height - path.r
+        }
+
+        PathArc {
+            x: path.r
+            y: root.height
+            radiusX: path.r
+            radiusY: path.r
+            direction: PathArc.Counterclockwise
+        }
+
+        PathLine {
+            x: root.width - path.r
+            y: root.height
+        }
+
+        PathArc {
+            x: root.width
+            y: root.height + path.r
+            radiusX: path.r
+            radiusY: path.r
         }
 
     }
