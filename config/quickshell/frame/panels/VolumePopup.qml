@@ -4,6 +4,7 @@ import qs.data as D
 import qs.common as C
 import QtQuick.Shapes
 import Quickshell.Widgets
+import QtQuick.Effects
 
 Shape {
     id: root
@@ -15,7 +16,15 @@ Shape {
     //visible: (progress > 0) && buffer.running ? true : false
     //scale: progress
     width: 75 * progress
-    height: 700
+    height: 700 + path.r
+
+    layer {
+        enabled: true
+
+        effect: MultiEffect {
+        }
+
+    }
 
     Connections {
         function onVolChanged() {
@@ -93,7 +102,7 @@ Shape {
         readonly property real r: D.General.radius
 
         startX: root.width
-        startY: -r
+        startY: 0
         strokeWidth: -1
         fillColor: D.Theme.surface
 
@@ -101,13 +110,13 @@ Shape {
             radiusX: path.r
             radiusY: path.r
             x: root.width - path.r
-            y: 0
+            y: path.r
             direction: PathArc.Clockwise
         }
 
         PathLine {
             x: path.r
-            y: 0
+            y: path.r
         }
 
         PathArc {
@@ -115,17 +124,17 @@ Shape {
             radiusX: path.r
             radiusY: path.r
             x: 0
-            y: path.r
+            y: path.r * 2
         }
 
         PathLine {
             x: 0
-            y: root.height - path.r
+            y: root.height - path.r * 2
         }
 
         PathArc {
             x: path.r
-            y: root.height
+            y: root.height - path.r
             radiusX: path.r
             radiusY: path.r
             direction: PathArc.Counterclockwise
@@ -133,12 +142,12 @@ Shape {
 
         PathLine {
             x: root.width - path.r
-            y: root.height
+            y: root.height - path.r
         }
 
         PathArc {
             x: root.width
-            y: root.height + path.r
+            y: root.height
             radiusX: path.r
             radiusY: path.r
         }
