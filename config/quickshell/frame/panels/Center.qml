@@ -30,10 +30,6 @@ Shape {
 
     layer {
         enabled: true
-
-        effect: MultiEffect {
-        }
-
     }
 
     Rectangle {
@@ -120,24 +116,24 @@ Shape {
 
         PathLine {
             y: root.height
-            x: root.width - path.r * 3
+            x: root.width - path.r * 2
         }
 
         PathArc {
             radiusY: path.r
             y: root.height - path.r
-            x: root.width - path.r * 2
+            x: root.width - path.r
             radiusX: path.r
             direction: PathArc.Counterclockwise
         }
 
         PathLine {
-            x: root.width - path.r * 2
+            x: root.width - path.r
             y: path.r
         }
 
         PathArc {
-            x: root.width - path.r
+            x: root.width
             y: 0
             radiusX: path.r
             radiusY: path.r
