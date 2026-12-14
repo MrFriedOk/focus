@@ -18,7 +18,7 @@ Rectangle {
     z: 1
 
     FrameAnimation {
-        running: D.Launcher.active
+        running: D.Launcher.active && D.Audio.player != null
         onTriggered: {
             D.Audio.player.positionChanged();
             root.hShift += 0.02;
