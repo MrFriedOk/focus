@@ -251,6 +251,13 @@ Item {
                 y: 0
             }
 
+            Behavior on fillColor {
+                ColorAnimation {
+                    duration: D.General.anim.durLong
+                }
+
+            }
+
         }
 
     }

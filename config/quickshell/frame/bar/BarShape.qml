@@ -64,6 +64,13 @@ Shape {
             direction: PathArc.Counterclockwise
         }
 
+        Behavior on fillColor {
+            ColorAnimation {
+                duration: D.General.anim.durLong
+            }
+
+        }
+
     }
 
 }

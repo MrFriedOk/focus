@@ -99,6 +99,13 @@ Shape {
             direction: PathArc.Clockwise
         }
 
+        Behavior on fillColor {
+            ColorAnimation {
+                duration: D.General.anim.durLong
+            }
+
+        }
+
     }
 
 }

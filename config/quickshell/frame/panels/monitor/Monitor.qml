@@ -41,7 +41,7 @@ Item {
 
         Behavior on color {
             ColorAnimation {
-                duration: D.General.anim.dur
+                duration: D.General.anim.durLong
             }
 
         }
