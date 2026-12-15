@@ -5,8 +5,8 @@ use nucleo_matcher::{
     Config, Matcher,
     pattern::{CaseMatching, Normalization, Pattern},
 };
-use serde::Serialize;
-#[derive(Serialize)]
+use serde::{Deserialize, Serialize};
+#[derive(Serialize, Deserialize)]
 struct App {
     //entry: DesktopEntry,
     icon: Option<String>,
@@ -19,6 +19,12 @@ struct App {
 struct Output {
     apps: Vec<App>,
     entries: Vec<DesktopEntry>,
+}
+
+#[derive(Serialize, Deserialize)]
+struct Cached {
+    app: App,
+    frecency: f32,
 }
 
 impl Output {
