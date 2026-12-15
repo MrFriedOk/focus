@@ -42,7 +42,7 @@ impl Output {
         let out = weigh(&self.entries, line, matcher, locales)?
             .iter()
             .map(|scored| App::from_scored(scored))
-            .take(10)
+            //.take(10)
             .collect::<Vec<App>>();
         self.clean();
         self.apps = out;
@@ -73,12 +73,18 @@ impl App {
         let mut haystack = Some(String::new());
         let icon = entry.icon().map(|icon| icon.to_string());
         let name = entry.name(locales).map(|cow| cow.to_string());
+
+        if let Some(name) = &name {
+            haystack
+                .as_mut()
+                .map(|string| string.push_str(&format!("{} ", name)));
+        }
         if let Some(comment) = entry.comment(&locales).map(|cow| cow.to_string()) {
             haystack.as_mut().map(|string| string.push_str(&comment));
         }
-        if let Some(name) = &name {
-            haystack.as_mut().map(|string| string.push_str(name));
-        }
+
+        println!("{:?}", haystack);
+
         Self {
             icon,
             exec: entry.exec().map(|exec| exec.to_string()),
@@ -143,7 +149,7 @@ fn main() -> Result<(), std::io::Error> {
         .collect::<Vec<App>>();
     let mut output = Output::new(apps, entries);
 
-    let mut matcher = Matcher::new(Config::DEFAULT.match_paths());
+    let mut matcher = Matcher::new(Config::DEFAULT);
 
     output.empty(&locales);
 
