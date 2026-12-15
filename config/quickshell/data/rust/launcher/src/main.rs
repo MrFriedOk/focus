@@ -10,9 +10,9 @@ use serde_json::to_string;
 
 use crate::OutputKind::Items;
 
-enum OutputKind {
+enum OutputKind<'a> {
     Math(f32),
-    Items(Output),
+    Items(&'a Output),
 }
 
 #[derive(Serialize)]
@@ -152,12 +152,12 @@ fn meth(line: &String) -> Result<f32, std::io::Error> {
     Ok(1.)
 }
 
-fn read(
+fn read<'a>(
     line: &String,
     locales: &[String],
-    mut output_items: &mut Output,
+    output_items: &'a mut Output,
     mut matcher: &mut Matcher,
-) -> Result<OutputKind, std::io::Error> {
+) -> Result<OutputKind<'a>, std::io::Error> {
     let line = line.to_owned();
 
     if line.starts_with('=') {
