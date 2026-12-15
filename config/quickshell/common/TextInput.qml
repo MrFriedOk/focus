@@ -9,11 +9,22 @@ TextInput {
     focus: true
     verticalAlignment: TextInput.AlignVCenter
     color: D.Theme.surfaceOn
+    onTextChanged: {
+        buffer.running = false;
+        delegate.opacity = 1;
+    }
 
     font {
         family: D.General.font.family
         pointSize: 12
         weight: 3000
+    }
+
+    Timer {
+        id: buffer
+
+        interval: 250
+        onTriggered: animation.running = true
     }
 
     cursorDelegate: Rectangle {
@@ -22,7 +33,9 @@ TextInput {
         width: 2
 
         SequentialAnimation {
-            running: root.focus && delegate.visible
+            id: animation
+
+            //running: root.focus && delegate.visible
             loops: Animation.Infinite
 
             PropertyAnimation {
@@ -30,8 +43,10 @@ TextInput {
                 property: "opacity"
                 to: 1
                 from: 0
-                duration: D.General.anim.durLong
-                easing.type: Easing.InOutQuad
+            }
+
+            PauseAnimation {
+                duration: 300
             }
 
             PropertyAnimation {
@@ -39,14 +54,24 @@ TextInput {
                 property: "opacity"
                 to: 0
                 from: 1
-                duration: D.General.anim.durLong
-                easing.type: Easing.InOutQuad
+            }
+
+            PauseAnimation {
+                duration: 300
             }
 
         }
 
         anchors {
             verticalCenter: parent.verticalCenter
+        }
+
+        Behavior on opacity {
+            NumberAnimation {
+                duration: D.General.anim.durLong
+                easing: Easing.InOutQuad
+            }
+
         }
 
     }
