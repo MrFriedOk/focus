@@ -1,7 +1,7 @@
 hl.config({
 	general = {
 		gaps_in = 1,
-		gaps_out = 3,
+		gaps_out = 1,
 		gaps_workspaces = 1,
 
 		border_size = 1,
@@ -26,9 +26,9 @@ hl.config({
 		},
 
 		blur = {
-			enabled = true,
+			enabled = false,
 			xray = false,
-			special = false, --wat's dis?
+			special = false, --wat's dis? it's bluring behind a special workspace.
 			new_optimizations = true, --needed for xray
 			size = 3,
 			passes = 1,

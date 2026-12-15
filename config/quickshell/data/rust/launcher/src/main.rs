@@ -6,6 +6,7 @@ use nucleo_matcher::{
     pattern::{CaseMatching, Normalization, Pattern},
 };
 use serde::{Deserialize, Serialize};
+use serde_json::to_string;
 #[derive(Serialize, Deserialize)]
 struct App {
     //entry: DesktopEntry,
@@ -69,10 +70,12 @@ impl Output {
 
 impl App {
     fn from_entry(entry: &DesktopEntry, locales: &[String]) -> Self {
+        let icon = entry.icon().map(|icon| icon.to_string());
+        let Some (comment) = entry.comment(&locales).map(|cow| cow.to_string()) else {return}
         Self {
-            icon: entry.icon().map(|icon| icon.to_string()),
+            icon,
             exec: entry.exec().map(|exec| exec.to_string()),
-            haystack: entry.to_string(),
+            haystack: format!("{}{}",), //entry.to_string(),
             name: entry.name(locales).map(|cow| cow.to_string()),
             id: entry.appid.to_string(),
         }

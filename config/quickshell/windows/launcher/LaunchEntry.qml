@@ -22,20 +22,20 @@ Rectangle {
 
         PropertyAnimation {
             target: root
-            property: "x"
-            easing.type: Easing.InOutQuad
-            duration: D.General.anim.dur
-            from: -2
-            to: 0
-        }
-
-        PropertyAnimation {
-            target: root
             property: "opacity"
             easing.type: Easing.InOutQuad
             duration: D.General.anim.durLong + 10
             from: 0
             to: 1
+        }
+
+        PropertyAnimation {
+            target: root
+            property: "x"
+            easing.type: Easing.InOutQuad
+            duration: D.General.anim.dur
+            from: -2
+            to: 0
         }
 
     }

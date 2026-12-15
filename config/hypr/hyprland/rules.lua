@@ -1,4 +1,4 @@
-local opacity = 0.95
+local opacity = 1 --0.95
 local w, h, step = 900, 600, 32
 
 hl.window_rule({
@@ -9,8 +9,8 @@ hl.window_rule({
 	--	move = { "(monitor_w - window_w) / 2", "(monitor_h - window_h) / 2" },
 })
 
-hl.workspace_rule({ workspace = "special:special", gaps_out = 5 })
-hl.workspace_rule({ workspace = "special:magic", gaps_out = 4 })
+hl.workspace_rule({ workspace = "special:special", gaps_out = 10 })
+hl.workspace_rule({ workspace = "special:magic", gaps_out = 5 })
 
 hl.window_rule({ match = { class = ".*" }, suppress_event = "maximize" })
 
