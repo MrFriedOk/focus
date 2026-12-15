@@ -74,10 +74,10 @@ impl App {
         let icon = entry.icon().map(|icon| icon.to_string());
         let name = entry.name(locales).map(|cow| cow.to_string());
         if let Some(comment) = entry.comment(&locales).map(|cow| cow.to_string()) {
-            haystack.map(|mut string| string.push_str(&comment));
+            haystack.as_mut().map(|string| string.push_str(&comment));
         }
         if let Some(name) = &name {
-            haystack.map(|mut string| string.push_str(name));
+            haystack.as_mut().map(|string| string.push_str(name));
         }
         Self {
             icon,
