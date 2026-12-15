@@ -77,13 +77,13 @@ impl App {
         if let Some(name) = &name {
             haystack
                 .as_mut()
-                .map(|string| string.push_str(&format!("{} ", name)));
+                .map(|string| string.push_str(&format!("^{}$ ", name)));
         }
         if let Some(comment) = entry.comment(&locales).map(|cow| cow.to_string()) {
             haystack.as_mut().map(|string| string.push_str(&comment));
         }
 
-        println!("{:?}", haystack);
+        //println!("{:?}", haystack);
 
         Self {
             icon,
