@@ -5,16 +5,15 @@ import Quickshell
 TextInput {
     id: root
 
-    cursorVisible: false
     focus: true
     verticalAlignment: TextInput.AlignVCenter
     color: D.Theme.surfaceOn
     onTextChanged: {
-        animation.running = false;
+        cursorDelegate.animation.running = false;
         buffer.start();
-        delegate.opacity = 1;
+        cursorDelegate.opacity = 1;
     }
-    Component.onCompleted: animation.running = true
+    Component.onCompleted: cursorDelegate.animation.running = true
 
     font {
         family: D.General.font.family
@@ -27,7 +26,15 @@ TextInput {
 
         //running: true
         interval: 250
-        onTriggered: animation.running = true
+        onTriggered: root.cursorDelegate.animation.running = true
+    }
+
+    Behavior on cursorPosition {
+        NumberAnimation {
+            duration: D.General.anim.durLong
+            easing: Easing.InOutQuad
+        }
+
     }
 
     cursorDelegate: Rectangle {
