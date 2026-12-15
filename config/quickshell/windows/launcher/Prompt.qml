@@ -10,6 +10,13 @@ Item {
 
     id: root
 
+    function increment(index: int) : int {
+        if (!(index -= 1 < 0))
+            return index - 1;
+        else
+            return 0;
+    }
+
     width: 400
 
     Process {
@@ -92,7 +99,7 @@ Item {
 
         property int globalIndex: 0
 
-        Keys.onDownPressed: listView.globalIndex += 1
+        Keys.onDownPressed: listView.globalIndex
         clip: true
         spacing: 5
         model: D.Desktop.entries
