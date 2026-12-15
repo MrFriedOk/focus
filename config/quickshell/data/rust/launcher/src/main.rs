@@ -21,14 +21,18 @@ fn weigh(
     entries: &Vec<DesktopEntry>,
     buffer: String,
     matcher: &mut Matcher,
-    pattern: &mut Pattern,
 ) -> Result<Vec<DesktopEntry>, std::io::Error> {
     let items = entries.iter().map(|entry| App {
         entry: entry.to_owned(),
         haystack: entry.to_string(),
     });
-    let pattern = pattern.reparse(&buffer).match_list(items, matcher);
-    Ok(Vec::new())
+    let pattern = Pattern::parse(&buffer, CaseMatching::Ignore, Normalization::Smart)
+        .match_list(items, matcher);
+
+    Ok(pattern
+        .iter()
+        .map(|app| app.0.entry)
+        .collect::<Vec<DesktopEntry>>())
 }
 
 fn main() -> Result<(), std::io::Error> {
@@ -36,15 +40,13 @@ fn main() -> Result<(), std::io::Error> {
     //let mut buffer = String::new();
 
     let locales = get_languages_from_env();
-    let entries = desktop_entries(&locales);
+    let mut entries = desktop_entries(&locales);
 
     let mut matcher = Matcher::new(Config::DEFAULT.match_paths());
 
-    let mut pattern = Pattern::parse("", CaseMatching::Ignore, Normalization::Smart);
-
     for line in stdin {
         //buffer = line?
-        let out = weigh(&entries, line?, &mut matcher, &mut pattern)?;
+        let out = weigh(&entries, line?, &mut matcher)?;
         println!("{:?}", out);
     }
 
