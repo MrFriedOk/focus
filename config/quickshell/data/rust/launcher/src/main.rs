@@ -7,6 +7,15 @@ use nucleo_matcher::{
 };
 use serde::{Deserialize, Serialize};
 use serde_json::to_string;
+
+enum OutputKind {
+    Math(f32),
+    Items(Vec<App>),
+}
+
+#[derive(Serialize)]
+struct Math {}
+
 #[derive(Serialize, Deserialize)]
 struct App {
     //entry: DesktopEntry,
@@ -135,8 +144,25 @@ fn weigh(
     Ok(pattern)
 }
 
-fn meth(line: &String) -> Result<f32, Box<std::error::Error>> {
+fn meth(line: &String) -> Result<f32, std::io::Error> {
+    let mut line = line.split(' ').collect::<String>();
+    //println!("{line}");
     Ok(1.)
+}
+
+fn read(line: &String, locales: &[String]) -> Result<OutputKind, std::io::Error> {
+    let line = line?.to_owned();
+
+    if line.starts_with('=') {
+        meth(&line)?;
+    }
+
+    //let exact = apps.iter().filter(|app| app.name == Some(line.to_owned()));
+    if line.is_empty() {
+        output.empty(&locales);
+    } else {
+        output.update(line.to_owned(), &mut matcher, &locales)?
+    }
 }
 
 fn main() -> Result<(), std::io::Error> {
@@ -151,7 +177,7 @@ fn main() -> Result<(), std::io::Error> {
         .iter()
         .map(|entry| App::from_entry(entry, &locales))
         .collect::<Vec<App>>();
-    let mut output = Output::new(apps, entries);
+    let mut output_items = Output::new(apps, entries);
 
     let mut matcher = Matcher::new(Config::DEFAULT);
 
@@ -161,18 +187,9 @@ fn main() -> Result<(), std::io::Error> {
 
     for line in stdin {
         //buffer = line?
-        let line = line?.to_owned();
 
-        if line.starts_with('=') {
-            meth(&line);
-        }
+        let out_kind = read(&line?, &locales);
 
-        //let exact = apps.iter().filter(|app| app.name == Some(line.to_owned()));
-        if line.is_empty() {
-            output.empty(&locales);
-        } else {
-            output.update(line.to_owned(), &mut matcher, &locales)?
-        }
         let out = serde_json::json!({"items":&output.apps});
         writeln!(&mut stdout, "{}", out)?;
         stdout.flush();
