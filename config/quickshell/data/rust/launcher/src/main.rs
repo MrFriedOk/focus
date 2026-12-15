@@ -15,14 +15,22 @@ struct App {
     haystack: String,
 }
 
-#[derive(Serialize)]
 struct Output {
     apps: Vec<App>,
+    entries: Vec<DesktopEntry>,
 }
 
 impl Output {
-    fn new(apps: Vec<App>) -> Self {
-        Self { apps }
+    fn new(apps: Vec<App>, entries: Vec<DesktopEntry>) -> Self {
+        Self { apps, entries }
+    }
+
+    fn output(&self, line: String, matcher: &mut Matcher) -> Result<String, std::io::Error> {
+        let out = weigh(&self.entries, line, matcher)?
+            .iter()
+            .map(|scored| App::from_scored(&scored))
+            .collect::<Vec<App>>();
+        Ok(to_string_pretty(&out)?)
     }
 }
 
@@ -61,18 +69,6 @@ fn weigh(
     Ok(pattern)
 }
 
-fn output(
-    entries: &Vec<DesktopEntry>,
-    line: String,
-    matcher: &mut Matcher,
-) -> Result<String, std::io::Error> {
-    let out = weigh(&entries, line, matcher)?
-        .iter()
-        .map(|scored| App::from_scored(&scored))
-        .collect::<Vec<App>>();
-    Ok(to_string_pretty(&out)?)
-}
-
 fn main() -> Result<(), std::io::Error> {
     let stdin = stdin().lock().lines();
     let mut stdout = stdout().lock();
@@ -85,7 +81,7 @@ fn main() -> Result<(), std::io::Error> {
         .iter()
         .map(|entry| App::from_entry(entry))
         .collect::<Vec<App>>();
-    let output = Output::new(apps);
+    let output = Output::new(apps, entries);
 
     let mut matcher = Matcher::new(Config::DEFAULT.match_paths());
 
@@ -95,7 +91,7 @@ fn main() -> Result<(), std::io::Error> {
         let out = {
             if line.is_empty() {
             } else {
-                output(&entries, line.to_owned(), &mut matcher)?
+                output.output(line.to_owned(), &mut matcher)?
             }
         };
         writeln!(&mut stdout, "{}", out)?;
