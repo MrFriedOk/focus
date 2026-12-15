@@ -1,4 +1,5 @@
 use clap::Parser;
+use directories::UserDirs;
 use std::env::current_dir;
 use std::io::Write;
 use std::path::{Path, PathBuf};
@@ -70,13 +71,21 @@ fn color(img: &String) -> Result<Color, image::ImageError> {
     Ok(Color::from_array(color))
 }
 
+fn kitty(theme: Theme) -> Result<(), directories::UserDirs::Error> {
+    let kitty_conf = UserDirs::new()?;
+
+    Ok(())
+}
+
 fn main() -> Result<(), image::ImageError> {
     //let path = "/home/fried/Wallpapers/hideri.png".to_owned();   i'm gonna leak my wallpaper
     let args = Args::parse();
     let color = color(&args.path)?;
-    let hex = color.to_hex();
+    //let hex = color.to_hex();
     let theme = ThemeBuilder::with_source(color.to_rgb()).build();
 
     json(theme).expect("serialize the theme");
+
+    kitty(theme);
     Ok(())
 }
