@@ -13,6 +13,7 @@ struct App {
     icon: Option<String>,
     exec: Option<String>,
     haystack: String,
+    name: String,
 }
 
 struct Output {
@@ -46,11 +47,12 @@ impl Output {
 }
 
 impl App {
-    fn from_entry(entry: &DesktopEntry) -> Self {
+    fn from_entry(entry: &DesktopEntry, locales: &[String]) -> Self {
         Self {
             icon: entry.icon().map(|icon| icon.to_string()),
             exec: entry.exec().map(|exec| exec.to_string()),
             haystack: entry.to_string(),
+            name: entry.name(locales),
         }
     }
 
@@ -59,6 +61,7 @@ impl App {
             icon: scored.0.icon.to_owned(),
             exec: scored.0.exec.to_owned(),
             haystack: scored.0.haystack.to_owned(),
+            name: scored.0.name.to_owned(),
         }
     }
 }
@@ -74,7 +77,7 @@ fn weigh(
     matcher: &mut Matcher,
 ) -> Result<Vec<(App, u32)>, std::io::Error> {
     let items = entries.iter().map(|entry| App::from_entry(entry));
-    let pattern = Pattern::parse(&buffer, CaseMatching::Ignore, Normalization::Smart)
+    let pattern = Pattern::parse(&buffer, CaseMatching::Smart, Normalization::Smart)
         .match_list(items, matcher);
 
     Ok(pattern)
