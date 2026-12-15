@@ -12,11 +12,8 @@ use crate::OutputKind::Items;
 
 enum OutputKind<'a> {
     Math(f32),
-    Items(&'a Output),
+    Items(&'a mut Output),
 }
-
-#[derive(Serialize)]
-struct Math {}
 
 #[derive(Serialize, Deserialize)]
 struct App {
@@ -52,7 +49,7 @@ impl Output {
     ) -> Result<(), std::io::Error> {
         let out = weigh(&self.entries, line, matcher, locales)?
             .iter()
-            .map(|scored| App::from_scored(scored))
+            .map(|(app, _)|)
             //.take(10)
             .collect::<Vec<App>>();
         self.clean();
@@ -105,16 +102,6 @@ impl App {
         }
     }
 
-    fn from_scored(scored: &(Self, u32)) -> Self {
-        Self {
-            icon: scored.0.icon.to_owned(),
-            exec: scored.0.exec.to_owned(),
-            haystack: scored.0.haystack.to_owned(),
-            name: scored.0.name.to_owned(),
-            id: scored.0.id.to_string(),
-        }
-    }
-
     fn clean(&mut self) {
         if self.haystack.is_none() {
             return;
@@ -127,9 +114,9 @@ impl App {
 impl AsRef<str> for App {
     fn as_ref(&self) -> &str {
         if let Some(string) = &self.haystack {
-            return &*string;
+            string
         } else {
-            return "";
+            ""
         }
     }
 }
