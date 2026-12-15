@@ -50,7 +50,11 @@ fn weigh(
     Ok(pattern)
 }
 
-fn output(entries: &Vec<DesktopEntry>, line: String) -> Result<String, serde_json::Error> {
+fn output(
+    entries: &Vec<DesktopEntry>,
+    line: String,
+    matcher: &mut Matcher,
+) -> Result<String, serde_json::Error> {
     let out = weigh(&entries, line, &mut matcher)?
         .iter()
         .map(|scored| App::from_scored(&scored))
@@ -73,9 +77,9 @@ fn main() -> Result<(), std::io::Error> {
         let line = line?.to_owned();
         let out = {
             if line.is_empty() {
-                output(&entries, line.to_owned())?
+                output(&entries, line.to_owned(), &mut matcher)?
             } else {
-                output(&entries, line.to_owned())?
+                output(&entries, line.to_owned(), &mut matcher)?
             }
         };
         writeln!(&mut stdout, "{}", out)?;
