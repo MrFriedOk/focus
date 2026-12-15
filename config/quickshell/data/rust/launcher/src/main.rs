@@ -37,6 +37,7 @@ impl Output {
             .map(|scored| App::from_scored(scored))
             .take(10)
             .collect::<Vec<App>>();
+        self.clean();
         self.apps = out;
         Ok(())
     }
@@ -47,17 +48,18 @@ impl Output {
             .iter()
             .map(|entry| App::from_entry(entry, locales))
             .collect::<Vec<App>>();
+        self.clean();
         self.apps = out;
     }
 
     fn clean(&mut self) {
-        if self.apps.is_empty()
-            && self
-                .apps
-                .iter()
-                .map(|app| app.haystack.is_empty())
-                .collect::<bool>()
-        {}
+        if self.apps.is_empty() && self.apps.iter().any(|app| app.haystack.is_empty()) {
+            return;
+        }
+
+        self.apps
+            .iter_mut()
+            .for_each(|app| app.haystack = String::new());
     }
 }
 
