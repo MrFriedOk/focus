@@ -13,8 +13,11 @@ Item {
     width: 400
 
     Process {
+        //return console.log(data);
+
         id: launcherScript
 
+        //Component.onCompleted: console.log("hi")
         running: D.Launcher.active
         workingDirectory: Quickshell.shellPath("data/rust/launcher")
         command: ["./launcher"]
@@ -28,7 +31,7 @@ Item {
 
         stdout: SplitParser {
             onRead: (data) => {
-                return console.log(data);
+                D.Desktop.entries = JSON.parse(data);
             }
         }
 
