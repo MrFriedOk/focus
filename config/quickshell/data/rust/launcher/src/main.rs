@@ -1,4 +1,4 @@
-use std::io::{BufRead, stdin};
+use std::io::{BufRead, Write as _, stdin, stdout};
 
 struct App {
     entry: DesktopEntry,
@@ -31,12 +31,13 @@ fn weigh(
 
     Ok(pattern
         .iter()
-        .map(|app| app.0.entry)
+        .map(|app| app.0.entry.to_owned())
         .collect::<Vec<DesktopEntry>>())
 }
 
 fn main() -> Result<(), std::io::Error> {
-    let mut stdin = stdin().lock().lines();
+    let stdin = stdin().lock().lines();
+    let mut stdout = stdout().lock();
     //let mut buffer = String::new();
 
     let locales = get_languages_from_env();
@@ -47,7 +48,7 @@ fn main() -> Result<(), std::io::Error> {
     for line in stdin {
         //buffer = line?
         let out = weigh(&entries, line?, &mut matcher)?;
-        println!("{:?}", out);
+        writeln!(&mut stdout, "{}", out);
     }
 
     Ok(())
