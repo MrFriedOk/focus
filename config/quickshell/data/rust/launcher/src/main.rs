@@ -23,6 +23,14 @@ impl App {
             haystack: Some(entry.to_string()),
         }
     }
+
+    fn from_scored(scored: &(Self, u32)) -> Self {
+        Self {
+            icon: scored.0.icon.to_owned(),
+            exec: scored.0.exec.to_owned(),
+            haystack: None,
+        }
+    }
 }
 
 impl AsRef<str> for App {
@@ -55,8 +63,8 @@ fn main() -> Result<(), std::io::Error> {
     for line in stdin {
         //buffer = line?
         let out = weigh(&entries, line?, &mut matcher)?
-            .iter_mut()
-            .map(|scored| scored.0)
+            .iter()
+            .map(|scored| App::from_scored(&scored))
             .collect::<Vec<App>>();
         let out_pretty = to_string_pretty(&out)?;
         writeln!(&mut stdout, "{}", out_pretty)?;
