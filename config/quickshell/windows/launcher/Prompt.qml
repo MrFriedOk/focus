@@ -12,6 +12,14 @@ Item {
 
     width: 400
 
+    Process {
+        id: launcherScript
+
+        workingDirectory: Quickshell.shellPath("data/rust/launcher/target/release/")
+        command: ["./launcher"]
+        stdinEnabled: true
+    }
+
     Rectangle {
         radius: D.General.radius
         color: D.Theme.surface
