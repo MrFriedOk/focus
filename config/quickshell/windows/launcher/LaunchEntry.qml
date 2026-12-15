@@ -20,8 +20,18 @@ Item {
 
         PropertyAnimation {
             target: root
-            property: "scale"
+            property: "x"
+            easing.type: Easing.InOutQuad
             duration: D.General.anim.dur
+            from: -2
+            to: 0
+        }
+
+        PropertyAnimation {
+            target: root
+            property: "opacity"
+            easing.type: Easing.InOutQuad
+            duration: D.General.anim.durLong
             from: 0
             to: 1
         }
