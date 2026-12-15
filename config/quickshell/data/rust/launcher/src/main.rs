@@ -10,13 +10,17 @@ use serde::Serialize;
 struct App {
     //entry: DesktopEntry,
     icon: Option<String>,
-    exec: String,
+    exec: Option<String>,
     haystack: String,
 }
 
 impl App {
     fn from_entry(entry: &DesktopEntry) -> Self {
-        Self { icon: entry.icon() }
+        Self {
+            icon: entry.icon(),
+            exec: entry.exec(),
+            haystack: entry.to_string(),
+        }
     }
 }
 
@@ -29,18 +33,12 @@ fn weigh(
     entries: &Vec<DesktopEntry>,
     buffer: String,
     matcher: &mut Matcher,
-) -> Result<Vec<DesktopEntry>, std::io::Error> {
-    let items = entries.iter().map(|entry| App {
-        entry: entry.to_owned(),
-        haystack: entry.to_string(),
-    });
+) -> Result<Vec<(App, u32)>, std::io::Error> {
+    let items = entries.iter().map(|entry| App::from_entry(entry));
     let pattern = Pattern::parse(&buffer, CaseMatching::Ignore, Normalization::Smart)
         .match_list(items, matcher);
 
-    Ok(pattern
-        .iter()
-        .map(|app| app.0.entry.to_owned())
-        .collect::<Vec<DesktopEntry>>())
+    Ok(pattern.iter().map(|scored| scored.0).collect::<Vec<App>>())
 }
 
 fn main() -> Result<(), std::io::Error> {
