@@ -69,10 +69,15 @@ fn main() -> Result<(), std::io::Error> {
     let mut matcher = Matcher::new(Config::DEFAULT.match_paths());
 
     for line in stdin {
-        if line?.is_empty() {}
         //buffer = line?
-
-        let out = output(&entries, &line?)?;
+        let line = line?.to_owned();
+        let out = {
+            if line.is_empty() {
+                output(&entries, line.to_owned())?
+            } else {
+                output(&entries, line.to_owned())?
+            }
+        };
         writeln!(&mut stdout, "{}", out)?;
     }
 
