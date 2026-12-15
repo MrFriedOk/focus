@@ -152,19 +152,26 @@ fn meth(line: &String) -> Result<f32, std::io::Error> {
     Ok(1.)
 }
 
-fn read(line: &String, locales: &[String]) -> Result<OutputKind, std::io::Error> {
+fn read(
+    line: &String,
+    locales: &[String],
+    mut output_items: Output,
+    mut matcher: &mut Matcher,
+) -> Result<OutputKind, std::io::Error> {
     let line = line.to_owned();
 
     if line.starts_with('=') {
-        meth(&line)?;
+        let product = meth(&line)?;
+        return Ok(OutputKind::Math(product));
     }
 
     //let exact = apps.iter().filter(|app| app.name == Some(line.to_owned()));
     if line.is_empty() {
-        output.empty(&locales);
+        output_items.empty(&locales);
     } else {
-        output.update(line.to_owned(), &mut matcher, &locales)?
+        output_items.update(line.to_owned(), &mut matcher, &locales)?
     }
+    Ok(OutputKind::Items(output_items))
 }
 
 fn main() -> Result<(), std::io::Error> {
@@ -194,7 +201,7 @@ fn main() -> Result<(), std::io::Error> {
     for line in stdin {
         //buffer = line?
 
-        let out_kind = read(&line?, &locales)?;
+        let out_kind = read(&line?, &locales, output_items, &mut matcher)?;
 
         let out = {
             match out_kind {
