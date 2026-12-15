@@ -1,5 +1,6 @@
 use std::io::{BufRead, Write as _, stdin, stdout};
 
+use evalexpr::eval;
 use freedesktop_desktop_entry::{DesktopEntry, desktop_entries, get_languages_from_env};
 use nucleo_matcher::{
     Config, Matcher,
@@ -11,7 +12,7 @@ use serde_json::to_string;
 use crate::OutputKind::Items;
 
 enum OutputKind<'a> {
-    Math(f32),
+    Math(f64),
     Items(&'a mut Output),
 }
 
@@ -133,10 +134,10 @@ fn weigh(
     Ok(pattern)
 }
 
-fn meth(line: &String) -> Result<f32, std::io::Error> {
-    let mut line = line.strip_prefix("=");
-    println!("{line:?}");
-    Ok(1.)
+fn meth(line: &str) -> Result<f64, evalexpr::EvalexprError> {
+    let line = line.strip_prefix("=").expect("line should have =");
+    let eval = eval(line)?;
+    Ok(eval.as_number()?)
 }
 
 fn read<'a>(
@@ -148,7 +149,7 @@ fn read<'a>(
     let line = line.to_owned();
 
     if line.starts_with('=') {
-        let product = meth(&line)?;
+        let product = meth(&line).expect("do math");
         return Ok(OutputKind::Math(product));
     }
 
