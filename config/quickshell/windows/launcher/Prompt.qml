@@ -16,9 +16,15 @@ Item {
         id: launcherScript
 
         running: D.Launcher.active
-        workingDirectory: Quickshell.shellPath("data/rust/launcher/target/release/")
+        workingDirectory: Quickshell.shellPath("data/rust/launcher")
         command: ["./launcher"]
         stdinEnabled: true
+
+        stderr: SplitParser {
+            onRead: (data) => {
+                return console.log(data);
+            }
+        }
 
         stdout: SplitParser {
             onRead: (data) => {
