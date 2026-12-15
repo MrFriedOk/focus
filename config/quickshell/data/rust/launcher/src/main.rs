@@ -70,13 +70,20 @@ impl Output {
 
 impl App {
     fn from_entry(entry: &DesktopEntry, locales: &[String]) -> Self {
+        let mut haystack = Some(String::new());
         let icon = entry.icon().map(|icon| icon.to_string());
-        let Some (comment) = entry.comment(&locales).map(|cow| cow.to_string()) else {return}
+        let name = entry.name(locales).map(|cow| cow.to_string());
+        if let Some(comment) = entry.comment(&locales).map(|cow| cow.to_string()) {
+            haystack.map(|mut string| string.push_str(&comment));
+        }
+        if let Some(name) = &name {
+            haystack.map(|mut string| string.push_str(name));
+        }
         Self {
             icon,
             exec: entry.exec().map(|exec| exec.to_string()),
-            haystack: None,//format!("{}{}",), //entry.to_string(),
-            name: entry.name(locales).map(|cow| cow.to_string()),
+            haystack, //format!("{}{}",), //entry.to_string(),
+            name,
             id: entry.appid.to_string(),
         }
     }
@@ -96,17 +103,16 @@ impl App {
             return;
         }
 
-        self.haystack = None,//String::new();
+        self.haystack = None //String::new();
     }
 }
 
 impl AsRef<str> for App {
     fn as_ref(&self) -> &str {
         if let Some(string) = &self.haystack {
-            return &*string
-        }
-        else {
-            return ""
+            return &*string;
+        } else {
+            return "";
         }
     }
 }
