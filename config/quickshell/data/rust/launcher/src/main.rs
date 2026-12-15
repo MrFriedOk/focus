@@ -49,6 +49,16 @@ impl Output {
             .collect::<Vec<App>>();
         self.apps = out;
     }
+
+    fn clean(&mut self) {
+        if self.apps.is_empty()
+            && self
+                .apps
+                .iter()
+                .map(|app| app.haystack.is_empty())
+                .collect::<bool>()
+        {}
+    }
 }
 
 impl App {
@@ -70,6 +80,14 @@ impl App {
             name: scored.0.name.to_owned(),
             id: scored.0.id.to_string(),
         }
+    }
+
+    fn clean(&mut self) {
+        if self.haystack.is_empty() {
+            return;
+        }
+
+        self.haystack = String::new();
     }
 }
 
