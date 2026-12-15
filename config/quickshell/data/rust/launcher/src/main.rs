@@ -57,9 +57,7 @@ impl Output {
             return;
         }
 
-        self.apps
-            .iter_mut()
-            .for_each(|app| app.haystack = String::new());
+        self.apps.iter_mut().for_each(|app| app.clean());
     }
 }
 
@@ -126,6 +124,10 @@ fn main() -> Result<(), std::io::Error> {
     let mut output = Output::new(apps, entries);
 
     let mut matcher = Matcher::new(Config::DEFAULT.match_paths());
+
+    output.empty(&locales);
+
+    writeln!(&mut stdout, "{}", serde_json::json!({"items":&output.apps}))?;
 
     for line in stdin {
         //buffer = line?
