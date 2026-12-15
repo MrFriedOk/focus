@@ -8,9 +8,11 @@ use nucleo_matcher::{
 use serde::{Deserialize, Serialize};
 use serde_json::to_string;
 
+use crate::OutputKind::Items;
+
 enum OutputKind {
     Math(f32),
-    Items(Vec<App>),
+    Items(Output),
 }
 
 #[derive(Serialize)]
@@ -151,7 +153,7 @@ fn meth(line: &String) -> Result<f32, std::io::Error> {
 }
 
 fn read(line: &String, locales: &[String]) -> Result<OutputKind, std::io::Error> {
-    let line = line?.to_owned();
+    let line = line.to_owned();
 
     if line.starts_with('=') {
         meth(&line)?;
@@ -181,16 +183,25 @@ fn main() -> Result<(), std::io::Error> {
 
     let mut matcher = Matcher::new(Config::DEFAULT);
 
-    output.empty(&locales);
+    output_items.empty(&locales);
 
-    writeln!(&mut stdout, "{}", serde_json::json!({"items":&output.apps}))?;
+    writeln!(
+        &mut stdout,
+        "{}",
+        serde_json::json!({"items":&output_items.apps})
+    )?;
 
     for line in stdin {
         //buffer = line?
 
-        let out_kind = read(&line?, &locales);
+        let out_kind = read(&line?, &locales)?;
 
-        let out = serde_json::json!({"items":&output.apps});
+        let out = {
+            match out_kind {
+                OutputKind::Items(items) => serde_json::json!({"items":&items.apps}),
+                OutputKind::Math(product) => serde_json::json!({"meth":&product}),
+            }
+        };
         writeln!(&mut stdout, "{}", out)?;
         stdout.flush();
     }
