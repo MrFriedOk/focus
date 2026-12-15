@@ -3,14 +3,36 @@ import QtQuick
 import qs.data as D
 import qs.common as C
 
-Rectangle {
+Item {
+    //color: D.Theme.surfaceContainerLow
+    //radius: D.General.radius
+
     id: root
 
     required property var modelData
 
     height: 50
-    radius: D.General.radius
-    color: D.Theme.surfaceContainerLow
+
+    Row {
+        spacing: 5
+
+        Image {
+            source: Quickshell.iconPath(root.modelData.icon, true)
+        }
+
+        C.Text {
+            //horizontalAlignment: Text.AlignRight
+
+            text: root.modelData.name
+            verticalAlignment: Text.AlignVCenter
+
+            anchors {
+                fill: parent
+            }
+
+        }
+
+    }
 
     Behavior on visible {
         NumberAnimation {
