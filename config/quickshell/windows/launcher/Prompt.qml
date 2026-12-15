@@ -88,13 +88,18 @@ Item {
     }
 
     ListView {
+        id: litView
+
+        property int globalIndex: 0
+
+        Keys.onDownPressed: listView.globalIndex += 1
         clip: true
-        spacing: 3
+        spacing: 5
         model: D.Desktop.entries
 
         anchors {
             fill: parent
-            margins: 10
+            margins: 20
             topMargin: 90
         }
 

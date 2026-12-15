@@ -13,14 +13,13 @@ struct App {
     exec: Option<String>,
     haystack: String,
     name: Option<String>,
+    id: String,
 }
 
 struct Output {
     apps: Vec<App>,
     entries: Vec<DesktopEntry>,
 }
-
-struct Display {}
 
 impl Output {
     fn new(apps: Vec<App>, entries: Vec<DesktopEntry>) -> Self {
@@ -59,6 +58,7 @@ impl App {
             exec: entry.exec().map(|exec| exec.to_string()),
             haystack: entry.to_string(),
             name: entry.name(locales).map(|cow| cow.to_string()),
+            id: entry.appid.to_string(),
         }
     }
 
@@ -68,6 +68,7 @@ impl App {
             exec: scored.0.exec.to_owned(),
             haystack: scored.0.haystack.to_owned(),
             name: scored.0.name.to_owned(),
+            id: scored.0.id.to_string(),
         }
     }
 }

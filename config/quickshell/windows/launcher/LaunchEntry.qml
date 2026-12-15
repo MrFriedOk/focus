@@ -11,6 +11,7 @@ Item {
     id: root
 
     required property var modelData
+    required property var index
 
     height: 50
     Component.onCompleted: animation.start()
@@ -31,7 +32,7 @@ Item {
             target: root
             property: "opacity"
             easing.type: Easing.InOutQuad
-            duration: D.General.anim.durLong
+            duration: D.General.anim.durLong + 10
             from: 0
             to: 1
         }
