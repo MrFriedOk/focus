@@ -57,7 +57,7 @@ fn main() -> Result<(), std::io::Error> {
         let out = weigh(&entries, line?, &mut matcher)?
             .iter_mut()
             .map(|scored| scored.0)
-            .map(|app| app.haystack = None);
+            .collect::<Vec<App>>();
         let out_pretty = to_string_pretty(&out)?;
         writeln!(&mut stdout, "{}", out_pretty)?;
     }
