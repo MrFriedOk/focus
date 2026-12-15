@@ -15,9 +15,17 @@ Item {
     Process {
         id: launcherScript
 
+        running: D.Launcher.active
         workingDirectory: Quickshell.shellPath("data/rust/launcher/target/release/")
         command: ["./launcher"]
         stdinEnabled: true
+
+        stdout: SplitParser {
+            onRead: (data) => {
+                return console.log(data);
+            }
+        }
+
     }
 
     Rectangle {
@@ -41,6 +49,8 @@ Item {
             }
 
             C.TextInput {
+                onTextChanged: launcherScript.write(text)
+
                 anchors {
                     leftMargin: 15
                     rightMargin: leftMargin
