@@ -155,7 +155,7 @@ fn meth(line: &String) -> Result<f32, std::io::Error> {
 fn read(
     line: &String,
     locales: &[String],
-    mut output_items: Output,
+    mut output_items: &mut Output,
     mut matcher: &mut Matcher,
 ) -> Result<OutputKind, std::io::Error> {
     let line = line.to_owned();
@@ -201,7 +201,7 @@ fn main() -> Result<(), std::io::Error> {
     for line in stdin {
         //buffer = line?
 
-        let out_kind = read(&line?, &locales, output_items, &mut matcher)?;
+        let out_kind = read(&line?, &locales, &mut output_items, &mut matcher)?;
 
         let out = {
             match out_kind {
