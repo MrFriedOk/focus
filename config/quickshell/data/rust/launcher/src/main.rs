@@ -1,8 +1,23 @@
 use std::io::{BufRead, Write as _, stdin, stdout};
 
+use freedesktop_desktop_entry::{DesktopEntry, desktop_entries, get_languages_from_env};
+use nucleo_matcher::{
+    Config, Matcher,
+    pattern::{CaseMatching, Normalization, Pattern},
+};
+use serde::Serialize;
+#[derive(Serialize)]
 struct App {
-    entry: DesktopEntry,
+    //entry: DesktopEntry,
+    icon: Option<String>,
+    exec: String,
     haystack: String,
+}
+
+impl App {
+    fn from_entry(entry: &DesktopEntry) -> Self {
+        Self { icon: entry.icon() }
+    }
 }
 
 impl AsRef<str> for App {
@@ -10,13 +25,6 @@ impl AsRef<str> for App {
         &self.haystack
     }
 }
-
-use freedesktop_desktop_entry::{DesktopEntry, desktop_entries, get_languages_from_env};
-use nucleo_matcher::{
-    Config, Matcher,
-    pattern::{CaseMatching, Normalization, Pattern},
-};
-
 fn weigh(
     entries: &Vec<DesktopEntry>,
     buffer: String,
