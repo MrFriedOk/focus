@@ -15,6 +15,17 @@ struct App {
     haystack: String,
 }
 
+#[derive(Serialize)]
+struct Output {
+    apps: Vec<App>,
+}
+
+impl Output {
+    fn new(apps: Vec<App>) -> Self {
+        Self { apps }
+    }
+}
+
 impl App {
     fn from_entry(entry: &DesktopEntry) -> Self {
         Self {
@@ -70,6 +81,12 @@ fn main() -> Result<(), std::io::Error> {
     let locales = get_languages_from_env();
     let mut entries = desktop_entries(&locales);
 
+    let apps = entries
+        .iter()
+        .map(|entry| App::from_entry(entry))
+        .collect::<Vec<App>>();
+    let output = Output::new(apps);
+
     let mut matcher = Matcher::new(Config::DEFAULT.match_paths());
 
     for line in stdin {
@@ -77,7 +94,6 @@ fn main() -> Result<(), std::io::Error> {
         let line = line?.to_owned();
         let out = {
             if line.is_empty() {
-                output(&entries, line.to_owned(), &mut matcher)?
             } else {
                 output(&entries, line.to_owned(), &mut matcher)?
             }
