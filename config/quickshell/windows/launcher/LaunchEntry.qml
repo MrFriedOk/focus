@@ -2,6 +2,7 @@ import Quickshell
 import QtQuick
 import qs.data as D
 import qs.common as C
+import Quickshell.Widgets
 
 Item {
     //color: D.Theme.surfaceContainerLow
@@ -16,8 +17,9 @@ Item {
     Row {
         spacing: 5
 
-        Image {
-            source: Quickshell.iconPath(root.modelData.icon, true)
+        IconImage {
+            implicitSize: 32
+            source: root.modelData.icon.startsWith("/") ? "file://" + root.modelData.icon : Quickshell.iconPath(root.modelData.icon, true)
         }
 
         C.Text {
