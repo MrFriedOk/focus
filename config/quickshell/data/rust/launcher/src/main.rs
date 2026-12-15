@@ -12,7 +12,7 @@ struct App {
     //entry: DesktopEntry,
     icon: Option<String>,
     exec: Option<String>,
-    haystack: String,
+    haystack: Option<String>,
 }
 
 impl App {
@@ -20,7 +20,7 @@ impl App {
         Self {
             icon: entry.icon().map(|icon| icon.to_string()),
             exec: entry.exec().map(|exec| exec.to_string()),
-            haystack: entry.to_string(),
+            haystack: Some(entry.to_string()),
         }
     }
 }
@@ -54,7 +54,10 @@ fn main() -> Result<(), std::io::Error> {
 
     for line in stdin {
         //buffer = line?
-        let out = weigh(&entries, line?, &mut matcher)?;
+        let out = weigh(&entries, line?, &mut matcher)?
+            .iter_mut()
+            .map(|scored| scored.0)
+            .map(|app| app.haystack = None);
         let out_pretty = to_string_pretty(&out)?;
         writeln!(&mut stdout, "{}", out_pretty)?;
     }
