@@ -10,9 +10,11 @@ TextInput {
     verticalAlignment: TextInput.AlignVCenter
     color: D.Theme.surfaceOn
     onTextChanged: {
-        buffer.running = false;
+        animation.running = false;
+        buffer.start();
         delegate.opacity = 1;
     }
+    Component.onCompleted: animation.running = true
 
     font {
         family: D.General.font.family
@@ -23,6 +25,7 @@ TextInput {
     Timer {
         id: buffer
 
+        //running: true
         interval: 250
         onTriggered: animation.running = true
     }
@@ -31,11 +34,12 @@ TextInput {
         id: delegate
 
         width: 2
+        radius: width
 
         SequentialAnimation {
             id: animation
 
-            //running: root.focus && delegate.visible
+            running: root.focus && delegate.visible
             loops: Animation.Infinite
 
             PropertyAnimation {
