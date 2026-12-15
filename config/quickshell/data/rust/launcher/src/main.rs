@@ -17,8 +17,8 @@ struct App {
 impl App {
     fn from_entry(entry: &DesktopEntry) -> Self {
         Self {
-            icon: entry.icon(),
-            exec: entry.exec(),
+            icon: entry.icon().map(|icon| icon.to_string()),
+            exec: entry.exec().map(|exec| exec.to_string()),
             haystack: entry.to_string(),
         }
     }
@@ -38,7 +38,7 @@ fn weigh(
     let pattern = Pattern::parse(&buffer, CaseMatching::Ignore, Normalization::Smart)
         .match_list(items, matcher);
 
-    Ok(pattern.iter().map(|scored| scored.0).collect::<Vec<App>>())
+    Ok(pattern)
 }
 
 fn main() -> Result<(), std::io::Error> {
