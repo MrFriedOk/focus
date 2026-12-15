@@ -14,6 +14,7 @@ struct App {
     exec: Option<String>,
     haystack: String,
     name: Option<String>,
+    matched_chars: Option<Vec<char>>,
 }
 
 struct Output {
@@ -58,6 +59,7 @@ impl App {
             exec: entry.exec().map(|exec| exec.to_string()),
             haystack: entry.to_string(),
             name: entry.name(locales).map(|cow| cow.to_string()),
+            matched_chars: None,
         }
     }
 
@@ -67,6 +69,7 @@ impl App {
             exec: scored.0.exec.to_owned(),
             haystack: scored.0.haystack.to_owned(),
             name: scored.0.name.to_owned(),
+            matched_chars: scored.0.matched_chars.to_owned(),
         }
     }
 }
@@ -107,8 +110,9 @@ fn main() -> Result<(), std::io::Error> {
 
     for line in stdin {
         //buffer = line?
-        let exact = apps.iter().filter(|app| app.name == Some(line?));
         let line = line?.to_owned();
+
+        let exact = &apps.iter().filter(|app| app.name == Some(line.to_owned()));
         if line.is_empty() {
             output.empty(&locales);
         } else {
