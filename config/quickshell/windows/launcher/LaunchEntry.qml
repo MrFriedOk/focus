@@ -13,6 +13,19 @@ Item {
     required property var modelData
 
     height: 50
+    Component.onCompleted: animation.start()
+
+    SequentialAnimation {
+        id: animation
+
+        NumberAnimation {
+            target: root.scale
+            duration: D.General.anim.dur
+            from: 0
+            to: 1
+        }
+
+    }
 
     Row {
         spacing: 5
@@ -33,16 +46,6 @@ Item {
                 bottom: parent.bottom
             }
 
-        }
-
-    }
-
-    Behavior on visible {
-        NumberAnimation {
-            target: root.scale
-            from: 0
-            to: 1
-            duration: D.General.anim.dur
         }
 
     }
