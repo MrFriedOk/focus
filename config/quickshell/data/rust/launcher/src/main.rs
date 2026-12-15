@@ -98,13 +98,12 @@ fn main() -> Result<(), std::io::Error> {
     for line in stdin {
         //buffer = line?
         let line = line?.to_owned();
-        let out: &Output = {
-            if line.is_empty() {
-                &output.empty();
-            } else {
-                &output.update(line.to_owned(), &mut matcher)?
-            }
-        };
+        if line.is_empty() {
+            output.empty();
+        } else {
+            output.update(line.to_owned(), &mut matcher)?
+        }
+        let out = to_string_pretty(&output.apps)?;
         writeln!(&mut stdout, "{}", out)?;
     }
 
