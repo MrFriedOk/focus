@@ -28,8 +28,8 @@ impl Output {
     fn update(&mut self, line: String, matcher: &mut Matcher) -> Result<(), std::io::Error> {
         let out = weigh(&self.entries, line, matcher)?
             .iter()
-            .filter(|scored| scored.1 > 100)
             .map(|scored| App::from_scored(&scored))
+            .take(10)
             .collect::<Vec<App>>();
         self.apps = out;
         Ok(())
