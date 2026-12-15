@@ -135,6 +135,10 @@ fn weigh(
     Ok(pattern)
 }
 
+fn meth(line: &String) -> Result<f32, Box<std::error::Error>> {
+    Ok(1.)
+}
+
 fn main() -> Result<(), std::io::Error> {
     let stdin = stdin().lock().lines();
     let mut stdout = stdout().lock();
@@ -159,6 +163,10 @@ fn main() -> Result<(), std::io::Error> {
         //buffer = line?
         let line = line?.to_owned();
 
+        if line.starts_with('=') {
+            meth(&line);
+        }
+
         //let exact = apps.iter().filter(|app| app.name == Some(line.to_owned()));
         if line.is_empty() {
             output.empty(&locales);
@@ -167,6 +175,7 @@ fn main() -> Result<(), std::io::Error> {
         }
         let out = serde_json::json!({"items":&output.apps});
         writeln!(&mut stdout, "{}", out)?;
+        stdout.flush();
     }
 
     Ok(())

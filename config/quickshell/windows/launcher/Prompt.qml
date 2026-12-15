@@ -91,9 +91,10 @@ Item {
                 }
 
                 anchors {
-                    leftMargin: 15
-                    rightMargin: leftMargin
+                    //leftMargin: 15
+                    //rightMargin: leftMargin
                     fill: parent
+                    margins: 15
                 }
 
             }
