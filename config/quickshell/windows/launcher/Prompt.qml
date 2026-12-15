@@ -99,11 +99,6 @@ Item {
         }
 
         delegate: LaunchEntry {
-            anchors {
-                left: parent.left
-                right: parent.right
-            }
-
         }
 
     }

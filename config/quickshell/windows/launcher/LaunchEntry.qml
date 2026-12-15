@@ -19,7 +19,7 @@ Item {
 
         IconImage {
             implicitSize: 32
-            source: root.modelData.icon.startsWith("/") ? "file://" + root.modelData.icon : Quickshell.iconPath(root.modelData.icon, true)
+            source: Quickshell.iconPath(root.modelData.icon, true) //root.modelData.icon.startsWith("/") ? "file://" + root.modelData.icon : Quickshell.iconPath(root.modelData.icon, true)
         }
 
         C.Text {
@@ -29,7 +29,8 @@ Item {
             verticalAlignment: Text.AlignVCenter
 
             anchors {
-                fill: parent
+                top: parent.top
+                bottom: parent.bottom
             }
 
         }
