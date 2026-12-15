@@ -12,7 +12,7 @@ struct App {
     //entry: DesktopEntry,
     icon: Option<String>,
     exec: Option<String>,
-    haystack: String,
+    haystack: Option<String>,
     name: Option<String>,
     id: String,
 }
@@ -60,7 +60,7 @@ impl Output {
     }
 
     fn clean(&mut self) {
-        if self.apps.is_empty() && self.apps.iter().any(|app| app.haystack.is_empty()) {
+        if self.apps.is_empty() && self.apps.iter().any(|app| app.haystack.is_none()) {
             return;
         }
 
@@ -75,7 +75,7 @@ impl App {
         Self {
             icon,
             exec: entry.exec().map(|exec| exec.to_string()),
-            haystack: format!("{}{}",), //entry.to_string(),
+            haystack: None,//format!("{}{}",), //entry.to_string(),
             name: entry.name(locales).map(|cow| cow.to_string()),
             id: entry.appid.to_string(),
         }
@@ -92,17 +92,22 @@ impl App {
     }
 
     fn clean(&mut self) {
-        if self.haystack.is_empty() {
+        if self.haystack.is_none() {
             return;
         }
 
-        self.haystack = String::new();
+        self.haystack = None,//String::new();
     }
 }
 
 impl AsRef<str> for App {
     fn as_ref(&self) -> &str {
-        &self.haystack
+        if let Some(string) = &self.haystack {
+            return &*string
+        }
+        else {
+            return ""
+        }
     }
 }
 fn weigh(

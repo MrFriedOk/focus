@@ -71,11 +71,13 @@ fn color(img: &String) -> Result<Color, image::ImageError> {
     Ok(Color::from_array(color))
 }
 
-fn kitty(theme: &Theme) -> Result<(), JoinPathsError> {
+fn kitty(theme: &Theme) -> Result<(), ()> {
     let kitty_conf = BaseDirs::new()
-        .ok_or(JoinPathsError)?
+        .ok_or(())?
         .config_dir()
         .join("kitty/themes/palette.conf");
+
+    println!("{:?}", kitty_conf);
 
     Ok(())
 }
@@ -89,7 +91,7 @@ fn main() -> Result<(), image::ImageError> {
 
     kitty(&theme).expect("kitty config");
 
-    json(theme).expect("serialize the theme");
+    //json(theme).expect("serialize the theme");
 
     Ok(())
 }
