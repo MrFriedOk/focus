@@ -1,13 +1,18 @@
 use std::io::{BufRead, stdin};
 
 use freedesktop_desktop_entry::{DesktopEntry, desktop_entries, get_languages_from_env};
-use nucleo_matcher::{Config, Matcher};
+use nucleo_matcher::{
+    Config, Matcher,
+    pattern::{CaseMatching, Normalization, Pattern},
+};
 
 fn weigh(
     entries: &Vec<DesktopEntry>,
     buffer: String,
     matcher: &mut Matcher,
 ) -> Result<Vec<DesktopEntry>, std::io::Error> {
+    let pattern = Pattern::parse(&buffer, CaseMatching::Ignore, Normalization::Smart)
+        .match_list(entries, matcher);
     Ok(Vec::new())
 }
 
@@ -22,7 +27,8 @@ fn main() -> Result<(), std::io::Error> {
 
     for line in stdin {
         //buffer = line?
-        weigh(&entries, line?, &mut matcher)?;
+        let out = weigh(&entries, line?, &mut matcher)?;
+        println!("{:?}", out);
     }
 
     Ok(())
