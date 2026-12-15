@@ -19,7 +19,7 @@ Item {
 
         //Component.onCompleted: console.log("hi")
         running: D.Launcher.active
-        workingDirectory: Quickshell.shellPath("data/rust/launcher")
+        workingDirectory: Quickshell.shellPath("data/rust/launcher/target/release")
         command: ["./launcher"]
         stdinEnabled: true
 
@@ -58,7 +58,17 @@ Item {
             }
 
             C.TextInput {
+                id: input
+
                 onTextChanged: launcherScript.write(text)
+
+                Connections {
+                    function onActiveChanged() {
+                        input.text = "";
+                    }
+
+                    target: D.Launcher
+                }
 
                 anchors {
                     leftMargin: 15

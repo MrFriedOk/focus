@@ -6,7 +6,6 @@ use nucleo_matcher::{
     pattern::{CaseMatching, Normalization, Pattern},
 };
 use serde::Serialize;
-use serde_json::to_string_pretty;
 #[derive(Serialize)]
 struct App {
     //entry: DesktopEntry,
@@ -115,7 +114,7 @@ fn main() -> Result<(), std::io::Error> {
         } else {
             output.update(line.to_owned(), &mut matcher, &locales)?
         }
-        let out = to_string_pretty(&output.apps)?;
+        let out = serde_json::to_string(&output.apps)?;
         writeln!(&mut stdout, "{}", out)?;
     }
 
