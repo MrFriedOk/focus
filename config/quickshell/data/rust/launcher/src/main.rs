@@ -12,7 +12,7 @@ struct App {
     //entry: DesktopEntry,
     icon: Option<String>,
     exec: Option<String>,
-    haystack: Option<String>,
+    haystack: String,
 }
 
 impl App {
@@ -20,7 +20,7 @@ impl App {
         Self {
             icon: entry.icon().map(|icon| icon.to_string()),
             exec: entry.exec().map(|exec| exec.to_string()),
-            haystack: Some(entry.to_string()),
+            haystack: entry.to_string(),
         }
     }
 
@@ -28,7 +28,7 @@ impl App {
         Self {
             icon: scored.0.icon.to_owned(),
             exec: scored.0.exec.to_owned(),
-            haystack: None,
+            haystack: scored.0.haystack.to_owned(),
         }
     }
 }
