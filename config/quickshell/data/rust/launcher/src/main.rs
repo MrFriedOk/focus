@@ -13,7 +13,7 @@ struct App {
     icon: Option<String>,
     exec: Option<String>,
     haystack: String,
-    name: String,
+    name: Option<String>,
 }
 
 struct Output {
@@ -36,11 +36,11 @@ impl Output {
         Ok(())
     }
 
-    fn empty(&mut self) {
+    fn empty(&mut self, locales: &[String]) {
         let out = self
             .entries
             .iter()
-            .map(|entry| App::from_entry(entry))
+            .map(|entry| App::from_entry(entry, locales))
             .collect::<Vec<App>>();
         self.apps = out;
     }
@@ -52,7 +52,7 @@ impl App {
             icon: entry.icon().map(|icon| icon.to_string()),
             exec: entry.exec().map(|exec| exec.to_string()),
             haystack: entry.to_string(),
-            name: entry.name(locales),
+            name: entry.name(locales).map(|cow| cow.to_owned().to_string()),
         }
     }
 
