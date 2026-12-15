@@ -10,11 +10,18 @@ Item {
 
     id: root
 
-    function increment(index: int) : int {
+    function decrement(index: int) : int {
         if (!(index -= 1 < 0))
             return index - 1;
         else
             return 0;
+    }
+
+    function increment(index: int, total: int) : int {
+        if (!(index > total))
+            return index + 1;
+        else
+            return total;
     }
 
     width: 400
@@ -99,7 +106,8 @@ Item {
 
         property int globalIndex: 0
 
-        Keys.onDownPressed: listView.globalIndex
+        Keys.onDownPressed: listView.globalIndex = root.decrement(globalIndex)
+        Keys.onUpPressed: listView.globalIndex = root.increment(globalIndex, model.length)
         clip: true
         spacing: 5
         model: D.Desktop.entries
