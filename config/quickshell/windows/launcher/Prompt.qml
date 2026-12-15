@@ -13,8 +13,6 @@ Item {
     width: 400
 
     Process {
-        //return console.log(data);
-
         id: launcherScript
 
         //Component.onCompleted: console.log("hi")
@@ -31,7 +29,7 @@ Item {
 
         stdout: SplitParser {
             onRead: (data) => {
-                console.log("gigehg");
+                //return console.log(JSON.parse(data).items);
                 D.Desktop.entries = JSON.parse(data).items;
             }
         }
@@ -89,21 +87,21 @@ Item {
 
     }
 
-    Column {
+    ListView {
+        clip: true
+        spacing: 3
+        model: D.Desktop.entries
+
         anchors {
             fill: parent
             margins: 10
+            topMargin: 90
         }
 
-        Repeater {
-            model: D.Desktop.entries
-
-            delegate: LaunchEntry {
-                anchors {
-                    left: parent.left
-                    right: parent.right
-                }
-
+        delegate: LaunchEntry {
+            anchors {
+                left: parent.left
+                right: parent.right
             }
 
         }
