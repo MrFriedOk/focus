@@ -26,8 +26,13 @@ impl Output {
         Self { apps, entries }
     }
 
-    fn update(&mut self, line: String, matcher: &mut Matcher) -> Result<(), std::io::Error> {
-        let out = weigh(&self.entries, line, matcher)?
+    fn update(
+        &mut self,
+        line: String,
+        matcher: &mut Matcher,
+        locales: &[String],
+    ) -> Result<(), std::io::Error> {
+        let out = weigh(&self.entries, line, matcher, locales)?
             .iter()
             .map(|scored| App::from_scored(&scored))
             .take(10)
@@ -52,7 +57,7 @@ impl App {
             icon: entry.icon().map(|icon| icon.to_string()),
             exec: entry.exec().map(|exec| exec.to_string()),
             haystack: entry.to_string(),
-            name: entry.name(locales).map(|cow| cow.to_owned().to_string()),
+            name: entry.name(locales).map(|cow| cow.to_string()),
         }
     }
 
@@ -75,8 +80,9 @@ fn weigh(
     entries: &Vec<DesktopEntry>,
     buffer: String,
     matcher: &mut Matcher,
+    locales: &[String],
 ) -> Result<Vec<(App, u32)>, std::io::Error> {
-    let items = entries.iter().map(|entry| App::from_entry(entry));
+    let items = entries.iter().map(|entry| App::from_entry(entry, locales));
     let pattern = Pattern::parse(&buffer, CaseMatching::Smart, Normalization::Smart)
         .match_list(items, matcher);
 
@@ -93,7 +99,7 @@ fn main() -> Result<(), std::io::Error> {
 
     let apps = entries
         .iter()
-        .map(|entry| App::from_entry(entry))
+        .map(|entry| App::from_entry(entry, &locales))
         .collect::<Vec<App>>();
     let mut output = Output::new(apps, entries);
 
@@ -103,9 +109,9 @@ fn main() -> Result<(), std::io::Error> {
         //buffer = line?
         let line = line?.to_owned();
         if line.is_empty() {
-            output.empty();
+            output.empty(&locales);
         } else {
-            output.update(line.to_owned(), &mut matcher)?
+            output.update(line.to_owned(), &mut matcher, &locales)?
         }
         let out = to_string_pretty(&output.apps)?;
         writeln!(&mut stdout, "{}", out)?;
