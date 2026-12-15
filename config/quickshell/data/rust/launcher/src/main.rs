@@ -1,5 +1,16 @@
 use std::io::{BufRead, stdin};
 
+struct App {
+    entry: DesktopEntry,
+    haystack: String,
+}
+
+impl AsRef<str> for App {
+    fn as_ref(&self) -> &str {
+        &self.haystack
+    }
+}
+
 use freedesktop_desktop_entry::{DesktopEntry, desktop_entries, get_languages_from_env};
 use nucleo_matcher::{
     Config, Matcher,
