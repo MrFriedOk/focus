@@ -18,8 +18,9 @@ Item {
     SequentialAnimation {
         id: animation
 
-        NumberAnimation {
-            target: root.scale
+        PropertyAnimation {
+            target: root
+            property: "scale"
             duration: D.General.anim.dur
             from: 0
             to: 1
