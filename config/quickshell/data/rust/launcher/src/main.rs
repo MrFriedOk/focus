@@ -22,8 +22,12 @@ fn weigh(
     buffer: String,
     matcher: &mut Matcher,
 ) -> Result<Vec<DesktopEntry>, std::io::Error> {
+    let items = entries.iter().map(|entry| App {
+        entry: entry.to_owned(),
+        haystack: entry.to_string(),
+    });
     let pattern = Pattern::parse(&buffer, CaseMatching::Ignore, Normalization::Smart)
-        .match_list(entries, matcher);
+        .match_list(items, matcher);
     Ok(Vec::new())
 }
 
