@@ -1,9 +1,12 @@
 import qs.data as D
 import QtQuick
 import Quickshell
+import qs.common as C
 
 TextInput {
     id: root
+
+    required property string placeholder
 
     focus: true
     verticalAlignment: TextInput.AlignVCenter
@@ -14,6 +17,30 @@ TextInput {
         cursorDelegate.opacity = 1;
     }
     Component.onCompleted: cursorDelegate.animation.running = true
+
+    C.Text {
+        text: root.placeholder
+        color: D.Theme.surface
+        opacity: root.text ? 0 : 1
+        verticalAlignment: Text.AlignVCenter
+        horizontalAlignment: Text.AlignHCenter
+
+        font {
+            pointSize: 14
+        }
+
+        anchors {
+            fill: parent
+        }
+
+        Behavior on opacity {
+            NumberAnimation {
+                duration: D.General.anim.dur
+            }
+
+        }
+
+    }
 
     font {
         family: D.General.font.family

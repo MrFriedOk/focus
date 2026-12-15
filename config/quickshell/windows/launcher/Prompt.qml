@@ -75,6 +75,7 @@ Item {
 
                 id: input
 
+                placeholder: "query"
                 onTextChanged: {
                     launcherScript.write(text + "\n");
                 }
