@@ -25,12 +25,22 @@ impl Output {
         Self { apps, entries }
     }
 
-    fn output(&self, line: String, matcher: &mut Matcher) -> Result<String, std::io::Error> {
+    fn update(&mut self, line: String, matcher: &mut Matcher) -> Result<(), std::io::Error> {
         let out = weigh(&self.entries, line, matcher)?
             .iter()
             .map(|scored| App::from_scored(&scored))
             .collect::<Vec<App>>();
-        Ok(to_string_pretty(&out)?)
+        self.apps = out;
+        Ok(())
+    }
+
+    fn empty(&mut self) {
+        let out = self
+            .entries
+            .iter()
+            .map(|entry| App::from_entry(entry))
+            .collect::<Vec<App>>();
+        self.apps = out;
     }
 }
 
@@ -81,17 +91,18 @@ fn main() -> Result<(), std::io::Error> {
         .iter()
         .map(|entry| App::from_entry(entry))
         .collect::<Vec<App>>();
-    let output = Output::new(apps, entries);
+    let mut output = Output::new(apps, entries);
 
     let mut matcher = Matcher::new(Config::DEFAULT.match_paths());
 
     for line in stdin {
         //buffer = line?
         let line = line?.to_owned();
-        let out = {
+        let out: &Output = {
             if line.is_empty() {
+                &output.empty();
             } else {
-                output.output(line.to_owned(), &mut matcher)?
+                &output.update(line.to_owned(), &mut matcher)?
             }
         };
         writeln!(&mut stdout, "{}", out)?;
