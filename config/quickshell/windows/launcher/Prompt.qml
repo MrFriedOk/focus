@@ -31,7 +31,7 @@ Item {
 
         stdout: SplitParser {
             onRead: (data) => {
-                console.log(JSON.parse(data));
+                console.log("gigehg");
                 D.Desktop.entries = JSON.parse(data).items;
             }
         }
@@ -59,14 +59,19 @@ Item {
             }
 
             C.TextInput {
+                //console.log("update");
+
                 id: input
 
-                onTextChanged: launcherScript.write(text)
+                onTextChanged: {
+                    launcherScript.write(text + "\n");
+                }
 
                 Connections {
+                    //console.log(D.Desktop.entries);
+
                     function onActiveChanged() {
                         input.text = "";
-                        console.log(D.Desktop.entries);
                     }
 
                     target: D.Launcher
