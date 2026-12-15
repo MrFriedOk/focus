@@ -32,7 +32,7 @@ Item {
         stdout: SplitParser {
             onRead: (data) => {
                 console.log(JSON.parse(data));
-                D.Desktop.entries = JSON.parse(data);
+                D.Desktop.entries = JSON.parse(data).items;
             }
         }
 

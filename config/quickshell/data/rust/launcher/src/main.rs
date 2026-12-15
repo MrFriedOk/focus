@@ -20,6 +20,8 @@ struct Output {
     entries: Vec<DesktopEntry>,
 }
 
+struct Display {}
+
 impl Output {
     fn new(apps: Vec<App>, entries: Vec<DesktopEntry>) -> Self {
         Self { apps, entries }
@@ -114,7 +116,7 @@ fn main() -> Result<(), std::io::Error> {
         } else {
             output.update(line.to_owned(), &mut matcher, &locales)?
         }
-        let out = serde_json::to_string(&output.apps)?;
+        let out = serde_json::json!({"items":&output.apps});
         writeln!(&mut stdout, "{}", out)?;
     }
 
