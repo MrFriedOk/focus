@@ -1,8 +1,11 @@
 use std::io::{BufRead, stdin};
 
-fn main() {
+fn main() -> Result<(), std::io::Error> {
     let mut stdin = stdin().lock().lines();
     let mut buffer = String::new();
 
-    println!("{:?}", stdin);
+    for line in stdin {
+        buffer = line?
+    }
+    Ok(())
 }
