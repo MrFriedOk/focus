@@ -34,7 +34,7 @@ impl Output {
     ) -> Result<(), std::io::Error> {
         let out = weigh(&self.entries, line, matcher, locales)?
             .iter()
-            .map(|scored| App::from_scored(&scored))
+            .map(|scored| App::from_scored(scored))
             .take(10)
             .collect::<Vec<App>>();
         self.apps = out;
@@ -107,6 +107,7 @@ fn main() -> Result<(), std::io::Error> {
 
     for line in stdin {
         //buffer = line?
+        let exact = apps.iter().filter(|app| app.name == Some(line?));
         let line = line?.to_owned();
         if line.is_empty() {
             output.empty(&locales);
