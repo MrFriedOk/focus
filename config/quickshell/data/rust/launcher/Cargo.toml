@@ -4,6 +4,7 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
+evalexpr = "14.0.0"
 freedesktop-desktop-entry = "0.8.4"
 nucleo-matcher = "0.3.1"
 serde = { version = "1.0.230", features = ["derive"] }

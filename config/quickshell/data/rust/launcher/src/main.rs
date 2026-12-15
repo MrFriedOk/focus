@@ -48,8 +48,8 @@ impl Output {
         locales: &[String],
     ) -> Result<(), std::io::Error> {
         let out = weigh(&self.entries, line, matcher, locales)?
-            .iter()
-            .map(|(app, _)|)
+            .into_iter()
+            .map(|(app, _)| app)
             //.take(10)
             .collect::<Vec<App>>();
         self.clean();
@@ -134,8 +134,8 @@ fn weigh(
 }
 
 fn meth(line: &String) -> Result<f32, std::io::Error> {
-    let mut line = line.split(' ').collect::<String>();
-    //println!("{line}");
+    let mut line = line.strip_prefix("=");
+    println!("{line:?}");
     Ok(1.)
 }
 
