@@ -102,7 +102,7 @@ Item {
     }
 
     ListView {
-        id: litView
+        id: listView
 
         property int globalIndex: 0
 
@@ -119,6 +119,7 @@ Item {
         }
 
         delegate: LaunchEntry {
+            globalIndex: listView.globalIndex
         }
 
     }

@@ -4,15 +4,16 @@ import qs.data as D
 import qs.common as C
 import Quickshell.Widgets
 
-Item {
-    //color: D.Theme.surfaceContainerLow
-    //radius: D.General.radius
-
+Rectangle {
     id: root
 
+    readonly property bool filled: index === globalIndex
     required property var modelData
-    required property var index
+    required property int index
+    required property int globalIndex
 
+    color: filled ? D.Theme.primary : "transparent"
+    radius: D.General.radius
     height: 50
     Component.onCompleted: animation.start()
 
