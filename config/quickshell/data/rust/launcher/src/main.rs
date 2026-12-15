@@ -54,8 +54,8 @@ fn output(
     entries: &Vec<DesktopEntry>,
     line: String,
     matcher: &mut Matcher,
-) -> Result<String, serde_json::Error> {
-    let out = weigh(&entries, line, &mut matcher)?
+) -> Result<String, std::io::Error> {
+    let out = weigh(&entries, line, matcher)?
         .iter()
         .map(|scored| App::from_scored(&scored))
         .collect::<Vec<App>>();
