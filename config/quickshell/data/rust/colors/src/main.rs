@@ -1,6 +1,6 @@
 use clap::Parser;
-use directories::UserDirs;
-use std::env::current_dir;
+use directories::{BaseDirs, UserDirs};
+use std::env::{JoinPathsError, current_dir};
 use std::io::Write;
 use std::path::{Path, PathBuf};
 
@@ -71,8 +71,11 @@ fn color(img: &String) -> Result<Color, image::ImageError> {
     Ok(Color::from_array(color))
 }
 
-fn kitty(theme: Theme) -> Result<(), directories::UserDirs::Error> {
-    let kitty_conf = UserDirs::new()?;
+fn kitty(theme: &Theme) -> Result<(), JoinPathsError> {
+    let kitty_conf = BaseDirs::new()
+        .ok_or(JoinPathsError)?
+        .config_dir()
+        .join("kitty/themes/palette.conf");
 
     Ok(())
 }
@@ -84,8 +87,9 @@ fn main() -> Result<(), image::ImageError> {
     //let hex = color.to_hex();
     let theme = ThemeBuilder::with_source(color.to_rgb()).build();
 
+    kitty(&theme).expect("kitty config");
+
     json(theme).expect("serialize the theme");
 
-    kitty(theme);
     Ok(())
 }
