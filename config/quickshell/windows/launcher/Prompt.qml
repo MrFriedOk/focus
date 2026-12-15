@@ -31,6 +31,7 @@ Item {
 
         stdout: SplitParser {
             onRead: (data) => {
+                console.log(JSON.parse(data));
                 D.Desktop.entries = JSON.parse(data);
             }
         }
@@ -65,6 +66,7 @@ Item {
                 Connections {
                     function onActiveChanged() {
                         input.text = "";
+                        console.log(D.Desktop.entries);
                     }
 
                     target: D.Launcher
