@@ -86,7 +86,7 @@ fn main() -> Result<(), std::io::Error> {
     //let mut buffer = String::new();
 
     let locales = get_languages_from_env();
-    let mut entries = desktop_entries(&locales);
+    let entries = desktop_entries(&locales);
 
     let apps = entries
         .iter()
