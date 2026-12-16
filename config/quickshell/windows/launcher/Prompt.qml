@@ -108,8 +108,8 @@ Item {
 
         property int globalIndex: 0
 
-        Keys.onDownPressed: listView.globalIndex = root.decrement(globalIndex)
-        Keys.onUpPressed: listView.globalIndex = root.increment(globalIndex, model.length)
+        Keys.onDownPressed: decrementCurrentIndex() //listView.globalIndex = root.decrement(globalIndex)
+        Keys.onUpPressed: incrementCurrentIndex() //listView.globalIndex = root.increment(globalIndex, model.length)
         clip: true
         spacing: 5
         model: D.Desktop.entries
@@ -121,7 +121,6 @@ Item {
         }
 
         delegate: LaunchEntry {
-            globalIndex: listView.globalIndex
         }
 
     }

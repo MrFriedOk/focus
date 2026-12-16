@@ -136,8 +136,12 @@ fn weigh(
 
 fn meth(line: &str) -> Result<f64, evalexpr::EvalexprError> {
     let line = line.strip_prefix("=").expect("line should have =");
-    let eval = eval(line)?;
-    Ok(eval.as_number()?)
+    if !line.is_empty() {
+        let eval = eval(line)?;
+        Ok(eval.as_number()?)
+    } else {
+        Ok(0.)
+    }
 }
 
 fn read<'a>(
@@ -149,7 +153,9 @@ fn read<'a>(
     let line = line.to_owned();
 
     if line.starts_with('=') {
-        let product = meth(&line).expect("do math");
+        let Ok(product) = meth(&line) else {
+            return Ok(OutputKind::Math(0.));
+        };
         return Ok(OutputKind::Math(product));
     }
 
