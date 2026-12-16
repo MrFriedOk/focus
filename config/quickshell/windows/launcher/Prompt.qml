@@ -108,6 +108,8 @@ Item {
 
         id: listView
 
+        focus: true
+        delegateModelAccess: DelegateModel.ReadOnly
         currentIndex: 0
         Keys.onDownPressed: decrementCurrentIndex() //listView.globalIndex = root.decrement(globalIndex)
         Keys.onUpPressed: incrementCurrentIndex() //listView.globalIndex = root.increment(globalIndex, model.length)

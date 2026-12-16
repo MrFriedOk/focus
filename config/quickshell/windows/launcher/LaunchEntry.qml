@@ -22,15 +22,15 @@ Rectangle {
     height: 50
     Component.onCompleted: animation.start()
 
-    SequentialAnimation {
-        //PropertyAnimation {
-        //    target: root
-        //    property: "x"
-        //    easing.type: Easing.InOutQuad
-        //    duration: D.General.anim.dur
-        //    from: -2
-        //    to: 0
-        //}
+    ParallelAnimation {
+        PropertyAnimation {
+            target: root
+            property: "x"
+            easing.type: Easing.InOutQuad
+            duration: D.General.anim.dur
+            from: -2
+            to: 0
+        }
 
         id: animation
 
