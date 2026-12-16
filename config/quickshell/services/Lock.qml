@@ -16,11 +16,6 @@ Scope {
         visible: D.Lock.locked || D.Lock.enterAnim.running || D.Lock.exitAnim.running
         color: "transparent"
 
-        WlrLayershell {
-            layer: WlrLayer.Overlay
-            keyboardFocus: WlrKeyboardFocus.None
-        }
-
         anchors {
             top: true
             bottom: true
