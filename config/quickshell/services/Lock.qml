@@ -11,6 +11,64 @@ Scope {
 
     id: root
 
+    PanelWindow {
+        z: 1
+        visible: D.Lock.locked || D.Lock.enterAnim.running || D.Lock.exitAnim.running
+        color: "transparent"
+
+        anchors {
+            top: true
+            bottom: true
+            left: true
+            right: true
+        }
+
+        Rectangle {
+            //opacity: D.Lock.progress
+
+            id: animated
+
+            anchors.fill: parent
+            rotation: 35
+            scale: 1
+            //x: -1000
+            //y: root.width + 1000
+            color: D.Theme.primary
+
+            states: State {
+                name: "in"
+                when: D.Lock.locked
+
+                PropertyChanges {
+                    animated {
+                        y: 0 //-200
+                        x: 0 //root.width + 200
+                    }
+
+                }
+
+            }
+
+            transitions: Transition {
+                from: ""
+                to: "in"
+                reversible: true
+
+                ParallelAnimation {
+                    NumberAnimation {
+                        properties: "x,y"
+                        duration: 1000
+                        easing.type: Easing.InOutQuad
+                    }
+
+                }
+
+            }
+
+        }
+
+    }
+
     WlSessionLock {
         id: lock
 
