@@ -43,9 +43,6 @@ Item {
         model: root.shapes
 
 				delegate: Rectangle {
-					
-				
-
 					radius:  D.General.radius
 					z: 3
 					color:(index/root.shapes) > (root.quotient) ? D.Theme.surfaceContainerLow :

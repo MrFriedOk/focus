@@ -35,7 +35,7 @@ Item {
 
                 MouseArea {
                     hoverEnabled: true
-                    onClicked: root.delegate.toggle()
+                    onClicked: delegate.toggle()
 
                     anchors {
                         fill: parent
@@ -45,7 +45,20 @@ Item {
 
             }
 
-            Rectangle {
+						Rectangle {
+							function toggle(): void {
+								console.log("hi")
+								show = !show
+							}
+							property bool show: false
+							property real progress: show ? 1 : 0
+							Behavior on progress {
+								NumberAnimation {
+									duration: D.General.anim.durLong
+
+								}
+							}
+							id: delegate
                 height: 100
                 width: 125
                 y: height

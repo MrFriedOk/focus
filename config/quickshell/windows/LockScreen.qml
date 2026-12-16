@@ -5,6 +5,18 @@ import qs.data as D
 import Quickshell.Services.Pam
 
 Item {
+	
+		states: 
+			State {
+				name: "in"
+				when: D.Lock.progress 
+			}
+
+			Rectangle {
+				anchors.fill: parent
+				opacity: D.Lock.progress
+			}
+
     id: root
 
 		property string text: ""
