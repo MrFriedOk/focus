@@ -7,6 +7,8 @@ import "./playback"
 PanelWindow {
     id: root
 
+    property bool show: false
+
     focusable: true
     visible: false //container.progress != 0
     color: "transparent"
@@ -19,14 +21,14 @@ PanelWindow {
 
         interval: 250
         onTriggered: {
-            root.visible = !root.visible;
-            container.progress = 1;
+            root.show = !root.show;
         }
     }
 
     Connections {
         function onActiveChanged() {
             buffer.restart();
+            root.visible = !root.visible;
         }
 
         target: D.Launcher
@@ -46,7 +48,7 @@ PanelWindow {
 
         id: container
 
-        property real progress: 0 //D.Launcher.active ? 1 : 0
+        property real progress: root.show ? 1 : 0 //0 //D.Launcher.active ? 1 : 0
 
         height: parent.height * progress
 
