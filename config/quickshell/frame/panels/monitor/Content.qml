@@ -32,6 +32,29 @@ Item {
                 icon: "cpu"
                 used: root.cpu.cpu_global
                 total: 100
+
+                MouseArea {
+                    hoverEnabled: true
+                    onClicked: root.delegate.toggle()
+
+                    anchors {
+                        fill: parent
+                    }
+
+                }
+
+            }
+
+            Rectangle {
+                height: 100
+                width: 125
+                y: height
+
+                anchors {
+                    horizontalCenter: parent.horizontalCenter
+                    horizontalCenterOffset: 5
+                }
+
             }
 
             C.ArcGauge {
