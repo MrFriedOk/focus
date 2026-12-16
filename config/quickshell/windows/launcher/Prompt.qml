@@ -10,6 +10,8 @@ Item {
 
     id: root
 
+    property real product: 0
+
     function decrement(index: int) : int {
         if (!(index -= 1 < 0))
             return index - 1;
@@ -44,7 +46,13 @@ Item {
         stdout: SplitParser {
             onRead: (data) => {
                 //return console.log(JSON.parse(data).items);
-                D.Desktop.entries = JSON.parse(data).items;
+                const parsed = JSON.parse(data);
+                if (parsed.items)
+                    D.Desktop.entries = parsed.items;
+
+                if (parsed.meth)
+                    root.product = parsed.meth;
+
             }
         }
 
@@ -108,7 +116,6 @@ Item {
 
         id: listView
 
-        focus: true
         delegateModelAccess: DelegateModel.ReadOnly
         currentIndex: 0
         Keys.onDownPressed: decrementCurrentIndex() //listView.globalIndex = root.decrement(globalIndex)
