@@ -5,12 +5,32 @@ import QtQuick.Shapes
 import "./playback"
 
 PanelWindow {
+    id: root
+
     focusable: true
-    visible: container.progress != 0
+    visible: false //container.progress != 0
     color: "transparent"
     width: 800
     height: 500
     exclusionMode: ExclusionMode.Ignore
+
+    Timer {
+        id: buffer
+
+        interval: 250
+        onTriggered: {
+            root.visible = !root.visible;
+            container.progress = 1;
+        }
+    }
+
+    Connections {
+        function onActiveChanged() {
+            buffer.restart();
+        }
+
+        target: D.Launcher
+    }
 
     anchors {
         bottom: true
@@ -26,7 +46,7 @@ PanelWindow {
 
         id: container
 
-        property real progress: D.Launcher.active ? 1 : 0
+        property real progress: 0 //D.Launcher.active ? 1 : 0
 
         height: parent.height * progress
 
