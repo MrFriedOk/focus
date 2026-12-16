@@ -45,6 +45,7 @@ Item {
 
         stdout: SplitParser {
             onRead: (data) => {
+                console.log(JSON.parse(data).meth);
                 //return console.log(JSON.parse(data).items);
                 const parsed = JSON.parse(data);
                 if (parsed.items)
@@ -118,8 +119,11 @@ Item {
 
         delegateModelAccess: DelegateModel.ReadOnly
         currentIndex: 0
-        Keys.onDownPressed: decrementCurrentIndex() //listView.globalIndex = root.decrement(globalIndex)
-        Keys.onUpPressed: incrementCurrentIndex() //listView.globalIndex = root.increment(globalIndex, model.length)
+        //onCurrentIndexChanged: console.log(currentIndex)
+        Keys.onDownPressed: decrementCurrentIndex()
+        //listView.globalIndex = root.decrement(globalIndex)
+        Keys.onUpPressed: incrementCurrentIndex()
+        //listView.globalIndex = root.increment(globalIndex, model.length)
         Keys.onEnterPressed: ListView.currentItem.exec()
         clip: true
         spacing: 5

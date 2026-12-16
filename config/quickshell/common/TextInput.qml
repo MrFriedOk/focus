@@ -11,11 +11,6 @@ TextInput {
     focus: true
     verticalAlignment: TextInput.AlignVCenter
     color: D.Theme.surfaceOn
-    onTextChanged: {
-        cursorDelegate.animation.running = false;
-        buffer.start();
-        cursorDelegate.opacity = 1;
-    }
     Component.onCompleted: cursorDelegate.animation.running = true
 
     C.Text {
@@ -69,6 +64,15 @@ TextInput {
 
         width: 2
         radius: width
+
+        Connections {
+            function onTextChanged() {
+                animation.running = false;
+                buffer.start();
+                cursorDelegate.opacity = 1;
+            }
+
+        }
 
         SequentialAnimation {
             id: animation
