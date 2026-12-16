@@ -12,7 +12,7 @@ Item {
     property real progress: notif !== null ? 1 : 0
     readonly property var notif: D.Notifications.notif
     property int min: 125 + D.General.radius
-    property int max: C.Methods.clamp(min, 200 + D.General.radius) * progress
+    property int max: C.Methods.clamp(min, textContainer.implicitHeight + D.General.radius) * progress
 
     onNotifChanged: {
         if (notif.urgency === NotificationUrgency.Critical)
@@ -130,55 +130,64 @@ Item {
 
         }
 
-        C.PlaybackText {
-            text: root.notif.summary
+        Item {
+            id: textContainer
 
             anchors {
-                top: parent.top
-                topMargin: 40
+                fill: parent
             }
 
-        }
+            C.PlaybackText {
+                text: root.notif.summary
 
-        C.PlaybackText {
-            id: bodyText
-
-            text: root.notif.body
-            opacity: mArea.containsMouse ? 1 : 0
-            wrapMode: Text.WrapAnywhere
-
-            anchors {
-                verticalCenter: parent.verticalCenter
-                verticalCenterOffset: 15
-            }
-
-            Behavior on opacity {
-                NumberAnimation {
-                    duration: D.General.anim.dur
+                anchors {
+                    top: parent.top
+                    topMargin: 40
                 }
 
             }
 
-        }
+            C.PlaybackText {
+                id: bodyText
 
-        C.PlaybackText {
-            property real progress: mArea.containsMouse ? 1 : 0
+                text: root.notif.body
+                opacity: mArea.containsMouse ? 1 : 0
+                wrapMode: Text.WrapAnywhere
 
-            text: "dismiss"
-            opacity: progress
+                anchors {
+                    verticalCenter: parent.verticalCenter
+                    verticalCenterOffset: 15
+                }
 
-            font {
-                pointSize: 8
+                Behavior on opacity {
+                    NumberAnimation {
+                        duration: D.General.anim.dur
+                    }
+
+                }
+
             }
 
-            anchors {
-                bottom: parent.bottom
-                bottomMargin: 5 + D.General.radius
-            }
+            C.PlaybackText {
+                property real progress: mArea.containsMouse ? 1 : 0
 
-            Behavior on progress {
-                NumberAnimation {
-                    duration: D.General.anim.dur
+                text: "dismiss"
+                opacity: progress
+
+                font {
+                    pointSize: 8
+                }
+
+                anchors {
+                    bottom: parent.bottom
+                    bottomMargin: 5 + D.General.radius
+                }
+
+                Behavior on progress {
+                    NumberAnimation {
+                        duration: D.General.anim.dur
+                    }
+
                 }
 
             }

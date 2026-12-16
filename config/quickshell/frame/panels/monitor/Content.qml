@@ -48,7 +48,7 @@ Item {
 
 			Rectangle {
 
-				//opacity: parent.progress
+				opacity: progress
 							
                 height: 100
 anchors {
