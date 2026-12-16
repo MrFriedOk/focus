@@ -21,6 +21,9 @@ PanelWindow {
 
         interval: 250
         onTriggered: {
+            if (root.visible)
+                root.visible = false;
+
             root.show = !root.show;
         }
     }
@@ -28,7 +31,9 @@ PanelWindow {
     Connections {
         function onActiveChanged() {
             buffer.restart();
-            root.visible = !root.visible;
+            if (!root.visible)
+                root.visible = true;
+
         }
 
         target: D.Launcher
