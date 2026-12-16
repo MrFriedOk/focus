@@ -61,7 +61,7 @@ TextInput {
             id: buffer
 
             //running: true
-            interval: 250
+            interval: 350
             onTriggered: animation.restart()
         }
 
@@ -70,7 +70,8 @@ TextInput {
 
             function onTextChanged() {
                 animation.stop();
-                buffer.start();
+                //delegate.opacity = 1;
+                buffer.restart();
             }
 
             target: root
