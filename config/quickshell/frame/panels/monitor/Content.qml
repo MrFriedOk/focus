@@ -17,6 +17,13 @@ Item {
 	}
     id: root
 
+		Connections {
+			target: D.Monitor
+			function onShowChanged() {
+				root.verboseScreen = "none"
+			}
+		}
+
 		readonly property var content: D.Monitor.process.stuff
 		property string verboseScreen: "none"
     readonly property var cpu: content.cpu
@@ -41,7 +48,6 @@ Item {
 
 			Rectangle {
 
-			Component.onCompleted: console.log("hi")
 				//opacity: parent.progress
 							
                 height: 100
@@ -99,7 +105,7 @@ anchors {
 
 					Loader {
 						id: verbose
-						visible: !root.verboseScreen === "none"
+						visible: !(root.verboseScreen === "none")
 						sourceComponent: switch (root.verboseScreen) {
 							case "cores" :
 							return coresC
