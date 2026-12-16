@@ -17,7 +17,7 @@ Item {
 			
 		function arcPoint(radius: real, x: real, y: real, model: real, total: real) : var {
 			const center = [x,y];
-			const angle = (radius + model * ((Math.PI * 2)/total));
+			const angle = (radius + model * ((Math.PI * 2)/total)+(15 * Math.PI/180));
 
 			const xNew = (center[0] + Math.cos(angle) * radius);
 			const yNew = (center[1] + Math.sin(angle) * radius);

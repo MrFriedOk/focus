@@ -17,10 +17,6 @@ Item {
         bottomMargin: D.General.radius * 5
     }
 
-    Rectangle {
-        anchors.fill: parent
-    }
-
     Column {
         spacing: 5
 
