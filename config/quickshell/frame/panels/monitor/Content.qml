@@ -17,33 +17,34 @@ Item {
 	}
     id: root
 
-    readonly property var content: D.Monitor.process.stuff
+		readonly property var content: D.Monitor.process.stuff
+		property string verboseScreen: "none"
     readonly property var cpu: content.cpu
     readonly property var disks: content.disks
     readonly property var memory: content.mem
 		readonly property var cores: cpu.cores
-		readonly property bool none: content === null || cpu === null || disks === null || memory === null || !cores
+		readonly property bool none: content === null || cpu === null || disks === null || memory === null || cores === null
+
+		function toggle(screen: string): void {
+			console.log(screen)
+			if (screen === root.verboseScreen) {
+				root.verboseScreen = "none"
+				return
+			}
+			else
+			root.verboseScreen = screen;
+
+		}
 
 		Component {
 			id: coresC
 
-Rectangle {
-							function toggle(): void {
-								console.log("hi")
-								show = !show
-							}
-							property bool show: false
-							property real progress: show ? 1 : 0
-							Behavior on progress {
-								NumberAnimation {
-									duration: D.General.anim.durLong
+			Rectangle {
 
-								}
-							}
+				opacity: parent.progress
+							
                 height: 100
 anchors {
-									left: parent.left
-									right: parent.right
                     horizontalCenter: parent.horizontalCenter
                     horizontalCenterOffset: 5
                 }
@@ -53,7 +54,7 @@ anchors {
 		}
 
     Column {
-        spacing: 5
+        spacing: 15
 
         anchors {
             fill: parent
@@ -75,7 +76,7 @@ anchors {
 
                 MouseArea {
                     hoverEnabled: true
-                    onClicked: delegate.toggle()
+                    onClicked: root.toggle("cores")
 
                     anchors {
                         fill: parent
@@ -96,6 +97,20 @@ anchors {
 					Loader {
 						id: verbose
 						sourceComponent: coresC
+
+
+							property bool show: false
+							property real progress: show ? 1 : 0
+							Behavior on progress {
+								NumberAnimation {
+									duration: D.General.anim.durLong
+
+								}
+							}
+						anchors{
+							left: parent.left
+							right: parent.right
+						}
 					}
 
         ListView {
@@ -114,7 +129,21 @@ anchors {
                 right: parent.right
             }
 
-            delegate: C.BarGraph {
+						delegate: C.BarGraph {
+							id: graph
+							
+							Component.onCompleted: graphAnim.start()
+							
+							ParallelAnimation{
+								id: graphAnim
+								NumberAnimation {
+									target: graph
+									property: "opacity"
+									from: 0
+									to: 1
+								}
+							}
+
                 required property var modelData
 
                 total: modelData.total
