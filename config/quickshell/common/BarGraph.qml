@@ -37,6 +37,16 @@ Item {
             fill: parent
         }
 
+        C.Text {
+            color: D.Theme.surfaceOn
+            text: String(root.total, root.used)
+
+            anchors {
+                fill: parent
+            }
+
+        }
+
         Rectangle {
             anchors {
                 fill: parent

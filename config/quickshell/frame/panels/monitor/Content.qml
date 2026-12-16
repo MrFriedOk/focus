@@ -17,6 +17,10 @@ Item {
         bottomMargin: D.General.radius * 5
     }
 
+    Rectangle {
+        anchors.fill: parent
+    }
+
     Column {
         spacing: 5
 
@@ -52,10 +56,6 @@ Item {
             model: root.disks
             height: 500
             spacing: 5
-
-            Rectangle {
-                anchors.fill: parent
-            }
 
             anchors {
                 left: parent.left
