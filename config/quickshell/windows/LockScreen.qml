@@ -9,12 +9,23 @@ Item {
 		states: 
 			State {
 				name: "in"
-				when: D.Lock.progress 
+				when: D.Lock.locked
+				PropertyChanges {
+					animated {
+						y: 0//-200
+						x: 0//root.width + 200
+					}
+				}
 			}
 
 			Rectangle {
+				id: animated
 				anchors.fill: parent
-				opacity: D.Lock.progress
+				rotation: 35
+				scale: 1
+				x: -1000
+				y: root.width + 1000
+				//opacity: D.Lock.progress
 			}
 
     id: root
