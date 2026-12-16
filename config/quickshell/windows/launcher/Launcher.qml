@@ -22,17 +22,13 @@ PanelWindow {
 
     Shape {
         //visible: progress >= 1 ? true : false
+        //visible: false
 
         id: container
 
         property real progress: D.Launcher.active ? 1 : 0
 
         height: parent.height * progress
-
-        Rectangle {
-            anchors.fill: parent
-        }
-        //visible: false
 
         anchors {
             bottom: parent.bottom
@@ -97,6 +93,26 @@ PanelWindow {
             PathArc {
                 x: path.r
                 y: container.height - path.r
+            }
+
+            PathLine {
+                x: path.r
+                y: path.r
+            }
+
+            PathArc {
+                x: path.r * 2
+                y: 0
+            }
+
+            PathLine {
+                x: container.width - path.r
+                y: 0
+            }
+
+            PathArc {
+                x: container.width
+                y: path.r
             }
 
         }
