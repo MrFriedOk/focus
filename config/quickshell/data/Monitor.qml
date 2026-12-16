@@ -49,7 +49,7 @@ Process {
         property var stuff: ""
 
         command: [Quickshell.shellPath("data/rust/monitor/monitor")]
-        running: true
+        running: root.show
 
         stdout: SplitParser {
             onRead: (out) => {
@@ -90,7 +90,7 @@ Process {
 
     Timer {
         interval: 1000
-        running: true
+        running: false
         repeat: true
         onTriggered: {
 					root.cpuUpdate();

@@ -60,7 +60,10 @@ Item {
         HoverHandler {
             id: mArea
 
-            onHoveredChanged: D.Monitor.on = false //monitorArea.on = false
+            onHoveredChanged: {
+                D.Monitor.on = false;
+                D.Monitor.hovered = hovered;
+            } //monitorArea.on = false
         }
 
         Content {

@@ -3,6 +3,7 @@ import Quickshell
 import qs.data as D
 import "."
 import Quickshell.Widgets
+import qs.common as C
 
 ClippingRectangle {
     id: root
@@ -10,16 +11,23 @@ ClippingRectangle {
     property real progress: 0
     property alias text: text.text
 
-    color: D.Theme.surfaceContainer
+    color: D.Theme.surfaceContainerLow
     clip: true
     radius: height * 2 //Math.max(height * 2, Math.min(width, height))
 
-    SequentialText {
+    C.Text {
         id: text
 
         z: 1
-        color: D.Theme.surfaceVar
+        color: D.Theme.surfaceContainerHighest //D.Theme.surfaceVar
         text: ""
+        animate: false
+        verticalAlignment: Text.AlignVCenter
+        horizontalAlignment: Text.AlignHCenter
+
+        font {
+            pointSize: 10
+        }
 
         anchors {
             fill: parent
@@ -35,34 +43,14 @@ ClippingRectangle {
     }
 
     Rectangle {
-        //empty status
-
-        //clip: true
-        radius: parent.radius
-        color: D.Theme.surfaceContainer
+        //fill gradient
+        //radius: parent.radius
+        width: parent.width * root.progress
+        color: D.Theme.surfaceOn
 
         anchors {
-            fill: parent
-        }
-
-        Rectangle {
-            //fill gradient
-            //radius: parent.radius
-            width: parent.width * root.progress
-            color: D.Theme.surfaceOn
-
-            anchors {
-                top: parent.top
-                bottom: parent.bottom
-            }
-
-        }
-
-        Behavior on color {
-            ColorAnimation {
-                duration: D.General.anim.durLong
-            }
-
+            top: parent.top
+            bottom: parent.bottom
         }
 
     }
@@ -76,6 +64,7 @@ ClippingRectangle {
 
     Behavior on progress {
         NumberAnimation {
+            //easing.type: Easing.InOutQuad
             duration: D.General.anim.dur + 20
         }
 
