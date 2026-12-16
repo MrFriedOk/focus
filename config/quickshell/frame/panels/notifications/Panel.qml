@@ -174,26 +174,26 @@ Item {
 
             }
 
-            C.PlaybackText {
-                property real progress: mArea.containsMouse ? 1 : 0
+        }
 
-                text: "dismiss"
-                opacity: progress
+        C.PlaybackText {
+            property real progress: mArea.containsMouse ? 1 : 0
 
-                font {
-                    pointSize: 8
-                }
+            text: "dismiss"
+            opacity: progress
 
-                anchors {
-                    bottom: parent.bottom
-                    bottomMargin: 5 + D.General.radius
-                }
+            font {
+                pointSize: 8
+            }
 
-                Behavior on progress {
-                    NumberAnimation {
-                        duration: D.General.anim.dur
-                    }
+            anchors {
+                bottom: parent.bottom
+                bottomMargin: 5 + D.General.radius
+            }
 
+            Behavior on progress {
+                NumberAnimation {
+                    duration: D.General.anim.dur
                 }
 
             }

@@ -55,7 +55,10 @@ PanelWindow {
 
             anchors {
                 fill: parent
-                margins: D.General.radius
+                topMargin: D.General.radius
+                leftMargin: D.General.radius
+                rightMargin: D.General.radius
+                bottomMargin: D.General.bar.gap
             }
 
             Column {
@@ -77,6 +80,23 @@ PanelWindow {
                     bottom: parent.bottom
                 }
 
+            }
+
+        }
+
+        ShapePath {
+            id: path
+
+            readonly property int r: D.General.radius
+
+            fillColor: D.Theme.surface
+            strokeWidth: -1
+            startY: container.height
+            startX: 0
+
+            PathArc {
+                x: path.r
+                y: container.height - path.r
             }
 
         }
