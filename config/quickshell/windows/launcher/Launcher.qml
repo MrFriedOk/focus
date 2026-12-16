@@ -93,6 +93,9 @@ PanelWindow {
             PathArc {
                 x: path.r
                 y: container.height - path.r
+                radiusX: path.r
+                radiusY: path.r
+                direction: PathArc.Counterclockwise
             }
 
             PathLine {
@@ -103,16 +106,33 @@ PanelWindow {
             PathArc {
                 x: path.r * 2
                 y: 0
+                radiusX: path.r
+                radiusY: path.r
             }
 
             PathLine {
-                x: container.width - path.r
+                x: container.width - path.r * 2
                 y: 0
             }
 
             PathArc {
-                x: container.width
+                x: container.width - path.r
                 y: path.r
+                radiusX: path.r
+                radiusY: path.r
+            }
+
+            PathLine {
+                x: container.width - path.r
+                y: container.height - path.r
+            }
+
+            PathArc {
+                x: container.width
+                y: container.height
+                radiusX: path.r
+                radiusY: path.r
+                direction: PathArc.Counterclockwise
             }
 
         }
