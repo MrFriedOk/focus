@@ -29,6 +29,11 @@ Item {
     width: 400
 
     Process {
+        //if (parsed.items)
+        //    D.Desktop.entries = parsed.items;
+        //if (parsed.meth)
+        //    root.product = parsed.meth;
+
         id: launcherScript
 
         //Component.onCompleted: console.log("hi")
@@ -45,15 +50,10 @@ Item {
 
         stdout: SplitParser {
             onRead: (data) => {
-                console.log(JSON.parse(data).meth);
+                //console.log(JSON.parse(data).meth);
                 //return console.log(JSON.parse(data).items);
                 const parsed = JSON.parse(data);
-                if (parsed.items)
-                    D.Desktop.entries = parsed.items;
-
-                if (parsed.meth)
-                    root.product = parsed.meth;
-
+                D.Desktop.entries = parsed;
             }
         }
 
@@ -127,7 +127,22 @@ Item {
         Keys.onEnterPressed: ListView.currentItem.exec()
         clip: true
         spacing: 5
-        model: D.Desktop.entries
+        model: {
+            if (D.Desktop.entries.items)
+                return D.Desktop.entries.items;
+
+            if (D.Desktop.entries.meth)
+                return D.Desktop.entries.meth;
+
+        }
+        delegate: {
+            if (D.Desktop.entries.meth)
+                return math;
+
+            if (D.Desktop.entries.items)
+                return launcherEntry;
+
+        }
 
         anchors {
             fill: parent
@@ -135,7 +150,20 @@ Item {
             topMargin: 90
         }
 
-        delegate: LaunchEntry {
+        Component {
+            id: launcherEntry
+
+            LaunchEntry {
+            }
+
+        }
+
+        Component {
+            id: math
+
+            Rectangle {
+            }
+
         }
 
     }
