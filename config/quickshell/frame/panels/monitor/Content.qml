@@ -5,6 +5,16 @@ import qs.common as C
 import Quickshell.Io
 
 Item {
+	Rectangle {
+		anchors{
+			fill: parent
+		}
+		color: D.Theme.surface
+
+		//opacity: root.content ? 
+		visible: root.none
+
+	}
     id: root
 
     readonly property var content: D.Monitor.process.stuff
@@ -12,9 +22,11 @@ Item {
     readonly property var disks: content.disks
     readonly property var memory: content.mem
 		readonly property var cores: cpu.cores
+		readonly property bool none: content === null || cpu === null || disks === null || memory === null || !cores
 
 		Component {
 			id: coresC
+
 Rectangle {
 							function toggle(): void {
 								console.log("hi")
@@ -28,15 +40,14 @@ Rectangle {
 
 								}
 							}
-							id: delegate
                 height: 100
-                width: 125
-                y: height
-
-                anchors {
+anchors {
+									left: parent.left
+									right: parent.right
                     horizontalCenter: parent.horizontalCenter
                     horizontalCenterOffset: 5
                 }
+								
 
             }
 		}
@@ -49,7 +60,7 @@ Rectangle {
         }
 
         Row {
-            height: 200
+            height: 100
             spacing: 50
 
             anchors {
@@ -74,17 +85,18 @@ Rectangle {
 
 							}
 
-							Loader {
-
-							}
-
             C.ArcGauge {
                 icon: "mem"
                 used: root.memory.used
                 total: root.memory.total
             }
 
-        }
+					}
+
+					Loader {
+						id: verbose
+						sourceComponent: coresC
+					}
 
         ListView {
             //onCountChanged: console.log("count:", count)
