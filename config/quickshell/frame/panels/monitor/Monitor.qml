@@ -68,7 +68,7 @@ Item {
 
         Content {
             anchors {
-                fill: shape
+                fill: parent
                 margins: path.r * 2
             }
 

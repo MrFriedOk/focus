@@ -11,41 +11,11 @@ Item {
     readonly property var cpu: content.cpu
     readonly property var disks: content.disks
     readonly property var memory: content.mem
-    readonly property var cores: cpu.cores
+		readonly property var cores: cpu.cores
 
-    anchors {
-        bottomMargin: D.General.radius * 5
-    }
-
-    Column {
-        spacing: 5
-
-        anchors {
-            fill: parent
-        }
-
-        Row {
-            height: 200
-            spacing: 50
-
-            C.ArcGauge {
-                icon: "cpu"
-                used: root.cpu.cpu_global
-                total: 100
-
-                MouseArea {
-                    hoverEnabled: true
-                    onClicked: delegate.toggle()
-
-                    anchors {
-                        fill: parent
-                    }
-
-                }
-
-            }
-
-						Rectangle {
+		Component {
+			id: coresC
+Rectangle {
 							function toggle(): void {
 								console.log("hi")
 								show = !show
@@ -69,6 +39,44 @@ Item {
                 }
 
             }
+		}
+
+    Column {
+        spacing: 5
+
+        anchors {
+            fill: parent
+        }
+
+        Row {
+            height: 200
+            spacing: 50
+
+            anchors {
+                left: parent.left
+                right: parent.right
+            }
+
+            C.ArcGauge {
+                icon: "cpu"
+                used: root.cpu.cpu_global
+                total: 100
+
+                MouseArea {
+                    hoverEnabled: true
+                    onClicked: delegate.toggle()
+
+                    anchors {
+                        fill: parent
+                    }
+
+                }
+
+							}
+
+							Loader {
+
+							}
 
             C.ArcGauge {
                 icon: "mem"
