@@ -43,23 +43,7 @@ Item {
 
 		}
 
-		Component {
-			id: coresC
-
-			Rectangle {
-
-				opacity: progress
-							
-                height: 100
-anchors {
-                    horizontalCenter: parent.horizontalCenter
-                    horizontalCenterOffset: 5
-                }
-								
-
-            }
-		}
-
+		
     Column {
         spacing: 15
 
@@ -109,7 +93,24 @@ anchors {
 						sourceComponent: switch (root.verboseScreen) {
 							case "cores" :
 							return coresC
-					}
+						}
+Component {
+			id: coresC
+
+			Rectangle {
+
+				opacity: parent.progress
+							
+                height: 100
+anchors {
+                    horizontalCenter: parent.horizontalCenter
+                    horizontalCenterOffset: 5
+                }
+								
+
+            }
+		}
+
 
 
 							property bool show: false
