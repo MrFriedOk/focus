@@ -13,12 +13,15 @@ Item {
     readonly property var memory: content.mem
     readonly property var cores: cpu.cores
 
+    anchors {
+        bottomMargin: D.General.radius * 5
+    }
+
     Column {
         spacing: 5
 
         anchors {
             fill: parent
-            bottomMargin: D.General.radius * 2
         }
 
         Row {

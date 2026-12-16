@@ -8,10 +8,8 @@ import QtQuick.Effects
 Item {
     id: root
 
-    property bool show: monitorArea.on || mArea.hovered
-
-    width: show ? 800 : D.General.bar.gap
-    height: show ? 600 : 400
+    width: D.Monitor.show ? 800 : D.General.bar.gap
+    height: D.Monitor.show ? 600 : 400
 
     Rectangle {
         height: 400
@@ -26,12 +24,12 @@ Item {
         }
 
         MouseArea {
+            //property bool on: false
+
             id: monitorArea
 
-            property bool on: false
-
             hoverEnabled: true
-            onClicked: on = true
+            onClicked: D.Monitor.on = true
 
             anchors {
                 fill: parent
@@ -53,7 +51,7 @@ Item {
 
         width: root.width + D.General.radius
         height: root.height
-        opacity: root.show ? 1 : 0
+        opacity: D.Monitor.show ? 1 : 0
 
         layer {
             enabled: true
@@ -62,7 +60,7 @@ Item {
         HoverHandler {
             id: mArea
 
-            onHoveredChanged: monitorArea.on = false
+            onHoveredChanged: D.Monitor.on = false //monitorArea.on = false
         }
 
         Content {

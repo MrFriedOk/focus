@@ -5,8 +5,10 @@ import QtQuick
 
 Singleton {
 	id: root
-		
-    property bool show: false //monitorArea.on || mArea.hovered
+
+	property bool on: false
+	property bool hovered: false
+    property bool show: on || hovered
 	property alias process: process
 
 	function cpuUpdate() {
