@@ -32,7 +32,7 @@ Item {
 				return
 			}
 			else
-			root.verboseScreen = screen;
+				root.verboseScreen = screen;
 
 		}
 
@@ -41,7 +41,8 @@ Item {
 
 			Rectangle {
 
-				opacity: parent.progress
+			Component.onCompleted: console.log("hi")
+				//opacity: parent.progress
 							
                 height: 100
 anchors {
@@ -72,10 +73,12 @@ anchors {
             C.ArcGauge {
                 icon: "cpu"
                 used: root.cpu.cpu_global
-                total: 100
+								total: 100
+								hovered: cpuArea.containsMouse
 
-                MouseArea {
-                    hoverEnabled: true
+								MouseArea {
+									id: cpuArea
+									hoverEnabled: true
                     onClicked: root.toggle("cores")
 
                     anchors {
@@ -96,7 +99,11 @@ anchors {
 
 					Loader {
 						id: verbose
-						sourceComponent: coresC
+						visible: !root.verboseScreen === "none"
+						sourceComponent: switch (root.verboseScreen) {
+							case "cores" :
+							return coresC
+					}
 
 
 							property bool show: false

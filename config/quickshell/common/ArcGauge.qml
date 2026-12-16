@@ -7,7 +7,8 @@ Item {
 
     required property real total
     required property real used
-    required property string icon
+		required property string icon
+		property bool hovered: false
 
 		//required property Component delegate
 		
@@ -17,7 +18,7 @@ Item {
 			
 		function arcPoint(radius: real, x: real, y: real, model: real, total: real) : var {
 			const center = [x,y];
-			const angle = (radius + model * ((Math.PI * 2)/total)+(15 * Math.PI/180));
+			const angle = (radius + model * ((Math.PI * 2)/total)+(105 * Math.PI/180));
 
 			const xNew = (center[0] + Math.cos(angle) * radius);
 			const yNew = (center[1] + Math.sin(angle) * radius);
@@ -79,7 +80,12 @@ Item {
 						horizontalCenterOffset: 5
 						horizontalCenter: parent.horizontalCenter
 					}
-					color: D.Theme.surfaceOn
+					color: root.hovered ? D.Theme.surfaceContainerHighest : D.Theme.surfaceOn
+					Behavior on color {
+						ColorAnimation {
+							duration: D.General.anim.dur
+						}
+					}
 					text: (root.quotient * 100).toFixed(2)
 
 					font{
@@ -90,6 +96,12 @@ Item {
 					
 				}
 				Text{
+color: root.hovered ? D.Theme.surfaceContainerHighest : D.Theme.surfaceOn
+					Behavior on color {
+						ColorAnimation {
+							duration: D.General.anim.dur
+						}
+					}
 anchors{
 						horizontalCenterOffset: 5
 						horizontalCenter: parent.horizontalCenter
