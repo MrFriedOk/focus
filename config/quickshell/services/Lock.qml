@@ -12,9 +12,14 @@ Scope {
     id: root
 
     PanelWindow {
-        z: 1
+        //z: 1
         visible: D.Lock.locked || D.Lock.enterAnim.running || D.Lock.exitAnim.running
         color: "transparent"
+
+        WlrLayershell {
+            layer: WlrLayer.Overlay
+            keyboardFocus: WlrKeyboardFocus.None
+        }
 
         anchors {
             top: true
@@ -28,9 +33,10 @@ Scope {
 
             id: animated
 
+            z: 1
             anchors.fill: parent
             rotation: 35
-            scale: 1
+            scale: 1.5
             //x: -1000
             //y: root.width + 1000
             color: D.Theme.primary
