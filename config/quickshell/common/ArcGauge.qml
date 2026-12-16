@@ -8,6 +8,8 @@ Item {
     required property real total
     required property real used
     required property string icon
+
+		property Component delegate
 		
 		readonly property int shapes: 50
 
@@ -31,7 +33,15 @@ Item {
     }
 
     width: 100
-    height: 100
+		height: 100
+
+		MouseArea {
+			anchors{
+				fill: parent
+			}
+			hoverEnabled: true
+			onClicked: root.delegate.toggle()
+		}
 
 		Repeater {
 			//ticks

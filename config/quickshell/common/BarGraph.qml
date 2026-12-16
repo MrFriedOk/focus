@@ -10,7 +10,7 @@ Item {
     required property var used
     required property var total
     required property var icon
-    readonly property real percentage: (used / total)
+    readonly property real percentage: ((used / total).toFixed(2) * 100)
 
     C.Text {
         z: 5
@@ -20,7 +20,7 @@ Item {
         horizontalAlignment: Text.AlignHCenter
 
         font {
-            weight: 800
+            weight: 700
         }
 
         anchors {
@@ -38,10 +38,35 @@ Item {
         }
 
         C.Text {
+            z: 2
             color: D.Theme.surfaceOn
-            text: String(root.total, root.used)
+            text: "%1 of %2".arg(Qt.locale().formattedDataSize(root.used)).arg(Qt.locale().formattedDataSize(root.total))
+            verticalAlignment: Text.AlignVCenter
+
+            font {
+                weight: 900
+            }
 
             anchors {
+                margins: D.General.radius
+                fill: parent
+            }
+
+        }
+
+        C.Text {
+            z: 2
+            color: D.Theme.surfaceOn
+            text: "%1%".arg(root.percentage)
+            verticalAlignment: Text.AlignVCenter
+            horizontalAlignment: Text.AlignRight
+
+            font {
+                weight: 900
+            }
+
+            anchors {
+                margins: D.General.radius
                 fill: parent
             }
 
