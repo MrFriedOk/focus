@@ -5,11 +5,17 @@ import qs.common as C
 import Quickshell.Widgets
 
 Rectangle {
+    //required property int index
+
+		function exec():void {
+			const entry = DesktopEntries.byId(root.modelData.id);
+			entry.execute();
+		}
+
     id: root
 
     readonly property bool filled: ListView.isCurrentItem
     required property var modelData
-    required property int index
 
     color: filled ? D.Theme.primary : "transparent"
     radius: D.General.radius

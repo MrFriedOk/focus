@@ -104,12 +104,14 @@ Item {
     }
 
     ListView {
+        //property int globalIndex: 0
+
         id: listView
 
-        property int globalIndex: 0
-
+        currentIndex: 0
         Keys.onDownPressed: decrementCurrentIndex() //listView.globalIndex = root.decrement(globalIndex)
         Keys.onUpPressed: incrementCurrentIndex() //listView.globalIndex = root.increment(globalIndex, model.length)
+        Keys.onEnterPressed: ListView.currentItem.exec()
         clip: true
         spacing: 5
         model: D.Desktop.entries
