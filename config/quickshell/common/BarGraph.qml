@@ -10,7 +10,8 @@ Item {
     required property var used
     required property var total
     required property var icon
-    readonly property real percentage: ((used / total).toFixed(2) * 100)
+    readonly property real quotient: (used / total)
+    readonly property int percentage: quotient.toFixed(2) * 100
 
     C.Text {
         z: 5
@@ -79,7 +80,7 @@ Item {
 
             Rectangle {
                 color: D.Theme.surfaceContainerLow
-                width: parent.width - (parent.width * root.percentage)
+                width: parent.width - (parent.width * root.quotient)
 
                 anchors {
                     top: parent.top
