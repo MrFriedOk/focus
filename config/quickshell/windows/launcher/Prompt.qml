@@ -162,6 +162,7 @@ Item {
             id: math
 
             Rectangle {
+                height: 50
             }
 
         }

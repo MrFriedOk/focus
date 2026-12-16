@@ -43,14 +43,6 @@ TextInput {
         weight: 3000
     }
 
-    Timer {
-        id: buffer
-
-        //running: true
-        interval: 250
-        onTriggered: root.cursorDelegate.animation.running = true
-    }
-
     Behavior on cursorPosition {
         NumberAnimation {
             duration: D.General.anim.durLong
@@ -65,13 +57,23 @@ TextInput {
         width: 2
         radius: width
 
+        Timer {
+            id: buffer
+
+            //running: true
+            interval: 250
+            onTriggered: animation.restart()
+        }
+
         Connections {
+            //delegate.opacity = 1;
+
             function onTextChanged() {
-                animation.running = false;
+                animation.stop();
                 buffer.start();
-                cursorDelegate.opacity = 1;
             }
 
+            target: root
         }
 
         SequentialAnimation {

@@ -7,7 +7,9 @@ import Quickshell.Widgets
 Rectangle {
     //required property int index
 
-		
+		Rectangle{
+			anchors.fill: parent
+		}
 
 		id: root
 
