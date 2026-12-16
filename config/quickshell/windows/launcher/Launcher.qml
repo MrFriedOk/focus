@@ -20,8 +20,7 @@ PanelWindow {
         bottom: D.General.bar.gap
     }
 
-    Item {
-        //visible: false
+    Shape {
         //visible: progress >= 1 ? true : false
 
         id: container
@@ -30,9 +29,13 @@ PanelWindow {
 
         height: parent.height * progress
 
+        Rectangle {
+            anchors.fill: parent
+        }
+        //visible: false
+
         anchors {
             bottom: parent.bottom
-            bottomMargin: D.General.bar.gap
             left: parent.left
             right: parent.right
         }
