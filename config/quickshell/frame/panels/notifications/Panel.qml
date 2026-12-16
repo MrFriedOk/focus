@@ -12,7 +12,8 @@ Item {
     property real progress: notif !== null ? 1 : 0
     readonly property var notif: D.Notifications.notif
     property int min: 125 + D.General.radius
-    property int max: C.Methods.clamp(min, textContainer.implicitHeight + D.General.radius) * progress
+    property int base: 150
+    property int max: C.Methods.clamp(min, base + textContainer.implicitHeight + D.General.radius) * progress
 
     onNotifChanged: {
         if (notif.urgency === NotificationUrgency.Critical)
@@ -133,11 +134,16 @@ Item {
         Item {
             id: textContainer
 
+            implicitHeight: bodyText.implicitHeight + summaryTxt.implicitHeight
+
             anchors {
                 fill: parent
+                margins: 10
             }
 
             C.PlaybackText {
+                id: summaryTxt
+
                 text: root.notif.summary
 
                 anchors {
