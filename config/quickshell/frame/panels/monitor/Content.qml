@@ -7,42 +7,18 @@ import Quickshell.Io
 Item {
     id: root
 
-    readonly property var content: process.stuff
+    readonly property var content: D.Monitor.process.stuff
     readonly property var cpu: content.cpu
     readonly property var disks: content.disks
     readonly property var memory: content.mem
     readonly property var cores: cpu.cores
-
-    Process {
-        //console.log(data);
-
-        id: process
-
-        property var stuff: ""
-
-        command: [Quickshell.shellPath("data/rust/monitor/monitor")]
-        running: true
-
-        stdout: SplitParser {
-            onRead: (out) => {
-                const data = JSON.parse(out);
-                process.stuff = data;
-            }
-        }
-
-        stderr: SplitParser {
-            onRead: (err) => {
-                console.log(err);
-            }
-        }
-
-    }
 
     Column {
         spacing: 5
 
         anchors {
             fill: parent
+            bottomMargin: D.General.radius * 2
         }
 
         Row {
@@ -63,7 +39,7 @@ Item {
 
         }
 
-        Repeater {
+        ListView {
             //onCountChanged: console.log("count:", count)
             ///onItemAdded: (index, item) => {
             //    return console.log("added", index);
@@ -71,6 +47,17 @@ Item {
             //onModelChanged: console.log("model:", typeof model, Array.isArray(model), model ? model.length : "none")
 
             model: root.disks
+            height: 500
+            spacing: 5
+
+            Rectangle {
+                anchors.fill: parent
+            }
+
+            anchors {
+                left: parent.left
+                right: parent.right
+            }
 
             delegate: C.BarGraph {
                 required property var modelData

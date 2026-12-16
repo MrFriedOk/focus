@@ -5,6 +5,10 @@ import QtQuick
 
 Singleton {
 	id: root
+		
+    property bool show: false //monitorArea.on || mArea.hovered
+	property alias process: process
+
 	function cpuUpdate() {
 					cpuF.reload();
 					const f = cpuF.text().split("\n")[0].trim().split(/\s+/).slice(1).map(Number)
@@ -34,6 +38,31 @@ Singleton {
 
 
 	}
+
+Process {
+        //console.log(data);
+
+        id: process
+
+        property var stuff: ""
+
+        command: [Quickshell.shellPath("data/rust/monitor/monitor")]
+        running: true
+
+        stdout: SplitParser {
+            onRead: (out) => {
+                const data = JSON.parse(out);
+                process.stuff = data;
+            }
+        }
+
+        stderr: SplitParser {
+            onRead: (err) => {
+                console.log(err);
+            }
+        }
+
+    }
 
 	property real cpu: 0
 	property list<real> cpuHist: []
