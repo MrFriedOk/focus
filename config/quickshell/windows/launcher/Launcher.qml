@@ -24,7 +24,6 @@ PanelWindow {
             if (root.visible)
                 root.visible = false;
 
-            root.show = !root.show;
         }
     }
 
@@ -33,7 +32,8 @@ PanelWindow {
             buffer.restart();
             if (!root.visible)
                 root.visible = true;
-
+            else
+                root.show = !root.show;
         }
 
         target: D.Launcher

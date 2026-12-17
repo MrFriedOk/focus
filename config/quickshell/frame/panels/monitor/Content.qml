@@ -33,7 +33,7 @@ Item {
 		readonly property bool none: content === null || cpu === null || disks === null || memory === null || cores === null
 
 		function toggle(screen: string): void {
-			console.log(screen)
+			//console.log(screen)
 			if (screen === root.verboseScreen) {
 				root.verboseScreen = "none"
 				return
@@ -90,6 +90,8 @@ Item {
 					Loader {
 						id: verbose
 						visible: !(root.verboseScreen === "none")
+						//item.height: parent.progress
+						//property real progress: visible ? 1 : 0
 						sourceComponent: switch (root.verboseScreen) {
 							case "cores" :
 							return coresC
@@ -99,7 +101,10 @@ Component {
 
 			Rectangle {
 
-				opacity: parent.progress
+				Component.onCompleted: show = true
+property bool show: false
+							property real progress: show ? 1 : 0
+				opacity: progress//verbose.progress //parent.progress
 							
                 height: 100
 anchors {
@@ -113,8 +118,7 @@ anchors {
 
 
 
-							property bool show: false
-							property real progress: show ? 1 : 0
+						
 							Behavior on progress {
 								NumberAnimation {
 									duration: D.General.anim.durLong
