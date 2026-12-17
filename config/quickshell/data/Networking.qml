@@ -10,6 +10,8 @@ Singleton {
 	readonly property bool wifiHardware: Networking.wifiHardwareEnabled
 	readonly property bool wifi: Networking.wifiEnabled && wifiHardware
 	readonly property var devices: Networking.devices
+	property var device: null
+	readonly property var networks: device ? device.networks : null
 
 	readonly property BluetoothAdapter btAdapter: Bluetooth.defaultAdapter
 
@@ -44,5 +46,9 @@ Singleton {
 		root.btAdapter.enabled = !root.btAdapter.enabled
 	}
 
+	function switchDev(device: NetworkDevice): void {
+		root.device = device
+		console.log(device)
+	}
 	//idk
 }

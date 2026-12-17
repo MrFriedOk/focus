@@ -190,6 +190,7 @@ Item {
                     id: deviceArea
 
                     hoverEnabled: true
+                    onClicked: D.Networking.switchDev(delegateRt.modelData)
 
                     anchors {
                         fill: parent
