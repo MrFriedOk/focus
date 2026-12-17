@@ -87,6 +87,7 @@ Shape {
 
                 Behavior on height {
                     NumberAnimation {
+                        //easing.type: Easing.InOutQuad
                         duration: D.General.anim.dur + 20
                     }
 

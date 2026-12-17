@@ -149,7 +149,7 @@ Item {
     }
 
     Item {
-        id: devicesList
+        id: devicesListContainer
 
         height: root.height * (2 / 3) - root.btnSize
 
@@ -178,8 +178,11 @@ Item {
         }
 
         ListView {
+            id: devicesList
+
             spacing: 5
             model: D.Networking.btAdapter.devices
+            ListView.onRemove: removeAnim.start()
 
             anchors {
                 topMargin: root.btnSize + 5
@@ -200,10 +203,34 @@ Item {
                     right: parent.right
                 }
 
+                SequentialAnimation {
+                    id: removeAnim
+
+                    PropertyAction {
+                        target: devicesList
+                        property: "ListView.delayRemove"
+                        value: true
+                    }
+
+                    NumberAnimation {
+                        target: delegateRt
+                        property: "x"
+                        to: 100
+                    }
+
+                    PropertyAction {
+                        target: devicesList
+                        property: "ListView.delayRemove"
+                        value: false
+                    }
+
+                }
+
                 MouseArea {
                     id: deviceArea
 
                     hoverEnabled: true
+                    onClicked: delegateRt.modelData.connect()
 
                     anchors {
                         fill: parent
