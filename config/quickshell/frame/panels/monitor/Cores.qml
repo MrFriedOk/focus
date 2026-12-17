@@ -56,10 +56,33 @@ Rectangle {
                     animate: false
                 }
 
-                C.Text {
-                    horizontalAlignment: Text.AlignLeft
-                    verticalAlignment: Text.AlignVCenter
-                    text: "%1%".arg(delegateRt.modelData.toFixed(0))
+                Item {
+                    anchors {
+                        right: parent.right
+                    }
+
+                    C.Text {
+                        horizontalAlignment: Text.AlignLeft
+                        verticalAlignment: Text.AlignVCenter
+                        text: "%1".arg(delegateRt.modelData.toFixed(0))
+
+                        anchors {
+                            fill: parent
+                        }
+
+                    }
+
+                    C.Text {
+                        horizontalAlignment: Text.AlignLeft
+                        verticalAlignment: Text.AlignVCenter
+                        text: "%"
+
+                        anchors {
+                            fill: parent
+                        }
+
+                    }
+
                 }
 
             }
