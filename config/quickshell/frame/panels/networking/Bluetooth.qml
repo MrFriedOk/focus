@@ -33,6 +33,20 @@ Item {
     }
 
     Rectangle {
+        id: stateInfo
+
+        radius: height
+        width: 100
+
+        anchors {
+            margins: 10
+            top: parent.top
+            left: parent.left
+        }
+
+    }
+
+    Rectangle {
         id: close
 
         width: root.btnSize
