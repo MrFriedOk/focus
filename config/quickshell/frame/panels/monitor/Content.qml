@@ -3,7 +3,7 @@ import QtQuick
 import qs.data as D
 import qs.common as C
 import Quickshell.Io
-
+import "."
 Item {
 	Rectangle {
 		anchors{
@@ -96,35 +96,13 @@ Item {
 							case "cores" :
 							return coresC
 						}
-Component {
-			id: coresC
+					Component {
+						id: coresC
+						Cores{
+							cores: root.cores
 
-			Rectangle {
-
-				Component.onCompleted: show = true
-property bool show: false
-							property real progress: show ? 1 : 0
-				opacity: progress//verbose.progress //parent.progress
-							
-                height: 100
-anchors {
-                    horizontalCenter: parent.horizontalCenter
-                    horizontalCenterOffset: 5
-                }
-								
-
-            }
-		}
-
-
-
-						
-							Behavior on progress {
-								NumberAnimation {
-									duration: D.General.anim.durLong
-
-								}
-							}
+						}
+					}
 						anchors{
 							left: parent.left
 							right: parent.right
