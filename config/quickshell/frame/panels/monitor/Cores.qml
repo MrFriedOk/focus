@@ -18,6 +18,9 @@ Rectangle {
 
     GridView {
         model: root.cores
+        cellWidth: root.width / 7
+        cellHeight: 20
+        clip: true
 
         anchors {
             fill: parent
@@ -30,8 +33,19 @@ Rectangle {
             required property var modelData
             required property int index
 
-            C.Text {
-                text: "c%1".arg(delegateRt.index)
+            Row {
+                spacing: 3
+
+                anchors {
+                    fill: parent
+                    leftMargin: 10
+                    rightMargin: leftMargin
+                }
+
+                C.Text {
+                    text: "c%1".arg(delegateRt.index)
+                }
+
             }
 
         }
