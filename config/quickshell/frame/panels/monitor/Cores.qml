@@ -17,6 +17,7 @@ Rectangle {
     color: D.Theme.surfaceContainer
 
     GridView {
+        reuseItems: true
         model: root.cores
         cellWidth: root.width / 7
         cellHeight: 20
@@ -24,7 +25,11 @@ Rectangle {
 
         anchors {
             fill: parent
-            margins: 5
+            //margins: 5
+            topMargin: 10
+            bottomMargin: 10
+            leftMargin: 20
+            rightMargin: 20
         }
 
         delegate: Item {
@@ -33,17 +38,28 @@ Rectangle {
             required property var modelData
             required property int index
 
+            Rectangle {
+                anchors.fill: parent
+            }
+
             Row {
                 spacing: 3
 
                 anchors {
                     fill: parent
-                    leftMargin: 10
-                    rightMargin: leftMargin
                 }
 
                 C.Text {
+                    horizontalAlignment: Text.AlignRight
+                    verticalAlignment: Text.AlignVCenter
                     text: "c%1".arg(delegateRt.index)
+                    animate: false
+                }
+
+                C.Text {
+                    horizontalAlignment: Text.AlignLeft
+                    verticalAlignment: Text.AlignVCenter
+                    text: "%1%".arg(delegateRt.modelData.toFixed(0))
                 }
 
             }
