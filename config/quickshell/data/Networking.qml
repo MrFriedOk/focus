@@ -2,6 +2,7 @@ pragma Singleton
 import Quickshell
 import QtQuick
 import Quickshell.Networking
+import Quickshell.Bluetooth
 import "../frame/panels/networking"
 Singleton {
 	id: root
@@ -9,6 +10,8 @@ Singleton {
 	readonly property bool wifiHardware: Networking.wifiHardwareEnabled
 	readonly property bool wifi: Networking.wifiEnabled && wifiHardware
 	readonly property var devices: Networking.devices
+
+	readonly property BluetoothAdapter btAdapter: Bluetooth.defaultAdapter
 
 	property bool bluetoothPanel: false
 	property bool networkPanel: false
@@ -35,6 +38,10 @@ Singleton {
 
 	function stateToString(state: var): string {
 		console.log(ConnectionState[state])
+	}
+
+	function toggleBt(): void {
+		root.btAdapter.enabled = !root.btAdapter.enabled
 	}
 
 	//idk

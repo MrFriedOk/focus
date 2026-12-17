@@ -12,6 +12,7 @@ Singleton {
     property bool locked: false
     property bool failed: false
     readonly property Animation
+    //property alias enterAnim: enter
     enterAnim: SequentialAnimation {
         NumberAnimation {
             target: root
