@@ -94,6 +94,8 @@ Item {
 
                     function onActiveChanged() {
                         input.text = "";
+                        D.Desktop.entries.meth = null;
+                        D.Desktop.entries = null;
                     }
 
                     target: D.Launcher
@@ -127,14 +129,19 @@ Item {
         }
 
         C.Text {
+            //elide: true
+
             id: mathItem
 
+            visible: D.Desktop.entries.meth
             text: D.Desktop.entries.meth
             verticalAlignment: Text.AlignVCenter
             horizontalAlignment: Text.AlignHCenter
+            animate: false
 
             anchors {
                 fill: parent
+                margins: D.General.radius
             }
 
             font {
