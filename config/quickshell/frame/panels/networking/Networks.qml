@@ -37,9 +37,10 @@ Rectangle {
                 spacing: 10
 
                 C.Text {
+                    minimumPixelSize: 100
                     horizontalAlignment: Text.AlignRight
                     verticalAlignment: Text.AlignVCenter
-                    text: delegateRt.modelData.name
+                    text: (delegateRt.modelData.name).toLowerCase()
 
                     font {
                         pointSize: 16
@@ -47,8 +48,21 @@ Rectangle {
 
                 }
 
+                C.Text {
+                    horizontalAlignment: Text.AlignLeft
+                    verticalAlignment: Text.AlignVCenter
+                    text: (D.Networking.stateToString(delegateRt.modelData.state))
+                }
+
             }
 
+        }
+
+    }
+
+    Behavior on color {
+        ColorAnimation {
+            duration: D.General.anim.durLong
         }
 
     }

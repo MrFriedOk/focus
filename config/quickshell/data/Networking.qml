@@ -40,8 +40,9 @@ Singleton {
 		Networking.checkConnectivity();
 	}
 
-	function stateToString(state: var): string {
-		console.log(ConnectionState[state])
+	function stateToString(state: ConnectionState): string {
+		return ConnectionState.toString(state);
+		//console.log(ConnectionState[state])
 	}
 
 	function toggleBt(): void {
