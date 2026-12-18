@@ -10,7 +10,7 @@ ClippingRectangle {
 
     required property real total
     required property real used
-    readonly property int percentage: (used / total).toFixed(2) * 100
+    readonly property real quotient: (used / total)
     required property int size
     property color fillColor: D.Theme.primary
 
@@ -27,7 +27,6 @@ ClippingRectangle {
     Shape {
         height: root.size
         width: root.size
-        Component.onCompleted: console.log(root.percentage)
 
         anchors {
             fill: parent
@@ -36,14 +35,16 @@ ClippingRectangle {
         ShapePath {
             strokeWidth: -1
             fillColor: root.fillColor
+            startX: root.size / 2
+            startY: root.size / 2
 
             PathAngleArc {
                 centerY: root.size / 2
                 centerX: root.size / 2
                 radiusX: (root.size / 2) + 1
                 radiusY: (root.size / 2) + 1
-                startAngle: 0
-                sweepAngle: 360 * 0.2 //root.percentage
+                startAngle: -90
+                sweepAngle: 360 * root.quotient
             }
 
         }
