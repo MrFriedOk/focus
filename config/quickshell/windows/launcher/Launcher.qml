@@ -5,6 +5,15 @@ import QtQuick.Shapes
 import "./playback"
 
 PanelWindow {
+    //Timer {
+    //    id: buffer
+    //    interval: 250
+    //    onTriggered: {
+    //        if (root.visible)
+    //            root.visible = false;
+    //    }
+    //}
+
     id: root
 
     property bool show: false
@@ -16,24 +25,47 @@ PanelWindow {
     height: 500
     exclusionMode: ExclusionMode.Ignore
 
-    Timer {
-        id: buffer
+    SequentialAnimation {
+        id: enterAnim
 
-        interval: 250
-        onTriggered: {
-            if (root.visible)
+        ScriptAction {
+            script: root.visible = true
+        }
+
+        ScriptAction {
+            script: root.show = true
+        }
+
+    }
+
+    SequentialAnimation {
+        id: exitAnim
+
+        readonly property bool match: container.progress === 0
+
+        onMatchChanged: {
+            if (match)
                 root.visible = false;
 
         }
+
+        ScriptAction {
+            script: root.show = false
+        }
+
     }
 
     Connections {
+        //buffer.restart();
+        // if (!root.visible)
+        //     root.visible = true;
+        //        //     root.show = !root.show;
+
         function onActiveChanged() {
-            buffer.restart();
-            if (!root.visible)
-                root.visible = true;
+            if (root.visible)
+                exitAnim.start();
             else
-                root.show = !root.show;
+                enterAnim.start();
         }
 
         target: D.Launcher
@@ -48,6 +80,12 @@ PanelWindow {
     }
 
     Shape {
+        //	states: [
+        //		State {
+        //				name: "dismiss"
+        //			when:
+        //		}
+        //	]
         //visible: progress >= 1 ? true : false
         //visible: false
 
