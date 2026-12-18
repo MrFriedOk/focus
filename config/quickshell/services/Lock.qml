@@ -29,12 +29,25 @@ Scope {
             id: animated
 
             z: 1
-            anchors.fill: parent
             rotation: 35
             scale: 1.5
-            x: -1000 // * D.Lock.progress
-            y: 1000
+            x: 0 //-1000 //* D.Lock.progress
+            y: 0 //1000 //* D.Lock.progress
             color: D.Theme.primary
+            states: [
+                State {
+                    name: "in"
+                    when: D.Lock.lockedChanged
+
+                    PropertyChanges {
+                        animated {
+                            x: 0
+                        }
+
+                    }
+
+                }
+            ]
 
             Behavior on x {
                 NumberAnimation {
