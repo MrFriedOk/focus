@@ -9,9 +9,9 @@ import Quickshell.Services.Pam
 Scope {
     //property alias text: lockScreen.text
 
-    id: root
-
     PanelWindow {
+        id: root
+
         //z: 1
         visible: D.Lock.locked || D.Lock.enterAnim.running || D.Lock.exitAnim.running
         color: "transparent"
@@ -28,20 +28,39 @@ Scope {
 
             id: animated
 
+            width: root.width
+            height: root.height
             z: 1
             rotation: 35
-            scale: 1.5
-            x: 0 //-1000 //* D.Lock.progress
-            y: 0 //1000 //* D.Lock.progress
+            scale: 3
+            x: root.width * 3
+            y: -root.height * 3
             color: D.Theme.primary
             states: [
                 State {
                     name: "in"
-                    when: D.Lock.lockedChanged
+                    when: D.Lock.progress > 0 //D.Lock.lockedChanged
 
                     PropertyChanges {
                         animated {
-                            x: 0
+                            x: -root.width
+                            y: root.height
+                        }
+
+                    }
+
+                }
+            ]
+            transitions: [
+                Transition {
+                    from: ""
+                    to: "in"
+
+                    ParallelAnimation {
+                        NumberAnimation {
+                            properties: "x,y"
+                            duration: D.General.anim.durLong + 300
+                            easing: Easing.InOutQuad
                         }
 
                     }
