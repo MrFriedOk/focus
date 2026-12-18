@@ -10,7 +10,7 @@ ClippingRectangle {
 
     required property real total
     required property real used
-    readonly property real quotient: (used / total)
+    property real quotient: (used / total)
     required property int r
     property color fillColor: D.Theme.primary
 
@@ -41,6 +41,13 @@ ClippingRectangle {
                 sweepAngle: 360 * root.quotient
             }
 
+        }
+
+    }
+
+    Behavior on quotient {
+        NumberAnimation {
+            duration: D.General.anim.dur
         }
 
     }

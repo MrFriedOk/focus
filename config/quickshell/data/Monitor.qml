@@ -9,34 +9,44 @@ Singleton {
 	property bool on: false
 	property bool hovered: false
     property bool show: on || hovered
-	property alias process: process
+		property alias process: process
 
-	function cpuUpdate() {
+		Component.onCompleted: memInit()
+
+	function cpuUpdate(): void {
 					cpuF.reload();
 					const f = cpuF.text().split("\n")[0].trim().split(/\s+/).slice(1).map(Number)
 
-            const idle = f[3] + f[4]                       // idle + iowait
+            //const idle = f[3] + f[4]                       // idle + iowait
             const total = f.reduce((a, b) => a + b, 0)
             const dTotal = total - root._prevTotal
-            const dIdle = idle - root._prevIdle //deltas
-            if (dTotal > 0) root.cpu = 1 - dIdle / dTotal //is delta greater than 0?
+            //const dIdle = idle - root._prevIdle //deltas
+            //if (dTotal > 0) root.cpu = 1 - dIdle / dTotal //is delta greater than 0?
             root._prevTotal = total
-            root._prevIdle = idle
-            root.cpuHist = [...root.cpuHist, root.cpu].slice(-60)
+            //root._prevIdle = idle
+						//root.cpuHist = [...root.cpuHist, root.cpu].slice(-60)
+						console.log(dTotal)
 					}
 
-	function memUpdate() {
+					function memInit(): void {
+						memF.reload();
+						const total = (memF.text().split("\n")[0].trim().split(/\s/).slice(1).map(Number)[6])
+
+						root.memTotal = total
+					}
+
+	function memUpdate(): void {
 		memF.reload()
-		const total = (memF.text().split("\n")[0].trim().split(/\s/).slice(1).map(Number))[6]
+		//const total = (memF.text().split("\n")[0].trim().split(/\s/).slice(1).map(Number))[6]
 		//const free = (memF.text().split("\n")[1].trim().split(/\s/).slice(1).map(Number))[8]\
 		const avail = (memF.text().split("\n")[2].trim().split(/\s/).slice(1).map(Number))[2]
-		const used = (1 - avail/total).toFixed(5)
+		const used = (1 - avail/root.memTotal).toFixed(5)
 
 		//console.log(used,"\n",root.memHist,"\n",avail)
 
 		root.mem = used
 
-		root.memHist = [...root.memHist, root.mem].slice(-60) //add new mem value on top of all others
+		//root.memHist = [...root.memHist, root.mem].slice(-60) //add new mem value on top of all others
 
 
 	}
@@ -66,12 +76,13 @@ Process {
 
     }
 
-	property real cpu: 0
-	property list<real> cpuHist: []
+		property real cpu: 0
+		property real memTotal: 0
+	//property list<real> cpuHist: []
 	property real _prevTotal: 0
-	property real _prevIdle: 0
+	//property real _prevIdle: 0
 
-	property list<real> memHist: []
+	//property list<real> memHist: []
 	property real mem: 0
 
 	FileView{
