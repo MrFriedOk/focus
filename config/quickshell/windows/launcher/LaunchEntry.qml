@@ -6,17 +6,12 @@ import Quickshell.Widgets
 
 Rectangle {
     //required property int index
+    //function exec():void {
+    //		const entry = DesktopEntries.byId(root.modelData.id);
+    //		entry.execute();
+    //}
 
-		Rectangle{
-			anchors.fill: parent
-		}
-
-		id: root
-
-		function exec():void {
-				const entry = DesktopEntries.byId(root.modelData.id);
-				entry.execute();
-		}
+    id: root
 
     readonly property bool filled: ListView.isCurrentItem
     required property var modelData
@@ -26,7 +21,13 @@ Rectangle {
     height: 50
     Component.onCompleted: animation.start()
 
+    Rectangle {
+        anchors.fill: parent
+    }
+
     ParallelAnimation {
+        id: animation
+
         PropertyAnimation {
             target: root
             property: "x"
@@ -35,8 +36,6 @@ Rectangle {
             from: -2
             to: 0
         }
-
-        id: animation
 
         PropertyAnimation {
             target: root

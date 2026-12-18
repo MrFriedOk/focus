@@ -112,36 +112,12 @@ Item {
 
     }
 
-    ListView {
-        //property int globalIndex: 0
-
-        id: listView
-
-        delegateModelAccess: DelegateModel.ReadOnly
-        currentIndex: 0
-        //onCurrentIndexChanged: console.log(currentIndex)
-        Keys.onDownPressed: decrementCurrentIndex()
-        //listView.globalIndex = root.decrement(globalIndex)
-        Keys.onUpPressed: incrementCurrentIndex()
-        //listView.globalIndex = root.increment(globalIndex, model.length)
-        Keys.onEnterPressed: ListView.currentItem.exec()
-        clip: true
-        spacing: 5
-        model: {
-            if (D.Desktop.entries.items)
-                return D.Desktop.entries.items;
-
+    Loader {
+        sourceComponent: {
             if (D.Desktop.entries.meth)
-                return D.Desktop.entries.meth;
-
-        }
-        delegate: {
-            if (D.Desktop.entries.meth)
-                return math;
-
-            if (D.Desktop.entries.items)
-                return launcherEntry;
-
+                mathItem;
+            else
+                listView;
         }
 
         anchors {
@@ -150,19 +126,58 @@ Item {
             topMargin: 90
         }
 
-        Component {
-            id: launcherEntry
+        ListView {
+            //property int globalIndex: 0
 
-            LaunchEntry {
+            id: listView
+
+            delegateModelAccess: DelegateModel.ReadOnly
+            //currentIndex: 0
+            //onCurrentIndexChanged: console.log(currentIndex)
+            Keys.onDownPressed: decrementCurrentIndex()
+            onCurrentIndexChanged: console.log(listView.currentItem)
+            //listView.globalIndex = root.decrement(globalIndex)
+            Keys.onUpPressed: incrementCurrentIndex()
+            //listView.globalIndex = root.increment(globalIndex, model.length)
+            Keys.onEnterPressed: D.Launcher.exec(ListView.currentItem.id)
+            clip: true
+            spacing: 5
+            model: {
+                if (D.Desktop.entries.items)
+                    return D.Desktop.entries.items;
+
+                if (D.Desktop.entries.meth)
+                    return D.Desktop.entries.meth;
+
+            }
+            delegate: {
+                if (D.Desktop.entries.meth)
+                    return math;
+
+                if (D.Desktop.entries.items)
+                    return launcherEntry;
+
             }
 
-        }
+            anchors {
+                fill: parent
+            }
 
-        Component {
-            id: math
+            Component {
+                id: launcherEntry
 
-            Rectangle {
-                height: 50
+                LaunchEntry {
+                }
+
+            }
+
+            Component {
+                id: math
+
+                Rectangle {
+                    height: 50
+                }
+
             }
 
         }
