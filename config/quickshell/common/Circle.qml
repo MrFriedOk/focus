@@ -3,11 +3,11 @@ import Quickshell
 import QtQuick
 import qs.common as C
 import QtQuick.Shapes
+import Quickshell.Widgets
 
-Shape {
+ClippingRectangle {
     id: root
 
-    property alias empty: empty
     required property real total
     required property real used
     readonly property int percentage: (used / total).toFixed(2) * 100
@@ -16,32 +16,36 @@ Shape {
 
     height: size
     width: size
-    Component.onCompleted: console.log(percentage)
+    z: -1
+    radius: size
+    color: D.Theme.surfaceContainerLow
 
-    Rectangle {
-        id: empty
+    layer {
+        enabled: true
+    }
 
-        z: -1
-        radius: root.size
-        color: D.Theme.surfaceContainerLow
+    Shape {
+        height: root.size
+        width: root.size
+        Component.onCompleted: console.log(percentage)
 
         anchors {
             fill: parent
         }
 
-    }
+        ShapePath {
+            strokeWidth: -1
+            fillColor: root.fillColor
 
-    ShapePath {
-        strokeWidth: -1
-        fillColor: root.fillColor
+            PathAngleArc {
+                centerY: root.size / 2
+                centerX: root.size / 2
+                radiusX: (root.size / 2) + 1
+                radiusY: (root.size / 2) + 1
+                startAngle: 0
+                sweepAngle: 360 * root.percentage
+            }
 
-        PathAngleArc {
-            centerY: root.size / 2
-            centerX: root.size / 2
-            radiusX: root.size / 2
-            radiusY: root.size / 2
-            startAngle: 0
-            sweepAngle: 360 * root.percentage
         }
 
     }
