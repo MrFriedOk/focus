@@ -134,117 +134,126 @@ Item {
 
     }
 
-    Item {
-        id: devicesList
-
-        height: root.height * (2 / 3) - root.btnSize
-
-        C.Text {
-            text: "devices"
-            color: D.Theme.surfaceOn
-            horizontalAlignment: Text.AlignHCenter
-
-            anchors {
-                left: parent.left
-                right: parent.right
-                top: parent.top
-            }
-
-            font {
-                pointSize: 14
-            }
-
-        }
+    Loader {
+        sourceComponent: devicesList
 
         anchors {
-            margins: 15
-            bottom: parent.bottom
             left: parent.left
             right: parent.right
+            top: parent.top
         }
 
-        ListView {
-            spacing: 5
-            model: D.Networking.devices
+        Item {
+            id: devicesList
 
-            anchors {
-                topMargin: root.btnSize + 5
-                fill: parent
-            }
+            height: root.height * (2 / 3) - root.btnSize
 
-            delegate: Rectangle {
-                id: delegateRt
+            C.Text {
+                text: "devices"
+                color: D.Theme.surfaceOn
+                horizontalAlignment: Text.AlignHCenter
 
-                required property var modelData
-
-                height: 40
-                radius: D.General.radius
-                color: deviceArea.containsMouse ? D.Theme.surfaceContainerHigh : D.Theme.surfaceContainerLow
+                font {
+                    pointSize: 14
+                }
 
                 anchors {
-                    left: parent.left
-                    right: parent.right
+                    fill: parent
                 }
 
-                MouseArea {
-                    id: deviceArea
+            }
 
-                    hoverEnabled: true
-                    onClicked: D.Networking.switchDev(delegateRt.modelData)
+            anchors {
+                margins: 15
+                bottom: parent.bottom
+                left: parent.left
+                right: parent.right
+            }
+
+            ListView {
+                spacing: 5
+                model: D.Networking.devices
+
+                anchors {
+                    topMargin: root.btnSize + 5
+                    fill: parent
+                }
+
+                delegate: Rectangle {
+                    id: delegateRt
+
+                    required property var modelData
+
+                    height: 40
+                    radius: D.General.radius
+                    color: deviceArea.containsMouse ? D.Theme.surfaceContainerHigh : D.Theme.surfaceContainerLow
 
                     anchors {
-                        fill: parent
+                        left: parent.left
+                        right: parent.right
                     }
 
-                }
+                    MouseArea {
+                        id: deviceArea
 
-                Row {
-                    spacing: 10
-
-                    anchors {
-                        fill: parent
-                        leftMargin: D.General.radius
-                    }
-
-                    C.Text {
-                        text: delegateRt.modelData.name
-                        animate: false
-                        color: D.Theme.surfaceOn
-                        verticalAlignment: Text.AlignVCenter
+                        hoverEnabled: true
+                        onClicked: D.Networking.switchDev(delegateRt.modelData)
 
                         anchors {
-                            bottom: parent.bottom
-                            top: parent.top
-                        }
-
-                        font {
-                            pointSize: 12
+                            fill: parent
                         }
 
                     }
 
-                    C.Text {
-                        text: D.Networking.stateToString(delegateRt.modelData.state)
-                        animate: false
-                        color: D.Theme.surfaceOn
-                        verticalAlignment: Text.AlignVCenter
+                    Row {
+                        spacing: 10
 
                         anchors {
-                            bottom: parent.bottom
-                            top: parent.top
+                            fill: parent
+                            leftMargin: D.General.radius
                         }
 
-                        font {
-                            pointSize: 12
+                        C.Text {
+                            text: delegateRt.modelData.name
+                            animate: false
+                            color: D.Theme.surfaceOn
+                            verticalAlignment: Text.AlignVCenter
+
+                            anchors {
+                                bottom: parent.bottom
+                                top: parent.top
+                            }
+
+                            font {
+                                pointSize: 12
+                            }
+
+                        }
+
+                        C.Text {
+                            text: D.Networking.stateToString(delegateRt.modelData.state)
+                            animate: false
+                            color: D.Theme.surfaceOn
+                            verticalAlignment: Text.AlignVCenter
+
+                            anchors {
+                                bottom: parent.bottom
+                                top: parent.top
+                            }
+
+                            font {
+                                pointSize: 12
+                            }
+
                         }
 
                     }
 
-                }
+                    Behavior on color {
+                        ColorAnimation {
+                            duration: D.General.anim.dur
+                        }
 
-                Behavior on color {
-                    ColorAnimation {
-                        duration: D.General.anim.dur
                     }
 
                 }

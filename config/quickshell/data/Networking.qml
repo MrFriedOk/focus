@@ -48,7 +48,7 @@ Singleton {
 
 	function switchDev(device: NetworkDevice): void {
 		root.device = device
-		console.log(device)
+		//console.log(device)
 	}
 	//idk
 }
