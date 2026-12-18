@@ -12,7 +12,7 @@ ClippingRectangle {
     required property real used
     property real quotient: (used / total)
     required property int r
-    property color fillColor: D.Theme.primary
+    property color fillColor: (quotient >= 0.8) ? D.Theme.error : D.Theme.primary
 
     height: r * 2
     width: r * 2

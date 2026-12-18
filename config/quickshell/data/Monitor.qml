@@ -25,7 +25,7 @@ Singleton {
 						root._prevTotal = total
             root._prevIdle = idle
 						//root.cpuHist = [...root.cpuHist, root.cpu].slice(-60)
-						//console.log(dTotal)
+						console.log(root.cpu)
 					}
 
 					function memInit(): void {
