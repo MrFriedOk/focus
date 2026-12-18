@@ -10,6 +10,7 @@ import qs.common as C
 import qs.data as D
 
 C.Circle {
+    Component.onCompleted: D.Monitor.memInit()
     total: D.Monitor.memTotal
     used: D.Monitor.mem
     r: height / 2

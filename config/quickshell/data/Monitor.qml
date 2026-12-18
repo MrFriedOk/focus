@@ -11,7 +11,7 @@ Singleton {
     property bool show: on || hovered
 		property alias process: process
 
-		Component.onCompleted: memInit()
+		//Component.onCompleted: memInit()
 
 	function cpuUpdate(): void {
 					cpuF.reload();
@@ -30,8 +30,9 @@ Singleton {
 
 					function memInit(): void {
 						memF.reload();
-						const total = (memF.text().split("\n")[0].trim().split(/\s/).slice(1).map(Number)[6])
+						const total = (memF.text().split("\n")[0].trim().split(/\s/).slice(1).map(Number))[6]
 
+						console.log(total)
 						root.memTotal = total
 					}
 
@@ -45,6 +46,8 @@ Singleton {
 		//console.log(used,"\n",root.memHist,"\n",avail)
 
 		root.mem = used
+
+		//console.log(root.mem, root.memTotal)
 
 		//root.memHist = [...root.memHist, root.mem].slice(-60) //add new mem value on top of all others
 
