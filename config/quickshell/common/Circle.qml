@@ -29,9 +29,10 @@ ClippingRectangle {
             strokeWidth: -1
             fillColor: root.fillColor
             startX: root.r
-            startY: root.r * 2
+            startY: root.r
 
             PathAngleArc {
+                moveToStart: false
                 centerY: root.r
                 centerX: root.r
                 radiusX: (root.r) + 1
