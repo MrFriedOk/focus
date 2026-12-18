@@ -9,8 +9,8 @@ import qs.data as D
 import QtQuick
 
 C.Circle {
-    total: 1
-    used: 0.6
+    total: D.Monitor.cpu
+    used: D.Monitor._prevTotal
     r: height / 2
 
     anchors {

@@ -17,15 +17,15 @@ Singleton {
 					cpuF.reload();
 					const f = cpuF.text().split("\n")[0].trim().split(/\s+/).slice(1).map(Number)
 
-            //const idle = f[3] + f[4]                       // idle + iowait
+            const idle = f[3] + f[4]                       // idle + iowait
             const total = f.reduce((a, b) => a + b, 0)
             const dTotal = total - root._prevTotal
-            //const dIdle = idle - root._prevIdle //deltas
-            //if (dTotal > 0) root.cpu = 1 - dIdle / dTotal //is delta greater than 0?
-            root._prevTotal = total
-            //root._prevIdle = idle
+            const dIdle = idle - root._prevIdle //deltas
+            if (dTotal > 0) root.cpu = 1 - dIdle / dTotal //is delta greater than 0?
+						root._prevTotal = total
+            root._prevIdle = idle
 						//root.cpuHist = [...root.cpuHist, root.cpu].slice(-60)
-						console.log(dTotal)
+						//console.log(dTotal)
 					}
 
 					function memInit(): void {
@@ -80,7 +80,7 @@ Process {
 		property real memTotal: 0
 	//property list<real> cpuHist: []
 	property real _prevTotal: 0
-	//property real _prevIdle: 0
+	property real _prevIdle: 0
 
 	//property list<real> memHist: []
 	property real mem: 0
