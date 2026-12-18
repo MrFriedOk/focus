@@ -21,11 +21,31 @@ Shape {
     }
     readonly property bool none: D.Networking.none
     property real progress: D.Networking.none ? 0 : 1
+    readonly property int padding: 5 * D.General.radius
 
     height: 200 * progress
-    width: (500 + 5 * D.General.radius) + D.Networking.expand
+    width: (500 + padding) + (D.Networking.expand ? 300 : 0)
+
+    Connections {
+        function onBluetoothPanelChanged() {
+        }
+
+        target: D.Networking
+    }
 
     SequentialAnimation {
+        PropertyAction {
+            target: anim
+            property: "visible"
+            value: true
+        }
+
+        NumberAnimation {
+            target: anim
+            property: "y"
+            to: root.height * 2
+        }
+
     }
 
     layer {
@@ -33,6 +53,8 @@ Shape {
     }
 
     Rectangle {
+        id: anim
+
         z: 1
         color: D.Theme.surface
         height: parent.height - D.General.radius
