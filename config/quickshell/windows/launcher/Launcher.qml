@@ -119,7 +119,7 @@ PanelWindow {
             spacing: 5
 
             Prompt {
-                width: parent.width * 0.67
+                width: parent.width * 0.5
 
                 anchors {
                     top: parent.top
@@ -129,10 +129,7 @@ PanelWindow {
             }
 
             anchors {
-                //fill: parent
-                top: parent.top
-                left: parent.left
-                bottom: parent.bottom
+                fill: parent
                 topMargin: D.General.radius
                 leftMargin: D.General.radius
                 rightMargin: D.General.radius
@@ -140,7 +137,7 @@ PanelWindow {
             }
 
             Column {
-                width: parent.width * 0.33
+                width: parent.width * 0.5
 
                 anchors {
                     top: parent.top

@@ -7,6 +7,7 @@ import "."
 
 Item {
     //property bool running: false
+    //width: 400
 
     id: root
 
@@ -25,8 +26,6 @@ Item {
         else
             return total;
     }
-
-    width: 400
 
     Process {
         //if (parsed.items)
@@ -84,8 +83,20 @@ Item {
 
                 id: input
 
-                Keys.onDownPressed: listView.decrementCurrentIndex()
-                Keys.onUpPressed: listView.incrementCurrentIndex()
+                Keys.onDownPressed: {
+                    if (loader.item === listView) {
+                        console.log("decrement");
+                        loader.item.decrementCurrentIndex();
+                    } else {
+                        return ;
+                    }
+                }
+                Keys.onUpPressed: {
+                    if (loader.item === listView)
+                        loader.item.incrementCurrentIndex();
+                    else
+                        return ;
+                }
                 Keys.onEnterPressed: D.Launcher.exec(listView.currentItem.id)
                 focus: true
                 placeholder: "query"
@@ -119,6 +130,8 @@ Item {
     }
 
     Loader {
+        id: loader
+
         sourceComponent: {
             if (D.Desktop.entries.meth)
                 mathItem;
