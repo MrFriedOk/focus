@@ -27,7 +27,7 @@ ClippingRectangle {
     Shape {
         height: root.size
         width: root.size
-        Component.onCompleted: console.log(percentage)
+        Component.onCompleted: console.log(root.percentage)
 
         anchors {
             fill: parent
@@ -43,7 +43,7 @@ ClippingRectangle {
                 radiusX: (root.size / 2) + 1
                 radiusY: (root.size / 2) + 1
                 startAngle: 0
-                sweepAngle: 360 * root.percentage
+                sweepAngle: 360 * 0.2 //root.percentage
             }
 
         }
