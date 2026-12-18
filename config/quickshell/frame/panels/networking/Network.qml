@@ -28,6 +28,20 @@ Item {
 
     }
 
+    C.Md3Container {
+        width: 50
+        vertical: false
+        height: root.btnSize
+
+        anchors {
+            top: parent.top
+            right: parent.right
+            margins: 10
+            rightMargin: close.width * 2
+        }
+
+    }
+
     Rectangle {
         id: close
 

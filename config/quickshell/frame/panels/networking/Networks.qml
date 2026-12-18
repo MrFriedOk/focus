@@ -33,8 +33,20 @@ Rectangle {
                 margins: 10
             }
 
-            C.Text {
-                text: delegateRt.modelData.name
+            Row {
+                spacing: 10
+
+                C.Text {
+                    horizontalAlignment: Text.AlignRight
+                    verticalAlignment: Text.AlignVCenter
+                    text: delegateRt.modelData.name
+
+                    font {
+                        pointSize: 16
+                    }
+
+                }
+
             }
 
         }
