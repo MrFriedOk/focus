@@ -17,17 +17,10 @@ Rectangle {
     //}
     Component.onCompleted: {
         animation.start();
-        if (filled)
-            console.log("filled");
-
     }
-    color: filled ? D.Theme.primary : "transparent"
+    //color: filled ? D.Theme.primary : "transparent"
     radius: D.General.radius
     height: 50
-
-    Rectangle {
-        anchors.fill: parent
-    }
 
     ParallelAnimation {
         id: animation
@@ -62,6 +55,8 @@ Rectangle {
 
         C.Text {
             //horizontalAlignment: Text.AlignRight
+
+            id: text
 
             text: root.modelData.name
             verticalAlignment: Text.AlignVCenter

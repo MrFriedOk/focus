@@ -84,12 +84,19 @@ Item {
                 id: input
 
                 Keys.onDownPressed: {
-                    loader.item.decrementCurrentIndex();
+                    if (!D.Desktop.entries.meth)
+                        loader.item.decrementCurrentIndex();
+
                 }
                 Keys.onUpPressed: {
-                    loader.item.incrementCurrentIndex();
+                    if (!D.Desktop.entries.meth)
+                        loader.item.incrementCurrentIndex();
+
                 }
-                Keys.onEnterPressed: D.Launcher.exec(listView.currentItem.id)
+                Keys.onReturnPressed: {
+                    D.Launcher.exec(listView.currentItem.id);
+                    console.log("hi");
+                }
                 focus: true
                 placeholder: "query"
                 onTextChanged: {
@@ -169,31 +176,17 @@ Item {
                 //property int globalIndex: 0
 
                 delegateModelAccess: DelegateModel.ReadOnly
-                onCurrentIndexChanged: console.log(ListView.currentItem)
+                //onCurrentIndexChanged: console.log(ListView.currentItem)
                 clip: true
                 spacing: 5
                 model: D.Desktop.entries.items
-                delegate: launcherEntry
+                reuseItems: true
 
                 anchors {
                     fill: parent
                 }
 
-                Component {
-                    id: launcherEntry
-
-                    LaunchEntry {
-                    }
-
-                }
-
-                Component {
-                    id: math
-
-                    Rectangle {
-                        height: 50
-                    }
-
+                delegate: LaunchEntry {
                 }
 
             }
