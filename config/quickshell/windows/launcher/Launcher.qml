@@ -81,7 +81,6 @@ PanelWindow {
     }
 
     Shape {
-        //	states: [
         //		State {
         //				name: "dismiss"
         //			when:
@@ -96,6 +95,11 @@ PanelWindow {
 
         height: parent.height * progress
 
+        Rectangle {
+            anchors.fill: parent
+        }
+        //	states: [
+
         anchors {
             bottom: parent.bottom
             left: parent.left
@@ -103,11 +107,20 @@ PanelWindow {
         }
 
         Row {
+            //Column {
+            //    anchors {
+            //        top: parent.top
+            //        bottom: parent.bottom
+            //    }
+            //}
+
             id: row
 
             spacing: 5
 
             Prompt {
+                width: parent.width * 0.67
+
                 anchors {
                     top: parent.top
                     bottom: parent.bottom
@@ -116,7 +129,10 @@ PanelWindow {
             }
 
             anchors {
-                fill: parent
+                //fill: parent
+                top: parent.top
+                left: parent.left
+                bottom: parent.bottom
                 topMargin: D.General.radius
                 leftMargin: D.General.radius
                 rightMargin: D.General.radius
@@ -124,7 +140,7 @@ PanelWindow {
             }
 
             Column {
-                width: 300
+                width: parent.width * 0.33
 
                 anchors {
                     top: parent.top
@@ -132,14 +148,6 @@ PanelWindow {
                 }
 
                 Playback {
-                }
-
-            }
-
-            Column {
-                anchors {
-                    top: parent.top
-                    bottom: parent.bottom
                 }
 
             }
