@@ -10,10 +10,6 @@ Item {
     readonly property string tProperty: "bluetoothPanel"
     readonly property int btnSize: 25
 
-    anchors {
-        fill: parent
-    }
-
     C.Text {
         horizontalAlignment: Text.AlignHCenter
         text: "bluetooth"

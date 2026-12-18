@@ -22,9 +22,10 @@ Shape {
     readonly property bool none: D.Networking.none
     property real progress: D.Networking.none ? 0 : 1
     readonly property int padding: 5 * D.General.radius
+    readonly property int base: 500
 
     height: 200 * progress
-    width: (500 + padding) + (D.Networking.expand ? 300 : 0)
+    width: (base + padding) + (D.Networking.expand ? 300 : 0)
 
     Connections {
         function onBluetoothPanelChanged() {
@@ -78,17 +79,17 @@ Shape {
 
         z: 1
         color: D.Theme.surface
-        width: parent.width
-        height: parent.height - D.General.radius
+        width: parent.width - D.General.radius * 3
+        height: parent.height * 2
         visible: false
 
-        layer {
-            enabled: true
+        anchors {
+            horizontalCenter: parent.horizontalCenter
         }
 
         Behavior on y {
             NumberAnimation {
-                duration: D.General.anim.durLong
+                duration: D.General.anim.dur
             }
 
         }
@@ -100,12 +101,17 @@ Shape {
 
         active: !root.none //item.visible
         sourceComponent: root.screen
+        width: root.base + D.General.radius * 3
 
         anchors {
+            //fill: parent
+
             bottomMargin: D.General.radius + 5
             leftMargin: D.General.radius
-            rightMargin: D.General.radius
-            fill: parent
+            //rightMargin: D.General.radius
+            left: parent.left
+            top: parent.top
+            bottom: parent.bottom
         }
 
     }
