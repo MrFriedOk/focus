@@ -84,18 +84,10 @@ Item {
                 id: input
 
                 Keys.onDownPressed: {
-                    if (loader.item === listView) {
-                        console.log("decrement");
-                        loader.item.decrementCurrentIndex();
-                    } else {
-                        return ;
-                    }
+                    loader.item.decrementCurrentIndex();
                 }
                 Keys.onUpPressed: {
-                    if (loader.item === listView)
-                        loader.item.incrementCurrentIndex();
-                    else
-                        return ;
+                    loader.item.incrementCurrentIndex();
                 }
                 Keys.onEnterPressed: D.Launcher.exec(listView.currentItem.id)
                 focus: true

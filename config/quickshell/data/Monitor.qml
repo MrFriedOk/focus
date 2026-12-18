@@ -11,8 +11,6 @@ Singleton {
     property bool show: on || hovered
 		property alias process: process
 
-		//Component.onCompleted: memInit()
-
 	function cpuUpdate(): void {
 					cpuF.reload();
 					const f = cpuF.text().split("\n")[0].trim().split(/\s+/).slice(1).map(Number)
@@ -30,9 +28,11 @@ Singleton {
 
 					function memInit(): void {
 						memF.reload();
+
 						const total = (memF.text().split("\n")[0].trim().split(/\s/).slice(1).map(Number))[6]
 
 						console.log(total)
+
 						root.memTotal = total
 					}
 
