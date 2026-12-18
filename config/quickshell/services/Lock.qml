@@ -32,36 +32,20 @@ Scope {
             anchors.fill: parent
             rotation: 35
             scale: 1.5
-            //x: -1000
-            //y: root.width + 1000
+            x: -1000 // * D.Lock.progress
+            y: 1000
             color: D.Theme.primary
 
-            states: State {
-                name: "in"
-                when: D.Lock.locked
-
-                PropertyChanges {
-                    animated {
-                        y: 0 //-200
-                        x: 0 //root.width + 200
-                    }
-
+            Behavior on x {
+                NumberAnimation {
+                    duration: D.General.anim.dur
                 }
 
             }
 
-            transitions: Transition {
-                from: ""
-                to: "in"
-                reversible: true
-
-                ParallelAnimation {
-                    NumberAnimation {
-                        properties: "x,y"
-                        duration: 1000
-                        easing.type: Easing.InOutQuad
-                    }
-
+            Behavior on y {
+                NumberAnimation {
+                    duration: D.General.anim.dur
                 }
 
             }
