@@ -11,6 +11,10 @@ Singleton {
 			}
 
 			function exec(id: var): void {
+				//Quickshell.execDetached({
+				//command: id
+				//	workingDirectory: 
+				//})
 				const entry = DesktopEntries.byId(id);
 				entry.execute();
 				console.log(id);

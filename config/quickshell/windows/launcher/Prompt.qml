@@ -126,6 +126,23 @@ Item {
             topMargin: 90
         }
 
+        C.Text {
+            id: mathItem
+
+            text: D.Desktop.entries.meth
+            verticalAlignment: Text.AlignVCenter
+            horizontalAlignment: Text.AlignHCenter
+
+            anchors {
+                fill: parent
+            }
+
+            font {
+                pointSize: 26
+            }
+
+        }
+
         ListView {
             //property int globalIndex: 0
 
@@ -142,14 +159,7 @@ Item {
             Keys.onEnterPressed: D.Launcher.exec(ListView.currentItem.id)
             clip: true
             spacing: 5
-            model: {
-                if (D.Desktop.entries.items)
-                    return D.Desktop.entries.items;
-
-                if (D.Desktop.entries.meth)
-                    return D.Desktop.entries.meth;
-
-            }
+            model: D.Desktop.entries.items
             delegate: {
                 if (D.Desktop.entries.meth)
                     return math;
