@@ -28,22 +28,43 @@ Shape {
 
     Connections {
         function onBluetoothPanelChanged() {
+            transAnim.restart();
+        }
+
+        function onNetworkPanelChanged() {
+            transAnim.restart();
         }
 
         target: D.Networking
     }
 
     SequentialAnimation {
+        id: transAnim
+
         PropertyAction {
-            target: anim
+            target: animRect
             property: "visible"
             value: true
         }
 
         NumberAnimation {
-            target: anim
+            target: animRect
             property: "y"
-            to: root.height * 2
+            from: -root.height
+            to: root.height
+        }
+
+        PropertyAction {
+            target: animRect
+            property: "visible"
+            value: false
+        }
+
+        NumberAnimation {
+            from: root.height
+            to: -root.height
+            property: "y"
+            target: animRect
         }
 
     }
@@ -53,10 +74,11 @@ Shape {
     }
 
     Rectangle {
-        id: anim
+        id: animRect
 
         z: 1
         color: D.Theme.surface
+        width: parent.width
         height: parent.height - D.General.radius
         visible: false
 
@@ -64,14 +86,11 @@ Shape {
             enabled: true
         }
 
-        anchors {
-            bottom: parent.bottom
-            left: parent.left
-            right: parent.right
-            leftMargin: D.General.radius
-            rightMargin: D.General.radius
-            bottomMargin: D.General.radius
-            horizontalCenter: parent.horizontalCenterCenter
+        Behavior on y {
+            NumberAnimation {
+                duration: D.General.anim.durLong
+            }
+
         }
 
     }
@@ -165,6 +184,14 @@ Shape {
     }
 
     Behavior on progress {
+        NumberAnimation {
+            duration: D.General.anim.dur
+            easing: Easing.InOutQuad
+        }
+
+    }
+
+    Behavior on width {
         NumberAnimation {
             duration: D.General.anim.dur
             easing: Easing.InOutQuad

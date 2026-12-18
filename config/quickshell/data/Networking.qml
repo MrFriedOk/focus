@@ -49,6 +49,10 @@ Singleton {
 	}
 
 	function switchDev(device: NetworkDevice): void {
+		if (device === root.device) {
+			root.device = null
+			return
+		}
 		root.device = device
 		//console.log(device)
 	}
