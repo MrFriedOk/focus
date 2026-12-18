@@ -28,13 +28,16 @@ Scope {
 
             id: animated
 
+            property int hScale: 2
+            readonly property int dihference: (hScale - scale)
+
             width: root.width
-            height: root.height
+            height: root.height * hScale
             z: 1
             rotation: 35
-            scale: 3
-            x: root.width * 3
-            y: -root.height * 3
+            scale: 2
+            x: root.width * scale
+            y: -root.height
             color: D.Theme.primary
             states: [
                 State {
@@ -43,8 +46,21 @@ Scope {
 
                     PropertyChanges {
                         animated {
-                            x: -root.width
-                            y: root.height
+                            x: -root.width // * animated.scale
+                            y: root.height * animated.dihference
+                        }
+
+                    }
+
+                },
+                State {
+                    name: "out"
+                    when: D.Lock.exitAnim.runningChanged
+
+                    PropertyChanges {
+                        animated {
+                            x: root.width * animated.scale
+                            y: -root.height * animated.scale
                         }
 
                     }
@@ -59,7 +75,21 @@ Scope {
                     ParallelAnimation {
                         NumberAnimation {
                             properties: "x,y"
-                            duration: D.General.anim.durLong + 300
+                            duration: 800
+                            easing: Easing.InOutQuad
+                        }
+
+                    }
+
+                },
+                Transition {
+                    from: "in"
+                    to: "out"
+
+                    ParallelAnimation {
+                        NumberAnimation {
+                            properties: "x,y"
+                            duration: 800
                             easing: Easing.InOutQuad
                         }
 
@@ -67,6 +97,29 @@ Scope {
 
                 }
             ]
+
+            Rectangle {
+                height: parent.height * 0.67
+                color: D.Theme.secondary
+
+                anchors {
+                    top: parent.top
+                    left: parent.left
+                    right: parent.right
+                }
+
+                Rectangle {
+                    height: parent.height * 33
+                    color: D.Theme.secondary
+
+                    anchors {
+                        left: parent.left
+                        right: parent.right
+                    }
+
+                }
+
+            }
 
             Behavior on x {
                 NumberAnimation {
