@@ -10,8 +10,8 @@ import QtQuick
 
 C.Circle {
     total: 1
-    used: 0.1
-    size: height
+    used: 0.6
+    r: height / 2
 
     anchors {
         top: parent.top

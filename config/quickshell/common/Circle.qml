@@ -11,13 +11,13 @@ ClippingRectangle {
     required property real total
     required property real used
     readonly property real quotient: (used / total)
-    required property int size
+    required property int r
     property color fillColor: D.Theme.primary
 
-    height: size
-    width: size
+    height: r * 2
+    width: r * 2
     z: -1
-    radius: size
+    radius: r
     color: D.Theme.surfaceContainerLow
 
     layer {
@@ -25,24 +25,17 @@ ClippingRectangle {
     }
 
     Shape {
-        height: root.size
-        width: root.size
-
-        anchors {
-            fill: parent
-        }
-
         ShapePath {
             strokeWidth: -1
             fillColor: root.fillColor
-            startX: root.size / 2
-            startY: root.size / 2
+            startX: root.r
+            startY: root.r * 2
 
             PathAngleArc {
-                centerY: root.size / 2
-                centerX: root.size / 2
-                radiusX: (root.size / 2) + 1
-                radiusY: (root.size / 2) + 1
+                centerY: root.r
+                centerX: root.r
+                radiusX: (root.r) + 1
+                radiusY: (root.r) + 1
                 startAngle: -90
                 sweepAngle: 360 * root.quotient
             }
