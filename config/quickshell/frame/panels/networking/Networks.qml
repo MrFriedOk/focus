@@ -23,6 +23,8 @@ Rectangle {
         delegate: Item {
             id: delegateRt
 
+            required property var modelData
+
             height: 30
 
             anchors {
@@ -32,7 +34,7 @@ Rectangle {
             }
 
             C.Text {
-                text: delegateRt.name
+                text: delegateRt.modelData.name
             }
 
         }
