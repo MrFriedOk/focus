@@ -80,6 +80,7 @@ Item {
 
             C.TextInput {
                 //console.log("update");
+                //console.log(loader.item.currentItem);
 
                 id: input
 
@@ -94,8 +95,7 @@ Item {
 
                 }
                 Keys.onReturnPressed: {
-                    D.Launcher.exec(listView.currentItem.id);
-                    console.log("hi");
+                    D.Launcher.exec(loader.item.currentItem.exec());
                 }
                 focus: true
                 placeholder: "query"

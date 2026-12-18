@@ -11,10 +11,9 @@ Rectangle {
     required property var modelData
 
     //required property int index
-    //function exec():void {
-    //		const entry = DesktopEntries.byId(root.modelData.id);
-    //		entry.execute();
-    //}
+    function exec():void {
+			D.Desktop.exec(root.modelData.id);
+    }
     Component.onCompleted: {
         animation.start();
     }
