@@ -1,9 +1,21 @@
+//C.Graph {
+//    text: "cpu"
+//    hist: D.Monitor.cpuHist
+//}
+
 import Quickshell
 import qs.common as C
 import qs.data as D
 import QtQuick
 
-C.Graph {
-    text: "cpu"
-    hist: D.Monitor.cpuHist
+C.Circle {
+    total: 1
+    used: 0.1
+    size: height
+
+    anchors {
+        top: parent.top
+        bottom: parent.bottom
+    }
+
 }

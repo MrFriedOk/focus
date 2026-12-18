@@ -20,7 +20,7 @@ Shape {
         id: empty
 
         radius: root.size
-        color: D.Theme.surfaceContainer
+        color: D.Theme.surfaceContainerLow
 
         anchors {
             fill: parent
@@ -29,6 +29,11 @@ Shape {
     }
 
     ShapePath {
+        PathAngleArc {
+            centerY: root.width / 2
+            centerX: root.width / 2
+        }
+
     }
 
 }
