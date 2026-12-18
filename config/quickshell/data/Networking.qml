@@ -41,7 +41,7 @@ Singleton {
 	}
 
 	function stateToString(state: ConnectionState): string {
-		return ConnectionState.toString(state);
+		return Qt.enumValueToString(ConnectionState,state)
 		//console.log(ConnectionState[state])
 	}
 
