@@ -226,7 +226,7 @@ Item {
                     id: deviceArea
 
                     hoverEnabled: true
-                    onClicked: delegateRt.modelData.connect()
+                    onClicked: D.Networking.connectBtDev(delegateRt.modelData)
 
                     anchors {
                         fill: parent

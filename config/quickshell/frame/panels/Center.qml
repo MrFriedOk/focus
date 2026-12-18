@@ -23,7 +23,7 @@ Shape {
     property real progress: D.Networking.none ? 0 : 1
     readonly property int padding: 5 * D.General.radius
     readonly property int base: 500
-    readonly property int extra: 300
+    readonly property int extra: 400
 
     height: 200 * progress
     width: (base + padding) + (D.Networking.expand ? extra : 0)
@@ -134,21 +134,34 @@ Shape {
     }
 
     Loader {
-        width: extra
-        sourceComponent: root.verboseScreen
+        width: root.extra - D.General.radius
+        sourceComponent: D.Networking.expand ? networks : null
 
         //id: verboseLoader
         anchors {
             right: parent.right
+            rightMargin: D.General.radius * 2
+            bottomMargin: D.General.radius
             top: parent.top
             bottom: parent.bottom
-            margins: D.General.radius
         }
 
         Component {
             id: networks
 
             Networks {
+                id: networksVerbose
+
+                Component.onCompleted: verboseAnim.start()
+
+                ParallelAnimation {
+                    OpacityAnimator {
+                        target: networksVerbose
+                        duration: D.General.anim.dur
+                    }
+
+                }
+
             }
 
         }
