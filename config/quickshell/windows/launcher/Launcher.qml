@@ -19,7 +19,8 @@ PanelWindow {
     property bool show: false
 
     focusable: true
-    visible: false //container.progress != 0
+    visible: false
+    //container.progress != 0
     color: "transparent"
     width: 800
     height: 500

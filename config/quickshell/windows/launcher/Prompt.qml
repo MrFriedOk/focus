@@ -84,6 +84,10 @@ Item {
 
                 id: input
 
+                Keys.onDownPressed: listView.decrementCurrentIndex()
+                Keys.onUpPressed: listView.incrementCurrentIndex()
+                Keys.onEnterPressed: D.Launcher.exec(listView.currentItem.id)
+                focus: true
                 placeholder: "query"
                 onTextChanged: {
                     launcherScript.write(text + "\n");
@@ -160,14 +164,7 @@ Item {
                 //property int globalIndex: 0
 
                 delegateModelAccess: DelegateModel.ReadOnly
-                //currentIndex: 0
-                //onCurrentIndexChanged: console.log(currentIndex)
-                Keys.onDownPressed: decrementCurrentIndex()
-                onCurrentIndexChanged: console.log(listView.currentItem)
-                //listView.globalIndex = root.decrement(globalIndex)
-                Keys.onUpPressed: incrementCurrentIndex()
-                //listView.globalIndex = root.increment(globalIndex, model.length)
-                Keys.onEnterPressed: D.Launcher.exec(ListView.currentItem.id)
+                onCurrentIndexChanged: console.log(ListView.currentItem)
                 clip: true
                 spacing: 5
                 model: D.Desktop.entries.items
