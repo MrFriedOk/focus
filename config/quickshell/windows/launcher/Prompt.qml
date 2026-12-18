@@ -94,7 +94,7 @@ Item {
 
                     function onActiveChanged() {
                         input.text = "";
-                        D.Desktop.entries.meth = null;
+                        //D.Desktop.entries.meth = null;
                         D.Desktop.entries = null;
                     }
 
@@ -128,71 +128,70 @@ Item {
             topMargin: 90
         }
 
-        C.Text {
-            //elide: true
-
+        Component {
             id: mathItem
 
-            visible: D.Desktop.entries.meth
-            text: D.Desktop.entries.meth
-            verticalAlignment: Text.AlignVCenter
-            horizontalAlignment: Text.AlignHCenter
-            animate: false
+            C.Text {
+                //elide: true
 
-            anchors {
-                fill: parent
-                margins: D.General.radius
-            }
+                visible: D.Desktop.entries.meth
+                text: D.Desktop.entries.meth
+                verticalAlignment: Text.AlignVCenter
+                horizontalAlignment: Text.AlignHCenter
+                animate: false
 
-            font {
-                pointSize: 26
-            }
+                anchors {
+                    fill: parent
+                    margins: D.General.radius
+                }
 
-        }
-
-        ListView {
-            //property int globalIndex: 0
-
-            id: listView
-
-            delegateModelAccess: DelegateModel.ReadOnly
-            //currentIndex: 0
-            //onCurrentIndexChanged: console.log(currentIndex)
-            Keys.onDownPressed: decrementCurrentIndex()
-            onCurrentIndexChanged: console.log(listView.currentItem)
-            //listView.globalIndex = root.decrement(globalIndex)
-            Keys.onUpPressed: incrementCurrentIndex()
-            //listView.globalIndex = root.increment(globalIndex, model.length)
-            Keys.onEnterPressed: D.Launcher.exec(ListView.currentItem.id)
-            clip: true
-            spacing: 5
-            model: D.Desktop.entries.items
-            delegate: {
-                if (D.Desktop.entries.meth)
-                    return math;
-
-                if (D.Desktop.entries.items)
-                    return launcherEntry;
-
-            }
-
-            anchors {
-                fill: parent
-            }
-
-            Component {
-                id: launcherEntry
-
-                LaunchEntry {
+                font {
+                    pointSize: 26
                 }
 
             }
 
-            Component {
-                id: math
+        }
 
-                Rectangle {
-                    height: 50
+        Component {
+            id: listView
+
+            ListView {
+                //property int globalIndex: 0
+
+                delegateModelAccess: DelegateModel.ReadOnly
+                //currentIndex: 0
+                //onCurrentIndexChanged: console.log(currentIndex)
+                Keys.onDownPressed: decrementCurrentIndex()
+                onCurrentIndexChanged: console.log(listView.currentItem)
+                //listView.globalIndex = root.decrement(globalIndex)
+                Keys.onUpPressed: incrementCurrentIndex()
+                //listView.globalIndex = root.increment(globalIndex, model.length)
+                Keys.onEnterPressed: D.Launcher.exec(ListView.currentItem.id)
+                clip: true
+                spacing: 5
+                model: D.Desktop.entries.items
+                delegate: launcherEntry
+
+                anchors {
+                    fill: parent
+                }
+
+                Component {
+                    id: launcherEntry
+
+                    LaunchEntry {
+                    }
+
+                }
+
+                Component {
+                    id: math
+
+                    Rectangle {
+                        height: 50
+                    }
+
                 }
 
             }
