@@ -7,7 +7,7 @@ import "../frame/panels/networking"
 Singleton {
 	id: root
 
-	readonly property bool expand: (device || networks) && (bluetoothPanel || networkPanel)
+	readonly property bool expand: (device || networks) && (networkPanel) && !(bluetoothPanel)
 
 	readonly property bool wifiHardware: Networking.wifiHardwareEnabled
 	readonly property bool wifi: Networking.wifiEnabled && wifiHardware
@@ -55,6 +55,12 @@ Singleton {
 		}
 		root.device = device
 		//console.log(device)
+	}
+
+	function connectBtDev(device: BluetoothDevice): void {
+		if (device.state === BluetoothDeviceState.Disconnected) {
+			device.connect()
+		}
 	}
 	//idk
 }

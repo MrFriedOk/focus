@@ -23,9 +23,10 @@ Shape {
     property real progress: D.Networking.none ? 0 : 1
     readonly property int padding: 5 * D.General.radius
     readonly property int base: 500
+    readonly property int extra: 300
 
     height: 200 * progress
-    width: (base + padding) + (D.Networking.expand ? 300 : 0)
+    width: (base + padding) + (D.Networking.expand ? extra : 0)
 
     Connections {
         function onBluetoothPanelChanged() {
@@ -97,7 +98,7 @@ Shape {
     }
 
     Loader {
-        id: loader
+        //id: loader
 
         active: !root.none //item.visible
         sourceComponent: root.screen
@@ -114,20 +115,42 @@ Shape {
             bottom: parent.bottom
         }
 
-    }
+        Component {
+            id: network
 
-    Component {
-        id: network
+            Network {
+            }
 
-        Network {
+        }
+
+        Component {
+            id: bt
+
+            Bluetooth {
+            }
+
         }
 
     }
 
-    Component {
-        id: bt
+    Loader {
+        width: extra
+        sourceComponent: root.verboseScreen
 
-        Bluetooth {
+        //id: verboseLoader
+        anchors {
+            right: parent.right
+            top: parent.top
+            bottom: parent.bottom
+            margins: D.General.radius
+        }
+
+        Component {
+            id: networks
+
+            Networks {
+            }
+
         }
 
     }
