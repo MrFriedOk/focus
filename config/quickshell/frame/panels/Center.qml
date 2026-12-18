@@ -23,7 +23,7 @@ Shape {
     property real progress: D.Networking.none ? 0 : 1
 
     height: 200 * progress
-    width: 500 + 5 * D.General.radius
+    width: (500 + 5 * D.General.radius) + D.Networking.expand
 
     SequentialAnimation {
     }

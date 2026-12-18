@@ -7,6 +7,8 @@ import "../frame/panels/networking"
 Singleton {
 	id: root
 
+	readonly property bool expand: (device || networks) && (bluetoothPanel || networkPanel)
+
 	readonly property bool wifiHardware: Networking.wifiHardwareEnabled
 	readonly property bool wifi: Networking.wifiEnabled && wifiHardware
 	readonly property var devices: Networking.devices
