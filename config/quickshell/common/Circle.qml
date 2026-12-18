@@ -12,13 +12,16 @@ Shape {
     required property real used
     readonly property int percentage: (used / total).toFixed(2) * 100
     required property int size
+    property color fillColor: D.Theme.primary
 
     height: size
     width: size
+    Component.onCompleted: console.log(percentage)
 
     Rectangle {
         id: empty
 
+        z: -1
         radius: root.size
         color: D.Theme.surfaceContainerLow
 
@@ -29,9 +32,16 @@ Shape {
     }
 
     ShapePath {
+        strokeWidth: -1
+        fillColor: root.fillColor
+
         PathAngleArc {
-            centerY: root.width / 2
-            centerX: root.width / 2
+            centerY: root.size / 2
+            centerX: root.size / 2
+            radiusX: root.size / 2
+            radiusY: root.size / 2
+            startAngle: 0
+            sweepAngle: 360 * root.percentage
         }
 
     }
