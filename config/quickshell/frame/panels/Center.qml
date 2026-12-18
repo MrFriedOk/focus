@@ -152,12 +152,17 @@ Shape {
             Networks {
                 id: networksVerbose
 
+                model: D.Networking.networks
                 Component.onCompleted: verboseAnim.start()
 
                 ParallelAnimation {
+                    id: verboseAnim
+
                     OpacityAnimator {
                         target: networksVerbose
-                        duration: D.General.anim.dur
+                        duration: D.General.anim.durLong
+                        to: 1
+                        from: 0
                     }
 
                 }
