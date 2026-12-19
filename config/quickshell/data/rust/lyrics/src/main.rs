@@ -61,7 +61,7 @@ impl Lyrics {
         Self { lyrics }
     }
 
-    fn cache(&self, cache_dir: &Path) -> std::io::Result<()> {
+    fn cache(&self, cache_dir: &Path, args: &Args) -> std::io::Result<()> {
         Ok(())
     }
 }
@@ -88,8 +88,8 @@ async fn get(url: &String, client: &Client) -> Result<String, reqwest::Error> {
     Ok(text)
 }
 
-fn cached(args: Args, time: u64, cache_dir: &Path) -> Option<Lyrics> {
-    let clean = |string: String| -> String {
+fn format_track(artist: &String, track: &String, time: u64) -> String {
+    let clean = |string: &String| -> String {
         let things = string
             .chars()
             .map(|char| {
@@ -111,17 +111,20 @@ fn cached(args: Args, time: u64, cache_dir: &Path) -> Option<Lyrics> {
             .take(60)
             .collect()
     };
+    format!("{}--{}--{}.lrc", clean(artist), clean(track), time)
+}
 
-    let artist = args.artist.unwrap_or_default();
-    let track = args.track.unwrap_or_default();
+fn cached(args: &Args, time: u64, cache_dir: &Path) -> Option<Lyrics> {
+    let artist = args.artist.to_owned().unwrap_or_default();
+    let track = args.track.to_owned().unwrap_or_default();
 
-    let file = &cache_dir.join(format!("{}--{}--{}.lrc", clean(artist), clean(track), time));
+    let file = &cache_dir.join(format_track(&artist, &track, time));
 
     if !file.exists() {
         return None;
     }
 
-    println!("{:?}", &file);
+    //println!("{:?}", &file);
 
     let text = read_to_string(file).expect("read cached file");
     let lyrics = from_str(&text).expect("deserialize cached file");
@@ -152,7 +155,7 @@ async fn main() -> Result<(), Box<dyn Error>> {
 
     build(&args, &mut url);
 
-    if let Some(lyrics) = cached(args, time, cache_dir) {
+    if let Some(lyrics) = cached(&args, time, cache_dir) {
         writeln!(stdout, "{}", json!(lyrics))?;
         return Ok(());
     }
@@ -162,7 +165,7 @@ async fn main() -> Result<(), Box<dyn Error>> {
     let lyrics = Lyrics::from_raw(body);
 
     writeln!(stdout, "{}", json!(lyrics))?;
-    lyrics.cache(cache_dir)?;
+    lyrics.cache(cache_dir, &args)?;
 
     stdout.flush()?;
     Ok(())
