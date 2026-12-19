@@ -24,11 +24,11 @@ struct Args {
 fn get(args: Args, url: String) -> String {
     let mut haystack: String = String::new();
     if let Some(artist) = args.artist {
-        let artist = &artist.split_whitespace().collect::<String>();
+        let artist = &artist.split_whitespace().collect::<Vec<_>>().join("+");
         &mut haystack.push_str(&artist);
     }
     if let Some(track) = args.track {
-        let track = &track.split_whitespace().collect::<String>();
+        let track = &track.split_whitespace().collect::<Vec<_>>().join("+");
         &mut haystack.push_str(&track);
     }
     if let Some(album) = args.album {
