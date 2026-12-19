@@ -1,6 +1,12 @@
+use std::io::stdout;
+
 use clap::Parser;
 use reqwest::{Client, Error};
+use serde::{Deserialize, Serialize};
+use serde_json::json;
 use tokio::{runtime::Runtime, task::spawn_blocking};
+
+use std::io::Write;
 
 #[derive(Parser)]
 struct Args {
@@ -20,11 +26,13 @@ struct Args {
     album: Option<String>,
 }
 
+#[derive(Serialize, Deserialize)]
 struct Line {
     timestamp: i64,
     line: String,
 }
 
+#[derive(Serialize, Deserialize)]
 struct Lyrics {
     lyrics: Vec<Line>,
 }
@@ -50,15 +58,15 @@ impl Lyrics {
     }
 }
 
-fn build(args: Args, url: &mut String) {
+fn build(args: &Args, url: &mut String) {
     let mut haystack: String = String::new();
-    if let Some(artist) = args.artist {
+    if let Some(artist) = &args.artist {
         &mut haystack.push_str(&format!(" {}", &artist));
     }
-    if let Some(track) = args.track {
+    if let Some(track) = &args.track {
         &mut haystack.push_str(&format!(" {}", track));
     }
-    if let Some(album) = args.album {
+    if let Some(album) = &args.album {
         &mut haystack.push_str(&format!(" {}", album));
     }
     url.push_str(&haystack);
@@ -72,6 +80,8 @@ async fn get(url: &String, client: &Client) -> Result<String, Error> {
     Ok(text)
 }
 
+fn cached(args: &Args) -> (bool, Lyrics) {}
+
 #[tokio::main]
 async fn main() -> Result<(), reqwest::Error> {
     static UA: &str = concat!(
@@ -83,9 +93,19 @@ async fn main() -> Result<(), reqwest::Error> {
     let mut url: String = String::from("https://lrclib.net/api/search?q=");
     let args = Args::parse();
 
+    let mut stdout = stdout().lock();
+
     let client = Client::builder().user_agent(UA).build()?;
 
-    build(args, &mut url);
+    build(&args, &mut url);
+
+    let cached = cached(&args);
+
+    if cached.0 {
+        let lyrics = json!(cached.1);
+        writeln!(stdout, "{}", lyrics);
+        return Ok(());
+    }
 
     let body = get(&url, &client).await.expect("get");
 
