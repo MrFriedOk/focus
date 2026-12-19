@@ -82,17 +82,27 @@ async fn get(url: &String, client: &Client) -> Result<String, Error> {
 }
 
 fn cached(args: Args, time: u64) -> (bool, Lyrics) {
-    let clean= |string: &str| -> String {
-            let things = string.split_whitespace()
-            .collect::<Vec<_>>()
-            .join("").chars().take(60).map(|char| )};
+    let clean = |string: String| -> String {
+        let things = string
+            .chars()
+            .map(|char| {
+                if char.is_alphanumeric() {
+                    char.to_ascii_lowercase()
+                } else {
+                    '-'
+                }
+            })
+            .collect::<String>();
+
+        things
+    };
     let base_dirs = BaseDirs::new().expect("get base dirs");
     let cache_dir = &*base_dirs.cache_dir().join("focus/lyrics/");
 
     let artist = args.artist.unwrap_or_default();
     let track = args.track.unwrap_or_default();
 
-    let file = &cache_dir.join(format!("{}--{}--{}.lrc", artist, track, time));
+    let file = &cache_dir.join(format!("{}--{}--{}.lrc", clean(artist), clean(track), time));
     let exists = file.exists();
 
     println!("{:?}", file);
