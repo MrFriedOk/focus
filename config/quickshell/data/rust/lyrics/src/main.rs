@@ -1,6 +1,6 @@
 use std::{
     error::Error,
-    fs::{File, read_to_string},
+    fs::{File, create_dir_all, read_to_string},
     io::stdout,
     path::Path,
 };
@@ -154,6 +154,8 @@ async fn main() -> Result<(), Box<dyn Error>> {
 
     let base_dirs = BaseDirs::new().expect("get base dirs");
     let cache_dir = &*base_dirs.cache_dir().join("focus/lyrics/");
+
+    create_dir_all(cache_dir)?;
 
     let mut url: String = String::from("https://lrclib.net/api/search?q=");
     let args = Args::parse();
