@@ -39,7 +39,12 @@ fn build(args: Args, url: &mut String) {
     //let body = reqwest::get()
 }
 
-fn get(url: &String) -> Result<String, Error> {}
+async fn get(url: &String) -> Result<String, Error> {
+    let request = reqwest::get(url).await?;
+    let text = request.text().await?;
+
+    Ok(text)
+}
 
 fn main() {
     let mut url: String = String::from("https://lrclib.net/api/search?");
@@ -47,7 +52,7 @@ fn main() {
 
     build(args, &mut url);
 
-    let body = get(&url);
+    let body = get(&url).await.expect("get");
 
-    println!("{}", url);
+    println!("{}", body);
 }
