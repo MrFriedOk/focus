@@ -1,4 +1,5 @@
 use clap::Parser;
+use futures::executor::block_on;
 use reqwest::Error;
 
 #[derive(Parser)]
@@ -52,7 +53,7 @@ fn main() {
 
     build(args, &mut url);
 
-    let body = get(&url).await.expect("get");
+    let body = block_on(get(&url)).expect("get");
 
     println!("{}", body);
 }
