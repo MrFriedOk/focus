@@ -9,7 +9,7 @@ use clap::Parser;
 use directories::BaseDirs;
 use reqwest::Client;
 use serde::{Deserialize, Serialize};
-use serde_json::{from_str, json};
+use serde_json::{from_str, json, to_string_pretty};
 use tokio::{runtime::Runtime, task::spawn_blocking};
 
 use std::io::Write;
@@ -40,9 +40,19 @@ struct Line {
     line: String,
 }
 
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct DynamicLyrics {}
+
 #[derive(Serialize, Deserialize)]
 struct Lyrics {
     lyrics: Vec<Line>,
+}
+
+impl DynamicLyrics {
+    fn to_lyrics(&self) -> Lyrics {
+        Lyrics { lyrics: Vec::new() }
+    }
 }
 
 impl Line {
@@ -57,7 +67,7 @@ impl Line {
 
 impl Lyrics {
     fn from_raw(raw: String) -> Self {
-        let lines = raw.lines().collect::<Vec<&str>>();
+        let lines = raw.lines();
         let pretty = lines
             .into_iter()
             .map(|str| Line::from_line(str))
@@ -176,10 +186,11 @@ async fn main() -> Result<(), Box<dyn Error>> {
 
     let body = get(&url, &client).await?;
 
-    let lyrics = Lyrics::from_raw(body);
+    let lyrics: DynamicLyrics = from_str(&body)?;
+    //let lyrics = Lyrics::from_raw(body);
 
-    writeln!(stdout, "{}", json!(lyrics))?;
-    lyrics.cache(cache_dir, &args, time)?;
+    writeln!(stdout, "{}", json!(&lyrics.to_lyrics()))?;
+    //lyrics.cache(cache_dir, &args, time)?;
 
     stdout.flush()?;
     Ok(())
