@@ -29,7 +29,7 @@ struct Args {
 
 #[derive(Serialize, Deserialize)]
 struct Line {
-    timestamp: i64,
+    timestamp: u64,
     line: String,
 }
 
@@ -81,21 +81,18 @@ async fn get(url: &String, client: &Client) -> Result<String, Error> {
     Ok(text)
 }
 
-fn cached(args: Args) -> (bool, Lyrics) {
+fn cached(args: Args, time: u64) -> (bool, Lyrics) {
+    let clean= |string: &str| -> String {
+            let things = string.split_whitespace()
+            .collect::<Vec<_>>()
+            .join("").chars().take(60).map(|char| )};
     let base_dirs = BaseDirs::new().expect("get base dirs");
     let cache_dir = &*base_dirs.cache_dir().join("focus/lyrics/");
 
     let artist = args.artist.unwrap_or_default();
     let track = args.track.unwrap_or_default();
-    let album = args.album.unwrap_or_default();
 
-    let file = &cache_dir.join(
-        format!("{}--{}--{}", artist, track, album)
-            .split_whitespace()
-            .take(60)
-            .collect::<Vec<_>>()
-            .join(""),
-    );
+    let file = &cache_dir.join(format!("{}--{}--{}.lrc", artist, track, time));
     let exists = file.exists();
 
     println!("{:?}", file);
@@ -123,7 +120,7 @@ async fn main() -> Result<(), reqwest::Error> {
 
     build(&args, &mut url);
 
-    let cached = cached(args);
+    let cached = cached(args, 0);
 
     if cached.0 {
         let lyrics = json!(cached.1);
