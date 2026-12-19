@@ -32,17 +32,23 @@ struct Lyrics {
 }
 
 impl Line {
-    fn from_line(raw: ) -> Self {
-
+    fn from_line(raw: &str) -> Self {
+        println!("{raw}");
+        let timestamp = 0;
+        let line = String::new();
+        Self { timestamp, line }
     }
 }
 
 impl Lyrics {
     fn from_raw(raw: String) -> Self {
-        let lines = Vec::new()
-        Self {
-            
-        }
+        let lines = raw.lines().collect::<Vec<&str>>();
+        let pretty = lines
+            .into_iter()
+            .map(|str| Line::from_line(str))
+            .collect::<Vec<Line>>();
+        let lyrics = Vec::new();
+        Self { lyrics }
     }
 }
 
@@ -76,4 +82,6 @@ async fn main() {
     build(args, &mut url);
 
     let body = get(&url).await.expect("get");
+
+    let lyrics = Lyrics::from_raw(body);
 }
