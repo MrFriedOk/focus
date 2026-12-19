@@ -95,10 +95,17 @@ fn cached(args: Args, time: u64) -> (bool, Lyrics) {
                     '-'
                 }
             })
-            .take(60)
+            //.take(60)
             .collect::<String>();
 
         things
+            .split('-')
+            .filter(|string| !string.is_empty())
+            .collect::<Vec<_>>()
+            .join("-")
+            .chars()
+            .take(60)
+            .collect()
     };
     let base_dirs = BaseDirs::new().expect("get base dirs");
     let cache_dir = &*base_dirs.cache_dir().join("focus/lyrics/");
