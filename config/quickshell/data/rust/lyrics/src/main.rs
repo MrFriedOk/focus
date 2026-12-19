@@ -1,6 +1,6 @@
 use clap::Parser;
-use futures::executor::block_on;
 use reqwest::Error;
+use tokio::{runtime::Runtime, task::spawn_blocking};
 
 #[derive(Parser)]
 struct Args {
@@ -47,13 +47,14 @@ async fn get(url: &String) -> Result<String, Error> {
     Ok(text)
 }
 
-fn main() {
+#[tokio::main]
+async fn main() {
     let mut url: String = String::from("https://lrclib.net/api/search?");
     let args = Args::parse();
 
     build(args, &mut url);
 
-    let body = block_on(get(&url)).expect("get");
+    let body = get(&url).await.expect("get");
 
     println!("{}", body);
 }
