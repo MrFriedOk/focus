@@ -84,12 +84,12 @@ Item {
 
                 id: input
 
-                Keys.onDownPressed: {
+                Keys.onUpPressed: {
                     if (!D.Desktop.entries.meth)
                         loader.item.decrementCurrentIndex();
 
                 }
-                Keys.onUpPressed: {
+                Keys.onDownPressed: {
                     if (!D.Desktop.entries.meth)
                         loader.item.incrementCurrentIndex();
 
@@ -187,6 +187,7 @@ Item {
                 }
 
                 delegate: LaunchEntry {
+                    width: parent.width
                 }
 
             }

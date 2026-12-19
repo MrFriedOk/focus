@@ -88,17 +88,13 @@ PanelWindow {
         //	]
         //visible: progress >= 1 ? true : false
         //visible: false
+        //	states: [
 
         id: container
 
         property real progress: root.show ? 1 : 0 //0 //D.Launcher.active ? 1 : 0
 
         height: parent.height * progress
-
-        Rectangle {
-            anchors.fill: parent
-        }
-        //	states: [
 
         anchors {
             bottom: parent.bottom

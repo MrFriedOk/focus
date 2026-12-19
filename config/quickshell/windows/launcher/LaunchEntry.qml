@@ -16,10 +16,16 @@ Rectangle {
     }
     Component.onCompleted: {
         animation.start();
-    }
-    //color: filled ? D.Theme.primary : "transparent"
+			}
+    color: filled ? D.Theme.primary : "transparent"
     radius: D.General.radius
-    height: 50
+		height: 50
+
+		Behavior on color {
+			ColorAnimation {
+				duration: D.General.anim.durLong
+			}
+		}
 
     ParallelAnimation {
         id: animation
@@ -44,11 +50,16 @@ Rectangle {
 
     }
 
-    Row {
-        spacing: 5
+		Row {
+			anchors{
+				fill: parent
+				margins: 10
+				verticalCenter: parent.verticalCenter
+			}
+        spacing: 10
 
         IconImage {
-            implicitSize: 32
+            implicitSize: 28
             source: Quickshell.iconPath(root.modelData.icon, true) //root.modelData.icon.startsWith("/") ? "file://" + root.modelData.icon : Quickshell.iconPath(root.modelData.icon, true)
         }
 
@@ -63,8 +74,12 @@ Rectangle {
             anchors {
                 top: parent.top
                 bottom: parent.bottom
-            }
+							}
+							color: root.filled ? D.Theme.primaryOn : D.Theme.surfaceOn
 
+							font {
+								pointSize: 14
+							}
         }
 
     }
