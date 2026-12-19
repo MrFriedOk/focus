@@ -5,6 +5,7 @@ import QtQuick.Shapes
 import qs.common as C
 import QtQuick.Effects
 import Quickshell.Services.Notifications
+import Quickshell.Widgets
 
 Item {
     id: root
@@ -22,6 +23,10 @@ Item {
     }
     width: 300 + D.General.radius
     height: mArea.containsMouse ? max : (min * progress)
+
+    Rectangle {
+        anchors.fill: parent
+    }
 
     MouseArea {
         id: mArea
@@ -198,11 +203,6 @@ Item {
 
             }
 
-        }
-
-        layer.effect: MultiEffect {
-            maskEnabled: true
-            maskSource: notifShape
         }
 
     }
