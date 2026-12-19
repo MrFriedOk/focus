@@ -1,8 +1,8 @@
-use std::{fs::read_to_string, io::stdout, path::Path};
+use std::{error::Error, fs::read_to_string, io::stdout, path::Path};
 
 use clap::Parser;
 use directories::BaseDirs;
-use reqwest::{Client, Error};
+use reqwest::Client;
 use serde::{Deserialize, Serialize};
 use serde_json::{from_str, json};
 use tokio::{runtime::Runtime, task::spawn_blocking};
@@ -60,6 +60,10 @@ impl Lyrics {
         let lyrics = Vec::new();
         Self { lyrics }
     }
+
+    fn cache(&self, cache_dir: &Path) -> Result<(), Box<dyn Error>> {
+        Ok(())
+    }
 }
 
 fn build(args: &Args, url: &mut String) {
@@ -77,14 +81,14 @@ fn build(args: &Args, url: &mut String) {
     //let body = reqwest::get()
 }
 
-async fn get(url: &String, client: &Client) -> Result<String, Error> {
+async fn get(url: &String, client: &Client) -> Result<String, reqwest::Error> {
     let request = client.get(url).send().await?;
     let text = request.text().await?;
 
     Ok(text)
 }
 
-fn cached(args: Args, time: u64) -> Option<Lyrics> {
+fn cached(args: Args, time: u64, cache_dir: &Path) -> Option<Lyrics> {
     let clean = |string: String| -> String {
         let things = string
             .chars()
@@ -107,8 +111,6 @@ fn cached(args: Args, time: u64) -> Option<Lyrics> {
             .take(60)
             .collect()
     };
-    let base_dirs = BaseDirs::new().expect("get base dirs");
-    let cache_dir = &*base_dirs.cache_dir().join("focus/lyrics/");
 
     let artist = args.artist.unwrap_or_default();
     let track = args.track.unwrap_or_default();
@@ -136,6 +138,9 @@ async fn main() -> Result<(), reqwest::Error> {
         " https://github.com/MrFriedOk/focus"
     );
 
+    let base_dirs = BaseDirs::new().expect("get base dirs");
+    let cache_dir = &*base_dirs.cache_dir().join("focus/lyrics/");
+
     let mut url: String = String::from("https://lrclib.net/api/search?q=");
     let args = Args::parse();
 
@@ -147,15 +152,17 @@ async fn main() -> Result<(), reqwest::Error> {
 
     build(&args, &mut url);
 
-    if let Some(lyrics) = cached(args, time) {
-        let lyrics = json!(lyrics);
-        writeln!(stdout, "{}", lyrics).expect("write");
+    if let Some(lyrics) = cached(args, time, cache_dir) {
+        writeln!(stdout, "{}", json!(lyrics)).expect("write");
         return Ok(());
     }
 
-    //let body = get(&url, &client).await.expect("get");
+    let body = get(&url, &client).await.expect("get");
 
-    //let lyrics = Lyrics::from_raw(body);
+    let lyrics = Lyrics::from_raw(body);
+
+    writeln!(stdout, "{}", json!(lyrics)).expect("write");
+    lyrics.cache(cache_dir);
 
     stdout.flush().expect("flush");
     Ok(())
