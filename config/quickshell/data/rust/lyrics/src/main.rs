@@ -1,10 +1,10 @@
-use std::{io::stdout, path::Path};
+use std::{fs::read_to_string, io::stdout, path::Path};
 
 use clap::Parser;
 use directories::BaseDirs;
 use reqwest::{Client, Error};
 use serde::{Deserialize, Serialize};
-use serde_json::json;
+use serde_json::{from_str, json};
 use tokio::{runtime::Runtime, task::spawn_blocking};
 
 use std::io::Write;
@@ -84,7 +84,7 @@ async fn get(url: &String, client: &Client) -> Result<String, Error> {
     Ok(text)
 }
 
-fn cached(args: Args, time: u64) -> (bool, Lyrics) {
+fn cached(args: Args, time: u64) -> Option<Lyrics> {
     let clean = |string: String| -> String {
         let things = string
             .chars()
@@ -114,13 +114,17 @@ fn cached(args: Args, time: u64) -> (bool, Lyrics) {
     let track = args.track.unwrap_or_default();
 
     let file = &cache_dir.join(format!("{}--{}--{}.lrc", clean(artist), clean(track), time));
-    let exists = file.exists();
 
-    println!("{:?}", file);
+    if !file.exists() {
+        return None;
+    }
 
-    let lyrics = Lyrics::from_raw("wgw".to_string());
+    println!("{:?}", &file);
 
-    (exists, lyrics)
+    let text = read_to_string(file).expect("read cached file");
+    let lyrics = from_str(&text).expect("deserialize cached file");
+
+    Some(lyrics)
 }
 
 #[tokio::main]
@@ -143,10 +147,8 @@ async fn main() -> Result<(), reqwest::Error> {
 
     build(&args, &mut url);
 
-    let cached = cached(args, time);
-
-    if cached.0 {
-        let lyrics = json!(cached.1);
+    if let Some(lyrics) = cached(args, time) {
+        let lyrics = json!(lyrics);
         writeln!(stdout, "{}", lyrics).expect("write");
         return Ok(());
     }
