@@ -25,6 +25,9 @@ struct Args {
     //#[arg(default_value_t = String::new())]
     #[arg(long)]
     album: Option<String>,
+
+    #[arg(long, required = true)]
+    time: u64,
 }
 
 #[derive(Serialize, Deserialize)]
@@ -128,9 +131,11 @@ async fn main() -> Result<(), reqwest::Error> {
 
     let client = Client::builder().user_agent(UA).build()?;
 
+    let time = args.time;
+
     build(&args, &mut url);
 
-    let cached = cached(args, 0);
+    let cached = cached(args, time);
 
     if cached.0 {
         let lyrics = json!(cached.1);
