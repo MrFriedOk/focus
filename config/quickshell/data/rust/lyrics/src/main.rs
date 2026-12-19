@@ -40,13 +40,30 @@ struct Line {
     line: String,
 }
 
-#[derive(Deserialize)]
+#[derive(Deserialize, Serialize)]
 #[serde(rename_all = "camelCase")]
-struct DynamicLyrics {}
+struct DynamicLyrics {
+    id: u64,
+    name: String,
+    track_name: String,
+    artist_name: String,
+    album_name: String,
+    duration: f64,
+    instrumental: bool,
+    has_word_sync: bool,
+    plain_lyrics: String,
+    synced_lyrics: String,
+    lyrics_file: String,
+}
 
 #[derive(Serialize, Deserialize)]
 struct Lyrics {
     lyrics: Vec<Line>,
+}
+
+#[derive(Deserialize, Serialize)]
+struct List {
+    list: Vec<DynamicLyrics>,
 }
 
 impl DynamicLyrics {
@@ -186,10 +203,10 @@ async fn main() -> Result<(), Box<dyn Error>> {
 
     let body = get(&url, &client).await?;
 
-    let lyrics: DynamicLyrics = from_str(&body)?;
+    let lyrics: List = from_str(&body)?;
     //let lyrics = Lyrics::from_raw(body);
 
-    writeln!(stdout, "{}", json!(&lyrics.to_lyrics()))?;
+    writeln!(stdout, "{}", json!(&lyrics))?;
     //lyrics.cache(cache_dir, &args, time)?;
 
     stdout.flush()?;
