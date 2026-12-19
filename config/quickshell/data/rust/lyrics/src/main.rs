@@ -50,6 +50,7 @@ impl Line {
         //println!("{raw}");
         let timestamp = 0;
         let line = String::new();
+        println!("{}", raw);
         Self { timestamp, line }
     }
 }
