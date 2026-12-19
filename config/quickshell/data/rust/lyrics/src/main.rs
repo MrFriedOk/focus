@@ -6,42 +6,42 @@ struct Args {
     #[arg(required = true, long)]
     sender: String,
     //#[arg(default_value_t = String::new())]
-    #[arg(required = true, long)]
+    #[arg(long)]
     query: bool,
 
     #[arg(long)]
-    artist: Option<Vec<String>>,
+    artist: Option<String>,
 
     //#[arg(default_value_t = String::new())]
     #[arg(long)]
-    track: Option<Vec<String>>,
+    track: Option<String>,
 
     //#[arg(default_value_t = String::new())]
     #[arg(long)]
-    album: Option<Vec<String>>,
+    album: Option<String>,
 }
 
 fn get(args: Args, url: String) -> String {
     let mut haystack: String = String::new();
     if let Some(artist) = args.artist {
-        let artist = &artist.join("+");
+        let artist = &artist.split_whitespace().collect::<String>();
         &mut haystack.push_str(&artist);
     }
     if let Some(track) = args.track {
-        let track = &track.join("+");
+        let track = &track.split_whitespace().collect::<String>();
         &mut haystack.push_str(&track);
     }
     if let Some(album) = args.album {
-        let album = &album.join("+");
+        let album = &album.split_whitespace().collect::<Vec<_>>().join("+");
         &mut haystack.push_str(&album);
     }
-    let url: String = format!("{}?q{}", &url, haystack);
+    let url: String = format!("{}q{}", &url, haystack);
     //let body = reqwest::get()
     url
 }
 
 fn main() {
-    let url: String = String::from("https://lrclib.net/api/search");
+    let url: String = String::from("https://lrclib.net/api/search?");
     let args = Args::parse();
 
     let body = get(args, url);
