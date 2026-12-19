@@ -3,6 +3,8 @@ use reqwest::Error;
 
 #[derive(Parser)]
 struct Args {
+    #[arg(required = true)]
+    sender: String,
     //#[arg(default_value_t = String::new())]
     artist: Option<String>,
 
@@ -11,9 +13,6 @@ struct Args {
 
     //#[arg(default_value_t = String::new())]
     album: Option<String>,
-
-    #[arg(required = true)]
-    sender: String,
 }
 
 fn get(args: Args, url: String) -> String {
