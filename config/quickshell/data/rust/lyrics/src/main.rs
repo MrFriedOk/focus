@@ -3,10 +3,16 @@ use reqwest::Error;
 
 #[derive(Parser)]
 struct Args {
+    //#[arg(default_value_t = String::new())]
     artist: Option<String>,
+
+    //#[arg(default_value_t = String::new())]
     track: Option<String>,
-    #[arg(default_value_t = None)]
+
+    //#[arg(default_value_t = String::new())]
     album: Option<String>,
+
+    #[arg(required = true)]
     sender: String,
 }
 
