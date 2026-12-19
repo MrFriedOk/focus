@@ -1,11 +1,9 @@
 use clap::Parser;
-use reqwest::Error;
+use reqwest::{Client, Error};
 use tokio::{runtime::Runtime, task::spawn_blocking};
 
 #[derive(Parser)]
 struct Args {
-    #[arg(required = true, long)]
-    sender: String,
     //#[arg(default_value_t = String::new())]
     #[arg(long)]
     query: bool,
@@ -33,7 +31,7 @@ struct Lyrics {
 
 impl Line {
     fn from_line(raw: &str) -> Self {
-        println!("{raw}");
+        //println!("{raw}");
         let timestamp = 0;
         let line = String::new();
         Self { timestamp, line }
@@ -67,21 +65,31 @@ fn build(args: Args, url: &mut String) {
     //let body = reqwest::get()
 }
 
-async fn get(url: &String) -> Result<String, Error> {
-    let request = reqwest::get(url).await?;
+async fn get(url: &String, client: &Client) -> Result<String, Error> {
+    let request = client.get(url).send().await?;
     let text = request.text().await?;
 
     Ok(text)
 }
 
 #[tokio::main]
-async fn main() {
+async fn main() -> Result<(), reqwest::Error> {
+    static UA: &str = concat!(
+        env!("CARGO_PKG_NAME"),
+        "/",
+        env!("CARGO_PKG_VERSION"),
+        " https://github.com/MrFriedOk/focus"
+    );
     let mut url: String = String::from("https://lrclib.net/api/search?q=");
     let args = Args::parse();
 
+    let client = Client::builder().user_agent(UA).build()?;
+
     build(args, &mut url);
 
-    let body = get(&url).await.expect("get");
+    let body = get(&url, &client).await.expect("get");
 
     let lyrics = Lyrics::from_raw(body);
+
+    Ok(())
 }
