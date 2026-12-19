@@ -22,6 +22,30 @@ struct Args {
     album: Option<String>,
 }
 
+struct Line {
+    timestamp: i64,
+    line: String,
+}
+
+struct Lyrics {
+    lyrics: Vec<Line>,
+}
+
+impl Line {
+    fn from_line(raw: ) -> Self {
+
+    }
+}
+
+impl Lyrics {
+    fn from_raw(raw: String) -> Self {
+        let lines = Vec::new()
+        Self {
+            
+        }
+    }
+}
+
 fn build(args: Args, url: &mut String) {
     let mut haystack: String = String::new();
     if let Some(artist) = args.artist {
@@ -52,6 +76,4 @@ async fn main() {
     build(args, &mut url);
 
     let body = get(&url).await.expect("get");
-
-    println!("{}", body);
 }
