@@ -61,7 +61,7 @@ impl Lyrics {
         Self { lyrics }
     }
 
-    fn cache(&self, cache_dir: &Path) -> Result<(), Box<dyn Error>> {
+    fn cache(&self, cache_dir: &Path) -> std::io::Result<()> {
         Ok(())
     }
 }
@@ -130,7 +130,7 @@ fn cached(args: Args, time: u64, cache_dir: &Path) -> Option<Lyrics> {
 }
 
 #[tokio::main]
-async fn main() -> Result<(), reqwest::Error> {
+async fn main() -> Result<(), Box<dyn Error>> {
     static UA: &str = concat!(
         env!("CARGO_PKG_NAME"),
         "/",
@@ -153,17 +153,17 @@ async fn main() -> Result<(), reqwest::Error> {
     build(&args, &mut url);
 
     if let Some(lyrics) = cached(args, time, cache_dir) {
-        writeln!(stdout, "{}", json!(lyrics)).expect("write");
+        writeln!(stdout, "{}", json!(lyrics))?;
         return Ok(());
     }
 
-    let body = get(&url, &client).await.expect("get");
+    let body = get(&url, &client).await?;
 
     let lyrics = Lyrics::from_raw(body);
 
-    writeln!(stdout, "{}", json!(lyrics)).expect("write");
-    lyrics.cache(cache_dir);
+    writeln!(stdout, "{}", json!(lyrics))?;
+    lyrics.cache(cache_dir)?;
 
-    stdout.flush().expect("flush");
+    stdout.flush()?;
     Ok(())
 }
