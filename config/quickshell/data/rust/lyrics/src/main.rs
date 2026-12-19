@@ -21,7 +21,7 @@ struct Args {
     album: Option<String>,
 }
 
-fn get(args: Args, url: String) -> String {
+fn get(args: Args, url: &mut String) {
     let mut haystack: String = String::new();
     if let Some(artist) = args.artist {
         let artist = &artist.split_whitespace().collect::<Vec<_>>().join("+");
@@ -35,20 +35,19 @@ fn get(args: Args, url: String) -> String {
         let album = &album.split_whitespace().collect::<Vec<_>>().join("+");
         &mut haystack.push_str(&format!(" {}", album));
     }
-    let url: String = format!(
+    url = format!(
         "{}q{}",
         &url,
-        haystack.split_whitespace().collect::<Vec<_>>().join("+")
+        haystack.split_whitespace().collect::<Vec<_>>().join("+");
     );
     //let body = reqwest::get()
-    url
 }
 
 fn main() {
-    let url: String = String::from("https://lrclib.net/api/search?");
+    let mut url: String = String::from("https://lrclib.net/api/search?");
     let args = Args::parse();
 
-    let body = get(args, url);
+    get(args, &mut url);
 
-    println!("{}", body);
+    println!("{}", url);
 }
