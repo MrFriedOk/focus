@@ -21,11 +21,11 @@ struct Args {
     album: Option<String>,
 }
 
-fn get(args: Args, url: &mut String) {
+fn build(args: Args, url: &mut String) {
     let mut haystack: String = String::new();
     if let Some(artist) = args.artist {
         let artist = &artist.split_whitespace().collect::<Vec<_>>().join("+");
-        &mut haystack.push_str(&format!("={}", &artist));
+        &mut haystack.push_str(&format!("q={}", &artist));
     }
     if let Some(track) = args.track {
         let track = &track.split_whitespace().collect::<Vec<_>>().join("+");
@@ -35,19 +35,19 @@ fn get(args: Args, url: &mut String) {
         let album = &album.split_whitespace().collect::<Vec<_>>().join("+");
         &mut haystack.push_str(&format!(" {}", album));
     }
-    url = format!(
-        "{}q{}",
-        &url,
-        haystack.split_whitespace().collect::<Vec<_>>().join("+");
-    );
+    url.push_str(&haystack);
     //let body = reqwest::get()
 }
+
+fn get(url: &String) -> Result<String, Error> {}
 
 fn main() {
     let mut url: String = String::from("https://lrclib.net/api/search?");
     let args = Args::parse();
 
-    get(args, &mut url);
+    build(args, &mut url);
+
+    let body = get(&url);
 
     println!("{}", url);
 }
