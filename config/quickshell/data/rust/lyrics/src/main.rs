@@ -1,4 +1,9 @@
-use std::{error::Error, fs::read_to_string, io::stdout, path::Path};
+use std::{
+    error::Error,
+    fs::{File, read_to_string},
+    io::stdout,
+    path::Path,
+};
 
 use clap::Parser;
 use directories::BaseDirs;
@@ -23,9 +28,8 @@ struct Args {
     track: Option<String>,
 
     //#[arg(default_value_t = String::new())]
-    #[arg(long)]
-    album: Option<String>,
-
+    //#[arg(long)]
+    //album: Option<String>,
     #[arg(long, required = true)]
     time: u64,
 }
@@ -61,7 +65,14 @@ impl Lyrics {
         Self { lyrics }
     }
 
-    fn cache(&self, cache_dir: &Path, args: &Args) -> std::io::Result<()> {
+    fn cache(&self, cache_dir: &Path, args: &Args, time: u64) -> std::io::Result<()> {
+        let artist = args.artist.to_owned().unwrap_or_default();
+        let track = args.track.to_owned().unwrap_or_default();
+
+        let file_path = cache_dir.join(format_track(&artist, &track, time));
+
+        let mut file = File::create(file_path)?;
+        writeln!(file, "{}", json!(&self))?;
         Ok(())
     }
 }
@@ -69,14 +80,14 @@ impl Lyrics {
 fn build(args: &Args, url: &mut String) {
     let mut haystack: String = String::new();
     if let Some(artist) = &args.artist {
-        &mut haystack.push_str(&format!(" {}", &artist));
+        haystack.push_str(&format!(" {}", artist));
     }
     if let Some(track) = &args.track {
-        &mut haystack.push_str(&format!(" {}", track));
+        haystack.push_str(&format!(" {}", track));
     }
-    if let Some(album) = &args.album {
-        &mut haystack.push_str(&format!(" {}", album));
-    }
+    //if let Some(album) = &args.album {
+    //    &mut haystack.push_str(&format!(" {}", album));
+    //}
     url.push_str(&haystack);
     //let body = reqwest::get()
 }
@@ -165,7 +176,7 @@ async fn main() -> Result<(), Box<dyn Error>> {
     let lyrics = Lyrics::from_raw(body);
 
     writeln!(stdout, "{}", json!(lyrics))?;
-    lyrics.cache(cache_dir, &args)?;
+    lyrics.cache(cache_dir, &args, time)?;
 
     stdout.flush()?;
     Ok(())
