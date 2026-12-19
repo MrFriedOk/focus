@@ -24,10 +24,6 @@ Item {
     width: 300 + D.General.radius
     height: mArea.containsMouse ? max : (min * progress)
 
-    Rectangle {
-        anchors.fill: parent
-    }
-
     MouseArea {
         id: mArea
 

@@ -1,6 +1,7 @@
-use std::io::stdout;
+use std::{io::stdout, path::Path};
 
 use clap::Parser;
+use directories::BaseDirs;
 use reqwest::{Client, Error};
 use serde::{Deserialize, Serialize};
 use serde_json::json;
@@ -80,7 +81,20 @@ async fn get(url: &String, client: &Client) -> Result<String, Error> {
     Ok(text)
 }
 
-fn cached(args: &Args) -> (bool, Lyrics) {}
+fn cached(args: Args) -> (bool, Lyrics) {
+    let base_dirs = BaseDirs::new().expect("get base dirs");
+    let cache_dir = base_dirs.cache_dir();
+
+    let artist = args.artist.unwrap_or(String::new());
+    let track = args.track.unwrap_or(String::new());
+    let album = args.album.unwrap_or(String::new());
+
+    let file = &cache_dir.join(format!("{}--{}--{}", artist, track, album));
+
+    let lyrics = Lyrics::from_raw(String::new());
+
+    (true, lyrics)
+}
 
 #[tokio::main]
 async fn main() -> Result<(), reqwest::Error> {
@@ -90,6 +104,7 @@ async fn main() -> Result<(), reqwest::Error> {
         env!("CARGO_PKG_VERSION"),
         " https://github.com/MrFriedOk/focus"
     );
+
     let mut url: String = String::from("https://lrclib.net/api/search?q=");
     let args = Args::parse();
 
@@ -99,7 +114,7 @@ async fn main() -> Result<(), reqwest::Error> {
 
     build(&args, &mut url);
 
-    let cached = cached(&args);
+    let cached = cached(args);
 
     if cached.0 {
         let lyrics = json!(cached.1);
@@ -107,9 +122,9 @@ async fn main() -> Result<(), reqwest::Error> {
         return Ok(());
     }
 
-    let body = get(&url, &client).await.expect("get");
+    //let body = get(&url, &client).await.expect("get");
 
-    let lyrics = Lyrics::from_raw(body);
+    //let lyrics = Lyrics::from_raw(body);
 
     Ok(())
 }
