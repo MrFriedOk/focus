@@ -95,6 +95,7 @@ fn cached(args: Args, time: u64) -> (bool, Lyrics) {
                     '-'
                 }
             })
+            .take(60)
             .collect::<String>();
 
         things
