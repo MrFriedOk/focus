@@ -83,17 +83,26 @@ async fn get(url: &String, client: &Client) -> Result<String, Error> {
 
 fn cached(args: Args) -> (bool, Lyrics) {
     let base_dirs = BaseDirs::new().expect("get base dirs");
-    let cache_dir = base_dirs.cache_dir();
+    let cache_dir = &*base_dirs.cache_dir().join("focus/lyrics/");
 
-    let artist = args.artist.unwrap_or(String::new());
-    let track = args.track.unwrap_or(String::new());
-    let album = args.album.unwrap_or(String::new());
+    let artist = args.artist.unwrap_or_default();
+    let track = args.track.unwrap_or_default();
+    let album = args.album.unwrap_or_default();
 
-    let file = &cache_dir.join(format!("{}--{}--{}", artist, track, album));
+    let file = &cache_dir.join(
+        format!("{}--{}--{}", artist, track, album)
+            .split_whitespace()
+            .take(60)
+            .collect::<Vec<_>>()
+            .join(""),
+    );
+    let exists = file.exists();
 
-    let lyrics = Lyrics::from_raw(String::new());
+    println!("{:?}", file);
 
-    (true, lyrics)
+    let lyrics = Lyrics::from_raw("wgw".to_string());
+
+    (exists, lyrics)
 }
 
 #[tokio::main]
@@ -118,7 +127,7 @@ async fn main() -> Result<(), reqwest::Error> {
 
     if cached.0 {
         let lyrics = json!(cached.1);
-        writeln!(stdout, "{}", lyrics);
+        writeln!(stdout, "{}", lyrics).expect("write");
         return Ok(());
     }
 
@@ -126,5 +135,6 @@ async fn main() -> Result<(), reqwest::Error> {
 
     //let lyrics = Lyrics::from_raw(body);
 
+    stdout.flush().expect("flush");
     Ok(())
 }
