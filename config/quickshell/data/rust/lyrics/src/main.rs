@@ -44,16 +44,16 @@ struct Line {
 #[serde(rename_all = "camelCase")]
 struct DynamicLyrics {
     id: u64,
-    name: String,
-    track_name: String,
-    artist_name: String,
-    album_name: String,
+    name: Option<String>,
+    track_name: Option<String>,
+    artist_name: Option<String>,
+    album_name: Option<String>,
     duration: f64,
     instrumental: bool,
     has_word_sync: bool,
-    plain_lyrics: String,
-    synced_lyrics: String,
-    lyrics_file: String,
+    plain_lyrics: Option<String>,
+    synced_lyrics: Option<String>,
+    lyrics_file: Option<String>,
 }
 
 #[derive(Serialize, Deserialize)]
@@ -63,6 +63,7 @@ struct Lyrics {
 
 #[derive(Deserialize, Serialize)]
 struct List {
+    //#[serde(flatten)]
     list: Vec<DynamicLyrics>,
 }
 
@@ -124,6 +125,7 @@ async fn get(url: &String, client: &Client) -> Result<List, reqwest::Error> {
     let request = client.get(url).send().await?;
     let text = request.text().await?;
 
+    println!("{text}");
     let json: List = from_str(&text).expect("serialize AND deserialize at the same time");
 
     Ok(json)
