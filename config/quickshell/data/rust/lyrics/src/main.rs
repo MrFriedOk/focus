@@ -183,11 +183,16 @@ fn lrc_synced(mut lyrics: &mut String) {
         .lines()
         .map(|str| Line::from_line(str))
         .collect::<Vec<Line>>();
+    //let gay = lyrics
+    //    .lines()
+    //    .map(|str| str.to_string())
+    //    .collect::<Vec<String>>();
+    //println!("{:?}", gay);
+    let json = json!(lines);
 
-    let json = to_string(&json!(lines)).expect("serialize");
-
+    println!("{json}");
     lyrics.clear();
-    lyrics.push_str(&json);
+    lyrics.push_str("h");
 }
 
 fn lrc_plain(lyrics: &mut String) {
