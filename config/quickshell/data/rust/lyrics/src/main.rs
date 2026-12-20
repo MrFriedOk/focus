@@ -76,25 +76,27 @@ struct List(Vec<DynamicLyrics>);
 
 impl DynamicLyrics {
     fn to_lyrics(&self) -> Lyrics {
-        let lyrics: LyricsKind = {
-            if self.has_word_sync {
-                if let Some(synced) = self.synced_lyrics {
-                    return LyricsKind::Synced(synced.to_owned());
-                }
-                if let Some(plain) = self.plain_lyrics {
-                    return LyricsKind::Plain(plain.to_owned());
-                } else {
-                    return LyricsKind::None;
-                }
-            } else {
-                LyricsKind::None
-            };
-        };
+        let lyrics: LyricsKind = self.select_kind();
         Lyrics {
             track: self.track_name.to_owned(),
             artist: self.artist_name.to_owned(),
             album: self.album_name.to_owned(),
             lyrics,
+        }
+    }
+
+    fn select_kind(&self) -> LyricsKind {
+        if self.has_word_sync {
+            if let Some(synced) = self.synced_lyrics.to_owned() {
+                return LyricsKind::Synced(synced);
+            }
+            if let Some(plain) = self.plain_lyrics.to_owned() {
+                return LyricsKind::Plain(plain);
+            } else {
+                return LyricsKind::None;
+            }
+        } else {
+            LyricsKind::None
         }
     }
 }
