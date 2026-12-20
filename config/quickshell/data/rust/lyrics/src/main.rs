@@ -139,7 +139,9 @@ impl List {
 
     fn out(&self, stdout: &mut StdoutLock) -> Result<(), std::io::Error> {
         let dyn_lyrics = self.select().unwrap();
-        let lyrics = dyn_lyrics.to_lyrics().format();
+        let mut lyrics = dyn_lyrics.to_lyrics();
+
+        lyrics.format();
 
         writeln!(stdout, "{}", to_string_pretty(&lyrics)?);
         Ok(())
@@ -172,7 +174,10 @@ async fn get(url: &String, client: &Client) -> Result<List, reqwest::Error> {
     Ok(json)
 }
 
-fn lrc_json(lyrics: &mut String) {}
+fn lrc_json(lyrics: &mut String) {
+    lyrics.clear();
+    lyrics.push('s');
+}
 
 fn lrc_plain(lyrics: &mut String) {}
 
