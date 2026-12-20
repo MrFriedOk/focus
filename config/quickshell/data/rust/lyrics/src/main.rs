@@ -114,7 +114,7 @@ impl Lyrics {
     fn format(&mut self) {
         match &mut self.lyrics {
             LyricsKind::Plain(lyrics) => lrc_plain(lyrics),
-            LyricsKind::Synced(lyrics) => lrc_json(lyrics),
+            LyricsKind::Synced(lyrics) => lrc_synced(lyrics),
             LyricsKind::None => (),
         };
     }
@@ -174,12 +174,27 @@ async fn get(url: &String, client: &Client) -> Result<List, reqwest::Error> {
     Ok(json)
 }
 
-fn lrc_json(lyrics: &mut String) {
-    lyrics.clear();
-    lyrics.push('s');
+fn lrc_synced(lyrics: &mut String) {
+    let lines = lyrics
+        .lines()
+        .map(|str| str.to_string())
+        .collect::<Vec<String>>();
+
+    let json = json!(lines);
+
+    println!("{}", to_string_pretty(&json).expect("h"));
 }
 
-fn lrc_plain(lyrics: &mut String) {}
+fn lrc_plain(lyrics: &mut String) {
+    let lines = lyrics
+        .lines()
+        .map(|str| str.to_string())
+        .collect::<Vec<String>>();
+
+    let json = json!(lines);
+
+    println!("{}", to_string_pretty(&json).expect("h"));
+}
 
 fn format_track(artist: &String, track: &String, time: u64) -> String {
     let clean = |string: &String| -> String {
