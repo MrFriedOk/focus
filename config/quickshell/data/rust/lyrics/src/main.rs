@@ -40,7 +40,7 @@ struct Line {
     line: String,
 }
 
-#[derive(Deserialize, Serialize)]
+#[derive(Deserialize, Serialize, Clone)]
 #[serde(rename_all = "camelCase")]
 struct DynamicLyrics {
     id: u64,
@@ -75,7 +75,7 @@ impl Line {
         //println!("{raw}");
         let timestamp = 0;
         let line = String::new();
-        println!("{}", raw);
+        //println!("{}", raw);
         Self { timestamp, line }
     }
 }
@@ -104,11 +104,14 @@ impl List {
         Ok(())
     }
 
-    fn select(&self) -> Result<DynamicLyrics, std::io::Error> {
-        self.0.first().ok_or(Err())
+    fn select(&self) -> Result<DynamicLyrics, &str> {
+        let lyrics = self.0.first().map(|lrc| lrc.to_owned());
+        lyrics.ok_or("empty list")
     }
 
-    fn out(&self, stdout: StdoutLock) -> Result<(), std::io::Error> {
+    fn out(&self, stdout: &mut StdoutLock) -> Result<(), std::io::Error> {
+        let lyrics = self.select().unwrap();
+        let json = lyrics.to_lyrics();
         Ok(())
     }
 }
@@ -209,7 +212,7 @@ async fn main() -> Result<(), Box<dyn Error>> {
     build_url(&args, &mut url);
 
     if let Some(list) = cached(&args, time, cache_dir)? {
-        list.out(stdout)?;
+        list.out(&mut stdout)?;
         return Ok(());
     }
 
@@ -217,7 +220,7 @@ async fn main() -> Result<(), Box<dyn Error>> {
 
     list.cache(cache_dir, &args, time)?;
 
-    list.out(stdout)?;
+    list.out(&mut stdout)?;
 
     stdout.flush()?;
     Ok(())
