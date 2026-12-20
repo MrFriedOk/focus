@@ -112,11 +112,11 @@ impl Line {
 
 impl Lyrics {
     fn format(&mut self) {
-        match self.lyrics {
-            LyricsKind::Plain(lyrics) => lrc_plain(&mut lyrics),
-            LyricsKind::Synced(lyrics) => lrc_json(&mut lyrics),
-            LyricsKind::None => return,
-        }
+        match &mut self.lyrics {
+            LyricsKind::Plain(lyrics) => lrc_plain(lyrics),
+            LyricsKind::Synced(lyrics) => lrc_json(lyrics),
+            LyricsKind::None => (),
+        };
     }
 }
 
@@ -138,10 +138,10 @@ impl List {
     }
 
     fn out(&self, stdout: &mut StdoutLock) -> Result<(), std::io::Error> {
-        let lyrics = self.select().unwrap();
-        let json = lyrics.to_lyrics().format();
+        let dyn_lyrics = self.select().unwrap();
+        let lyrics = dyn_lyrics.to_lyrics().format();
 
-        writeln!(stdout, "{}", to_string_pretty(&json)?)?;
+        writeln!(stdout, "{}", to_string_pretty(&lyrics)?);
         Ok(())
     }
 }
