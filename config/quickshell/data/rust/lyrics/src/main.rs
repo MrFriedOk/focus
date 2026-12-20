@@ -1,8 +1,5 @@
 use std::{
-    error::Error,
-    fs::{File, create_dir_all, read_to_string},
-    io::stdout,
-    path::Path,
+    error::Error, fs::{File, create_dir_all, read_to_string}, io::{StdoutLock, stdout}, path::Path,
 };
 
 use clap::Parser;
@@ -100,9 +97,15 @@ impl List {
         let file_path = cache_dir.join(format_track(&artist, &track, time));
 
         let mut file = File::create(file_path)?;
-        writeln!(file, "{}", json!(&self))?;
+        writeln!(file, "{}", to_string_pretty(&self)?)?;
         Ok(())
     }
+
+    fn select(&self) -> DynamicLyrics {
+        
+    }
+
+    fn out(&self, stdout: StdoutLock) -> Result<(),>
 }
 
 fn build_url(args: &Args, url: &mut String) {
@@ -125,7 +128,7 @@ async fn get(url: &String, client: &Client) -> Result<List, reqwest::Error> {
     let text = request.text().await?;
 
     //println!("{text}");
-    let json = from_str(&text).expect("hi");
+    let json = from_str(&text).expect("convert raw to object");
     //let json: List = from_str(&text).expect("serialize AND deserialize at the same time");
 
     Ok(json)
@@ -154,7 +157,7 @@ fn format_track(artist: &String, track: &String, time: u64) -> String {
             .take(60)
             .collect()
     };
-    format!("{}--{}--{}.lrc", clean(artist), clean(track), time)
+    format!("{}--{}--{}.json", clean(artist), clean(track), time)
 }
 
 fn cached(args: &Args, time: u64, cache_dir: &Path) -> Option<List> {
@@ -170,9 +173,9 @@ fn cached(args: &Args, time: u64, cache_dir: &Path) -> Option<List> {
     //println!("{:?}", &file);
 
     let text = read_to_string(file).expect("read cached file");
-    let lyrics = from_str(&text).expect("deserialize cached file");
+    let list = from_str(&text).expect("deserialize cached file");
 
-    Some(lyrics)
+    Some(list)
 }
 
 #[tokio::main]
@@ -200,20 +203,16 @@ async fn main() -> Result<(), Box<dyn Error>> {
 
     build_url(&args, &mut url);
 
-    if let Some(lyrics) = cached(&args, time, cache_dir) {
-        writeln!(stdout, "{}", json!(lyrics))?;
+    if let Some(list) = cached(&args, time, cache_dir) {
+        list.out(stdout)?;
         return Ok(());
     }
 
     let list = get(&url, &client).await?;
 
-    //let lyrics: List = from_str(&body)?;
-    //let lyrics = Lyrics::from_raw(body);
-
-    writeln!(stdout, "{}", to_string(&list)?)?;
-
     list.cache(cache_dir, &args, time)?;
-    //lyrics.cache(cache_dir, &args, time)?;
+    
+    list.out(stdout)?;
 
     stdout.flush()?;
     Ok(())
