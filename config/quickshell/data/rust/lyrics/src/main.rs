@@ -1,8 +1,5 @@
 use std::{
-    error::Error,
-    fs::{File, create_dir_all, read_to_string},
-    io::{StdoutLock, stdout},
-    path::Path,
+    error::Error, fs::{File, create_dir_all, read_to_string}, intrinsics::abort, io::{StdoutLock, stdout}, path::Path,
 };
 
 use clap::Parser;
@@ -40,6 +37,13 @@ struct Line {
     line: String,
 }
 
+#[derive(Serialize)]
+enum LyricsKind {
+    Plain(String),
+    Synced(String),
+    None
+}
+
 #[derive(Deserialize, Serialize, Clone)]
 #[serde(rename_all = "camelCase")]
 struct DynamicLyrics {
@@ -53,15 +57,14 @@ struct DynamicLyrics {
     has_word_sync: bool,
     plain_lyrics: Option<String>,
     synced_lyrics: Option<String>,
-    lyrics_file: Option<String>,
 }
 
-#[derive(Serialize, Deserialize)]
+#[derive(Serialize)]
 struct Lyrics {
     track: Option<String>,
     artist: Option<String>,
     album: Option<String>,
-    lyrics: Vec<Line>,
+    lyrics: LyricsKind,
 }
 
 #[derive(Deserialize, Serialize)]
@@ -69,12 +72,18 @@ struct List(Vec<DynamicLyrics>);
 
 impl DynamicLyrics {
     fn to_lyrics(&self) -> Lyrics {
-        let lyrics = { if self.has_word_sync {} };
+        let lyrics: LyricsKind = {
+            if self.has_word_sync {
+                let Some(synced) = self.synced_lyrics LyricsKind::Synced(synced.to_owned()) else {return LyricsKind::None}
+            } else {
+                LyricsKind::Plain(self.plain_lyrics)
+            }
+        };
         Lyrics {
             track: self.track_name.to_owned(),
             artist: self.artist_name.to_owned(),
             album: self.album_name.to_owned(),
-            lyrics: Vec::new(),
+            lyrics,
         }
     }
 }
