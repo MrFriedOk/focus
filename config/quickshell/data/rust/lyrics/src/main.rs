@@ -1,7 +1,6 @@
 use std::{
     error::Error,
     fs::{File, create_dir_all, read_to_string},
-    intrinsics::abort,
     io::{StdoutLock, stdout},
     path::Path,
 };
@@ -76,7 +75,7 @@ struct List(Vec<DynamicLyrics>);
 
 impl DynamicLyrics {
     fn to_lyrics(&self) -> Lyrics {
-        let lyrics: LyricsKind = self.select_kind();
+        let lyrics = self.select_kind();
         Lyrics {
             track: self.track_name.to_owned(),
             artist: self.artist_name.to_owned(),
@@ -111,17 +110,7 @@ impl Line {
     }
 }
 
-impl Lyrics {
-    fn from_raw(raw: String) -> Self {
-        let lines = raw.lines();
-        let pretty = lines
-            .into_iter()
-            .map(|str| Line::from_line(str))
-            .collect::<Vec<Line>>();
-        let lyrics = Vec::new();
-        Self { lyrics }
-    }
-}
+impl Lyrics {}
 
 impl List {
     fn cache(&self, cache_dir: &Path, args: &Args, time: u64) -> std::io::Result<()> {
@@ -143,6 +132,7 @@ impl List {
     fn out(&self, stdout: &mut StdoutLock) -> Result<(), std::io::Error> {
         let lyrics = self.select().unwrap();
         let json = lyrics.to_lyrics();
+        writeln!(stdout, "{}", to_string_pretty(&json)?)?;
         Ok(())
     }
 }
