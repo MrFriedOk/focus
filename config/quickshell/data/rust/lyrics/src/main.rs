@@ -9,7 +9,7 @@ use clap::Parser;
 use directories::BaseDirs;
 use reqwest::Client;
 use serde::{Deserialize, Serialize};
-use serde_json::{from_str, json, to_string_pretty};
+use serde_json::{Value, from_str, json, to_string_pretty};
 use tokio::{runtime::Runtime, task::spawn_blocking};
 
 use std::io::Write;
@@ -62,10 +62,7 @@ struct Lyrics {
 }
 
 #[derive(Deserialize, Serialize)]
-struct List {
-    //#[serde(flatten)]
-    list: Vec<DynamicLyrics>,
-}
+struct List(Vec<DynamicLyrics>);
 
 impl DynamicLyrics {
     fn to_lyrics(&self) -> Lyrics {
@@ -106,7 +103,7 @@ impl Lyrics {
     }
 }
 
-fn build(args: &Args, url: &mut String) {
+fn build_url(args: &Args, url: &mut String) {
     let mut haystack: String = String::new();
     if let Some(artist) = &args.artist {
         haystack.push_str(&format!(" {}", artist));
@@ -125,8 +122,9 @@ async fn get(url: &String, client: &Client) -> Result<List, reqwest::Error> {
     let request = client.get(url).send().await?;
     let text = request.text().await?;
 
-    println!("{text}");
-    let json: List = from_str(&text).expect("serialize AND deserialize at the same time");
+    //println!("{text}");
+    let json = from_str(&text).expect("hi");
+    //let json: List = from_str(&text).expect("serialize AND deserialize at the same time");
 
     Ok(json)
 }
@@ -198,7 +196,7 @@ async fn main() -> Result<(), Box<dyn Error>> {
 
     let time = args.time;
 
-    build(&args, &mut url);
+    build_url(&args, &mut url);
 
     if let Some(lyrics) = cached(&args, time, cache_dir) {
         writeln!(stdout, "{}", json!(lyrics))?;
@@ -207,10 +205,11 @@ async fn main() -> Result<(), Box<dyn Error>> {
 
     let list = get(&url, &client).await?;
 
+    let pretty = to_string_pretty(&list);
     //let lyrics: List = from_str(&body)?;
     //let lyrics = Lyrics::from_raw(body);
 
-    writeln!(stdout, "{}", json!(&list))?;
+    writeln!(stdout, "{}", pretty?)?;
     //lyrics.cache(cache_dir, &args, time)?;
 
     stdout.flush()?;
