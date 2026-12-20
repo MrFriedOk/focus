@@ -1,5 +1,9 @@
 use std::{
-    error::Error, fs::{File, create_dir_all, read_to_string}, intrinsics::abort, io::{StdoutLock, stdout}, path::Path,
+    error::Error,
+    fs::{File, create_dir_all, read_to_string},
+    intrinsics::abort,
+    io::{StdoutLock, stdout},
+    path::Path,
 };
 
 use clap::Parser;
@@ -41,7 +45,7 @@ struct Line {
 enum LyricsKind {
     Plain(String),
     Synced(String),
-    None
+    None,
 }
 
 #[derive(Deserialize, Serialize, Clone)]
@@ -74,10 +78,17 @@ impl DynamicLyrics {
     fn to_lyrics(&self) -> Lyrics {
         let lyrics: LyricsKind = {
             if self.has_word_sync {
-                let Some(synced) = self.synced_lyrics LyricsKind::Synced(synced.to_owned()) else {return LyricsKind::None}
+                if let Some(synced) = self.synced_lyrics {
+                    return LyricsKind::Synced(synced.to_owned());
+                }
+                if let Some(plain) = self.plain_lyrics {
+                    return LyricsKind::Plain(plain.to_owned());
+                } else {
+                    return LyricsKind::None;
+                }
             } else {
-                LyricsKind::Plain(self.plain_lyrics)
-            }
+                LyricsKind::None
+            };
         };
         Lyrics {
             track: self.track_name.to_owned(),
