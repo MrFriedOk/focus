@@ -9,7 +9,7 @@ use clap::Parser;
 use directories::BaseDirs;
 use reqwest::Client;
 use serde::{Deserialize, Serialize};
-use serde_json::{Value, from_str, json, to_string_pretty};
+use serde_json::{Value, from_str, json, to_string, to_string_pretty};
 use tokio::{runtime::Runtime, task::spawn_blocking};
 
 use std::io::Write;
@@ -90,7 +90,9 @@ impl Lyrics {
         let lyrics = Vec::new();
         Self { lyrics }
     }
+}
 
+impl List {
     fn cache(&self, cache_dir: &Path, args: &Args, time: u64) -> std::io::Result<()> {
         let artist = args.artist.to_owned().unwrap_or_default();
         let track = args.track.to_owned().unwrap_or_default();
@@ -155,7 +157,7 @@ fn format_track(artist: &String, track: &String, time: u64) -> String {
     format!("{}--{}--{}.lrc", clean(artist), clean(track), time)
 }
 
-fn cached(args: &Args, time: u64, cache_dir: &Path) -> Option<Lyrics> {
+fn cached(args: &Args, time: u64, cache_dir: &Path) -> Option<List> {
     let artist = args.artist.to_owned().unwrap_or_default();
     let track = args.track.to_owned().unwrap_or_default();
 
@@ -205,11 +207,12 @@ async fn main() -> Result<(), Box<dyn Error>> {
 
     let list = get(&url, &client).await?;
 
-    let pretty = to_string_pretty(&list);
     //let lyrics: List = from_str(&body)?;
     //let lyrics = Lyrics::from_raw(body);
 
-    writeln!(stdout, "{}", pretty?)?;
+    writeln!(stdout, "{}", to_string(&list)?)?;
+
+    list.cache(cache_dir, &args, time)?;
     //lyrics.cache(cache_dir, &args, time)?;
 
     stdout.flush()?;
