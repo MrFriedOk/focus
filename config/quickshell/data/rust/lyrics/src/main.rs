@@ -58,6 +58,9 @@ struct DynamicLyrics {
 
 #[derive(Serialize, Deserialize)]
 struct Lyrics {
+    track: Option<String>,
+    artist: Option<String>,
+    album: Option<String>,
     lyrics: Vec<Line>,
 }
 
@@ -66,7 +69,13 @@ struct List(Vec<DynamicLyrics>);
 
 impl DynamicLyrics {
     fn to_lyrics(&self) -> Lyrics {
-        Lyrics { lyrics: Vec::new() }
+        let lyrics = { if self.has_word_sync {} };
+        Lyrics {
+            track: self.track_name.to_owned(),
+            artist: self.artist_name.to_owned(),
+            album: self.album_name.to_owned(),
+            lyrics: Vec::new(),
+        }
     }
 }
 
