@@ -120,11 +120,13 @@ fn build(args: &Args, url: &mut String) {
     //let body = reqwest::get()
 }
 
-async fn get(url: &String, client: &Client) -> Result<String, reqwest::Error> {
+async fn get(url: &String, client: &Client) -> Result<List, reqwest::Error> {
     let request = client.get(url).send().await?;
     let text = request.text().await?;
 
-    Ok(text)
+    let json: List = from_str(&text).expect("serialize AND deserialize at the same time");
+
+    Ok(json)
 }
 
 fn format_track(artist: &String, track: &String, time: u64) -> String {
@@ -201,12 +203,12 @@ async fn main() -> Result<(), Box<dyn Error>> {
         return Ok(());
     }
 
-    let body = get(&url, &client).await?;
+    let list = get(&url, &client).await?;
 
-    let lyrics: List = from_str(&body)?;
+    //let lyrics: List = from_str(&body)?;
     //let lyrics = Lyrics::from_raw(body);
 
-    writeln!(stdout, "{}", json!(&lyrics))?;
+    writeln!(stdout, "{}", json!(&list))?;
     //lyrics.cache(cache_dir, &args, time)?;
 
     stdout.flush()?;
