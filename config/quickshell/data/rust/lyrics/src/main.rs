@@ -36,7 +36,7 @@ struct Args {
 
 #[derive(Serialize, Deserialize)]
 struct Line {
-    timestamp: u64,
+    timestamp: String,
     line: String,
 }
 
@@ -103,7 +103,11 @@ impl DynamicLyrics {
 impl Line {
     fn from_line(raw: &str) -> Self {
         //println!("{raw}");
-        let timestamp = 0;
+        let timestamp = raw
+            .chars()
+            .take(10)
+            .filter(|char| char != &'[' && char != &']')
+            .collect::<String>();
         let line = String::new();
         //println!("{}", raw);
         Self { timestamp, line }
@@ -174,15 +178,16 @@ async fn get(url: &String, client: &Client) -> Result<List, reqwest::Error> {
     Ok(json)
 }
 
-fn lrc_synced(lyrics: &mut String) {
+fn lrc_synced(mut lyrics: &mut String) {
     let lines = lyrics
         .lines()
-        .map(|str| str.to_string())
-        .collect::<Vec<String>>();
+        .map(|str| Line::from_line(str))
+        .collect::<Vec<Line>>();
 
-    let json = json!(lines);
+    let json = to_string(&json!(lines)).expect("serialize");
 
-    println!("{}", to_string_pretty(&json).expect("h"));
+    lyrics.clear();
+    lyrics.push_str(&json);
 }
 
 fn lrc_plain(lyrics: &mut String) {
