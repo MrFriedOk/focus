@@ -41,9 +41,15 @@ struct Line {
 }
 
 #[derive(Serialize)]
+enum LineKind {
+    Timestamped(String, String),
+    Line(String),
+}
+
+#[derive(Serialize)]
 enum LyricsKind {
-    Plain(String),
-    Synced(String),
+    Plain(Vec<Line>),
+    Synced(Vec<Line>),
     None,
 }
 
@@ -87,10 +93,10 @@ impl DynamicLyrics {
     fn select_kind(&self) -> LyricsKind {
         if self.has_word_sync {
             if let Some(synced) = self.synced_lyrics.to_owned() {
-                return LyricsKind::Synced(synced);
+                return LyricsKind::Synced(format);
             }
             if let Some(plain) = self.plain_lyrics.to_owned() {
-                LyricsKind::Plain(plain)
+                LyricsKind::Plain(Vec::new())
             } else {
                 LyricsKind::None
             }
@@ -114,16 +120,6 @@ impl Line {
     }
 }
 
-impl Lyrics {
-    fn format(&mut self) {
-        match &mut self.lyrics {
-            LyricsKind::Plain(lyrics) => lrc_plain(lyrics),
-            LyricsKind::Synced(lyrics) => lrc_synced(lyrics),
-            LyricsKind::None => (),
-        };
-    }
-}
-
 impl List {
     fn cache(&self, cache_dir: &Path, args: &Args, time: u64) -> std::io::Result<()> {
         let artist = args.artist.to_owned().unwrap_or_default();
@@ -143,9 +139,7 @@ impl List {
 
     fn out(&self, stdout: &mut StdoutLock) -> Result<(), std::io::Error> {
         let dyn_lyrics = self.select().unwrap();
-        let mut lyrics = dyn_lyrics.to_lyrics();
-
-        lyrics.format();
+        let lyrics = dyn_lyrics.to_lyrics();
 
         writeln!(stdout, "{}", to_string_pretty(&lyrics)?);
         Ok(())
@@ -178,7 +172,7 @@ async fn get(url: &String, client: &Client) -> Result<List, reqwest::Error> {
     Ok(json)
 }
 
-fn lrc_synced(mut lyrics: &mut String) {
+fn lrc_synced(lyrics: String) -> Vec<Line> {
     let lines = lyrics
         .lines()
         .map(|str| Line::from_line(str))
@@ -191,11 +185,10 @@ fn lrc_synced(mut lyrics: &mut String) {
     let json = json!(lines);
 
     println!("{json}");
-    lyrics.clear();
-    lyrics.push_str("h");
+    Vec::new()
 }
 
-fn lrc_plain(lyrics: &mut String) {
+fn lrc_plain(lyrics: String) -> Vec<Line> {
     let lines = lyrics
         .lines()
         .map(|str| str.to_string())
@@ -204,6 +197,8 @@ fn lrc_plain(lyrics: &mut String) {
     let json = json!(lines);
 
     println!("{}", to_string_pretty(&json).expect("h"));
+
+    Vec::new()
 }
 
 fn format_track(artist: &String, track: &String, time: u64) -> String {
