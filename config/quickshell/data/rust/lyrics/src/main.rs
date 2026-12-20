@@ -1,5 +1,8 @@
 use std::{
-    error::Error, fs::{File, create_dir_all, read_to_string}, io::{StdoutLock, stdout}, path::Path,
+    error::Error,
+    fs::{File, create_dir_all, read_to_string},
+    io::{StdoutLock, stdout},
+    path::Path,
 };
 
 use clap::Parser;
@@ -101,11 +104,13 @@ impl List {
         Ok(())
     }
 
-    fn select(&self) -> DynamicLyrics {
-        
+    fn select(&self) -> Result<DynamicLyrics, std::io::Error> {
+        self.0.first().ok_or(Err())
     }
 
-    fn out(&self, stdout: StdoutLock) -> Result<(),>
+    fn out(&self, stdout: StdoutLock) -> Result<(), std::io::Error> {
+        Ok(())
+    }
 }
 
 fn build_url(args: &Args, url: &mut String) {
@@ -160,22 +165,22 @@ fn format_track(artist: &String, track: &String, time: u64) -> String {
     format!("{}--{}--{}.json", clean(artist), clean(track), time)
 }
 
-fn cached(args: &Args, time: u64, cache_dir: &Path) -> Option<List> {
+fn cached(args: &Args, time: u64, cache_dir: &Path) -> Result<Option<List>, std::io::Error> {
     let artist = args.artist.to_owned().unwrap_or_default();
     let track = args.track.to_owned().unwrap_or_default();
 
     let file = &cache_dir.join(format_track(&artist, &track, time));
 
     if !file.exists() {
-        return None;
+        return Ok(None);
     }
 
     //println!("{:?}", &file);
 
-    let text = read_to_string(file).expect("read cached file");
-    let list = from_str(&text).expect("deserialize cached file");
+    let text = read_to_string(file)?;
+    let list = from_str(&text)?;
 
-    Some(list)
+    Ok(Some(list))
 }
 
 #[tokio::main]
@@ -203,7 +208,7 @@ async fn main() -> Result<(), Box<dyn Error>> {
 
     build_url(&args, &mut url);
 
-    if let Some(list) = cached(&args, time, cache_dir) {
+    if let Some(list) = cached(&args, time, cache_dir)? {
         list.out(stdout)?;
         return Ok(());
     }
@@ -211,7 +216,7 @@ async fn main() -> Result<(), Box<dyn Error>> {
     let list = get(&url, &client).await?;
 
     list.cache(cache_dir, &args, time)?;
-    
+
     list.out(stdout)?;
 
     stdout.flush()?;
