@@ -90,9 +90,9 @@ impl DynamicLyrics {
                 return LyricsKind::Synced(synced);
             }
             if let Some(plain) = self.plain_lyrics.to_owned() {
-                return LyricsKind::Plain(plain);
+                LyricsKind::Plain(plain)
             } else {
-                return LyricsKind::None;
+                LyricsKind::None
             }
         } else {
             LyricsKind::None
@@ -110,7 +110,15 @@ impl Line {
     }
 }
 
-impl Lyrics {}
+impl Lyrics {
+    fn format(&mut self) {
+        match self.lyrics {
+            LyricsKind::Plain(lyrics) => lrc_plain(&mut lyrics),
+            LyricsKind::Synced(lyrics) => lrc_json(&mut lyrics),
+            LyricsKind::None => return,
+        }
+    }
+}
 
 impl List {
     fn cache(&self, cache_dir: &Path, args: &Args, time: u64) -> std::io::Result<()> {
@@ -131,7 +139,8 @@ impl List {
 
     fn out(&self, stdout: &mut StdoutLock) -> Result<(), std::io::Error> {
         let lyrics = self.select().unwrap();
-        let json = lyrics.to_lyrics();
+        let json = lyrics.to_lyrics().format();
+
         writeln!(stdout, "{}", to_string_pretty(&json)?)?;
         Ok(())
     }
@@ -162,6 +171,10 @@ async fn get(url: &String, client: &Client) -> Result<List, reqwest::Error> {
 
     Ok(json)
 }
+
+fn lrc_json(lyrics: &mut String) {}
+
+fn lrc_plain(lyrics: &mut String) {}
 
 fn format_track(artist: &String, track: &String, time: u64) -> String {
     let clean = |string: &String| -> String {
