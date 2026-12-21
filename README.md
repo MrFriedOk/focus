@@ -200,3 +200,4 @@ The cache is located at `~/.cache/focus/lyrics/`. To delete, use your preferred 
 - [`reqwest`](https://docs.rs/reqwest/latest/reqwest/)
 - [Rust Docs](https://doc.rust-lang.org/stable/)
 - [`lrclib.net`](https://lrclib.net/) and its API docs
+- [`freedesktop-desktop-entry`](https://docs.rs/freedesktop-desktop-entry/latest/freedesktop_desktop_entry/index.html)
