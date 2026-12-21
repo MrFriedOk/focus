@@ -15,8 +15,9 @@ Rectangle {
     property int index: currentIndex()
 
     function currentIndex() : int {
-        const current = -1;
-        current = 9;
+        var current = -1;
+        const last = root.lyrics.synced[root.index];
+        console.log("hi", last);
         return current;
     }
 
