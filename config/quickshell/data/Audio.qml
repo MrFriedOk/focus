@@ -29,6 +29,10 @@ Singleton {
 
 		//bind just default node for now but for safety, check it exists
 
+		function lyricsNone():void {
+			root.lyrics = null
+		}
+
 		function updateLyrics(): void {
 			lyricsBin.running = true
 		}
@@ -110,7 +114,8 @@ Process {
         }
 
         stderr: SplitParser {
-            onRead: (data) => {
+					onRead: (data) => {
+								root.lyricsNone();
                 return console.log(data);
             }
         }

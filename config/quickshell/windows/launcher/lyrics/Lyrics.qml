@@ -61,7 +61,8 @@ Rectangle {
         delegate: C.Text {
             id: delegateRt
 
-            required property var modelData
+						required property var modelData
+						readonly property real timestamp: root.toMs(modelData.timestamp)
             readonly property real diff: root.player.length - modelData.timestamp
             readonly property bool on: modelData.diff >= root.player.position
 
@@ -74,6 +75,10 @@ Rectangle {
 
         }
 
-    }
+			}
+
+			function toMs(mins: var): real {
+				return 205
+			}
 
 }
