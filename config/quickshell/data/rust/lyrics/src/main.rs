@@ -36,17 +36,12 @@ struct Args {
 
 #[derive(Serialize, Deserialize)]
 struct Line {
-    timestamp: String,
+    timestamp: Option<String>,
     line: String,
 }
 
 #[derive(Serialize)]
-enum LineKind {
-    Timestamped(String, String),
-    Line(String),
-}
-
-#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
 enum LyricsKind {
     Plain(Vec<Line>),
     Synced(Vec<Line>),
@@ -73,6 +68,7 @@ struct Lyrics {
     track: Option<String>,
     artist: Option<String>,
     album: Option<String>,
+    #[serde(flatten)]
     lyrics: LyricsKind,
 }
 
@@ -107,7 +103,7 @@ impl DynamicLyrics {
 }
 
 impl Line {
-    fn from_line(raw: &str) -> Self {
+    fn from_line_sync(raw: &str) -> Self {
         //println!("{raw}");
 
         let mut string = raw.to_string();
@@ -116,7 +112,20 @@ impl Line {
         timestamp.retain(|char| char != '[' || char != ']');
 
         let line = string;
-        Self { timestamp, line }
+        Self {
+            timestamp: Some(timestamp),
+            line,
+        }
+    }
+
+    fn from_line(raw: &str) -> Self {
+        let mut string = raw.to_string();
+
+        let line = string;
+        Self {
+            timestamp: None,
+            line,
+        }
     }
 }
 
@@ -141,7 +150,7 @@ impl List {
         let dyn_lyrics = self.select().unwrap();
         let lyrics = dyn_lyrics.to_lyrics();
 
-        writeln!(stdout, "{}", to_string_pretty(&lyrics)?);
+        writeln!(stdout, "{}", to_string(&lyrics)?)?;
         Ok(())
     }
 }
@@ -175,21 +184,15 @@ async fn get(url: &String, client: &Client) -> Result<List, reqwest::Error> {
 fn lrc_synced(lyrics: String) -> Vec<Line> {
     lyrics
         .lines()
-        .map(|str| Line::from_line(str))
+        .map(|str| Line::from_line_sync(str))
         .collect::<Vec<Line>>()
 }
 
 fn lrc_plain(lyrics: String) -> Vec<Line> {
-    let lines = lyrics
+    lyrics
         .lines()
-        .map(|str| str.to_string())
-        .collect::<Vec<String>>();
-
-    let json = json!(lines);
-
-    println!("{}", to_string_pretty(&json).expect("h"));
-
-    Vec::new()
+        .map(|str| Line::from_line(str))
+        .collect::<Vec<Line>>()
 }
 
 fn format_track(artist: &String, track: &String, time: u64) -> String {
