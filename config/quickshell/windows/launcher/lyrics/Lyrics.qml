@@ -44,7 +44,7 @@ Rectangle {
         readonly property int length: root.player.length
 
         workingDirectory: Quickshell.shellPath("data/rust/lyrics/")
-        command: ["./lyrics", " --track '%1' --artist '%2' --time %3".arg(root.player.trackTitle).arg(root.player.trackArtist).arg(length)]
+        command: ["./lyrics", "--track", "'%1'".arg(root.player.trackTitle), "--artist", "'%1'".arg(root.player.trackArtist), "--time", "%1".arg(length)]
 
         stdout: SplitParser {
             onRead: (data) => {
