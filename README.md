@@ -2,9 +2,19 @@
 
 a placeholder name.
 
-![screenshot of a desktop. super exciting](assets/demo3.png)
+![screenshot of a desktop. super exciting](assets/demo4.png)
 
 # Notice
+
+## BUGGED RELEASE
+
+Version 0.4.0 is NOT STABLE. A bug of (apparently) unknown origin causes Quickshell to launch into 8GiB memory usage (NOT NORMAL) and 100% CPU load for a time. No idea where this comes from, but I couldn't fix it before I had to make a release for the project. The bug only occurs under specific conditions. I will list what I do know causes it:
+
+- YouTube (yup, that's it lol). When I am not focused on the workspace with YouTube, and a song changes, the bug happens. Only sometimes.
+
+I would highly recommend not using 0.4.0.
+
+---
 
 As of the latest release, the palette generator, system monitor and wallpaper selector are all in UI. The monitor doesn't display every bit of info that the script exposes yet, but it should work. The wallpaper selector is subject to change and the only directory that it can read is located at `~/Wallpapers`. This can be adjusted manually (in QML), however, and in a future release will be easier to access and change.
 
@@ -158,6 +168,16 @@ This is the most unfinished feature, text input is supported but does nothing.
 
 The playback widget runs on a frame animation, so beware that running it (playing a song and keeping the launcher open) can be expensive. The buttons also don't work, for some reason. Their actions are blocked due to some UI error, I need to fix this.
 
+As of 0.4.0, the launcher can now.. launch. The search results are not good (due to the searches being based on a single haystack, with no individual weight for things like app names. Steam is a very good example of this), but it works, you can launch stuff.
+
+#### Lyrics
+
+0.4.0 introduces lyrics, which mostly work. The Rust backend doesn't produce great results, and ALL results (I mean ALL) are cached to avoid spamming lrclib.net. Files can reach up to about 100KiB, probably a lot more for other songs. I will go through where the cache is located and how to clear it, as I am not making it my responsibility to clear it.
+
+##### Clear Cache
+
+The cache is located at `~/.cache/focus/lyrics/`. To delete, use your preferred method of deletion, and remember to be very careful.
+
 ## References
 
 - [md3](https://paletacolorpro.com/en/material-design)
@@ -176,3 +196,7 @@ The playback widget runs on a frame animation, so beware that running it (playin
 - [`walkdir`](https://docs.rs/walkdir/latest/walkdir/)
 - [`directories`](https://docs.rs/directories/latest/directories/)
 - [Desmos graphing](https://www.desmos.com/calculator) (mostly included this because funny but it's a fair "citation")
+- [`tokio`](https://tokio.rs/)
+- [`reqwest`](https://docs.rs/reqwest/latest/reqwest/)
+- [Rust Docs](https://doc.rust-lang.org/stable/)
+- [`lrclib.net`](https://lrclib.net/) and its API docs
