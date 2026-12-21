@@ -9,9 +9,14 @@ Rectangle {
     id: root
 
     readonly property MprisPlayer player: D.Audio.player
-		readonly property var lyrics: D.Audio.lyrics
+    readonly property var lyrics: D.Audio.lyrics
+    property int index: 0
 
-		property int index: 0
+    function toMs(unformatted: string) : real {
+        const [mins, seconds] = unformatted.replace("[", "").replace("]", "").split(":");
+        const formatted = (Number(mins) * 60 + Number(seconds)) * 1000;
+        return formatted;
+    }
 
     Component.onCompleted: {
         if (root.lyrics === null)
@@ -63,9 +68,9 @@ Rectangle {
         delegate: C.Text {
             id: delegateRt
 
-						required property var modelData
-						required property int index
-						readonly property real timestamp: root.toMs(modelData.timestamp)
+            required property var modelData
+            required property int index
+            readonly property real timestamp: root.toMs(modelData.timestamp)
             readonly property bool on: index === root.index
 
             color: delegateRt.on ? D.Theme.surfaceOn : D.Theme.surfaceContainerHighest
@@ -77,13 +82,6 @@ Rectangle {
 
         }
 
-			}
-
-			function toMs(unformatted: var): real {
-				const [mins,seconds] = unformatted.split(":");
-				const formatted = (Number(mins) * 60 + Number(seconds)) * 1000;
-				console.log(formatted);
-				return formatted
-			}
+    }
 
 }
