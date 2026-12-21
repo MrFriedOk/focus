@@ -59,9 +59,12 @@ Ensure you have the below installed. Configuration may not be necessary
 
 ### Dependencies
 
-A minimum of 6MiB disk space is required (not including packages listed below nor cached wallpapers, which vary heavily). Not huge, but custom binaries are included besides Quickshell (and all the other dependencies) which add up. Quickshell also doesn't fare well against low RAM, you'll probably want ["the standard"](https://www.hp.com/us-en/tech-takes/components/buyers-guide/how-much-ram-do-i-need-every-use.html) free. Haven't tried on anything below 16GB though. From what I have seen, Quickshell can use 200MB-500MB memory, which is diabolical. I should try to optimize, but even completely unconfigured Quickshell lands in that range. For now, Sam Altman might be satisfied with the current usage. Just be sure to sprinkle in a few Chrome tabs too.
+This rice isn't huge, but custom binaries are included besides Quickshell (and all the other dependencies) which add up. Quickshell also doesn't fare well against low RAM, you'll probably want ["the standard"](https://www.hp.com/us-en/tech-takes/components/buyers-guide/how-much-ram-do-i-need-every-use.html) free. Haven't tried on anything below 16GB though. From what I have seen, Quickshell can use 200MB-500MB memory, which is diabolical. I should try to optimize, but even completely unconfigured Quickshell lands in that range. For now, Sam Altman might be satisfied with the current usage. Just be sure to sprinkle in a few Chrome tabs too.
+
+Speaking _of_ memory, please read the "BUGGED RELEASE" notice at the top.
 
 - `hyprland`, this is a Hyprland rice.
+- `networkmanager`, Quickshell uses this as a backend I believe. The network widgets may very well require it.
 - `pipewire`, required for audio ctl and monitoring.
 - `quickshell`, Quickshell is the majority of this rice.
 - `upower`, required for battery monitoring. Shell checks for battery, so if it is not installed, the widget probably wont show up.
@@ -84,7 +87,7 @@ Mostly for my convenience, but these are things I have installed/configured/used
 I main Arch Linux. I am sorry, but the line below is only applicable to `pacman`
 
 ```
-sudo pacman -S --needed hyprland quickshell pipewire upower
+sudo pacman -S --needed hyprland quickshell pipewire upower networkmanager
 ```
 
 Each release (and the repo) contains an install script. Ensure that this script has execute perms. All it does is back up directories and copy the data from the `config` folder and puts them in the default config path for their corresponding app.
@@ -164,15 +167,14 @@ The button in the top left, labeled "D"/"L" lets you toggle the color mode. Whic
 
 #### Launcher
 
-This is the most unfinished feature, text input is supported but does nothing.
-
 The playback widget runs on a frame animation, so beware that running it (playing a song and keeping the launcher open) can be expensive. The buttons also don't work, for some reason. Their actions are blocked due to some UI error, I need to fix this.
 
 As of 0.4.0, the launcher can now.. launch. The search results are not good (due to the searches being based on a single haystack, with no individual weight for things like app names. Steam is a very good example of this), but it works, you can launch stuff.
+Navigate with arrows and type.. with your keys. The widget takes focus, so it should let you just type upon opening the launcher. Sometimes (no idea why), focus will shift, so you're typing and then accidentally type in a terminal or something. Just be careful with this. It's extremely annoying, but every time I _try_ to create the bug, it doesn't happen.
 
 #### Lyrics
 
-0.4.0 introduces lyrics, which mostly work. The Rust backend doesn't produce great results, and ALL results (I mean ALL) are cached to avoid spamming lrclib.net. Files can reach up to about 100KiB, probably a lot more for other songs. I will go through where the cache is located and how to clear it, as I am not making it my responsibility to clear it.
+0.4.0 introduces lyrics, which mostly work. The Rust backend doesn't produce great results, and ALL results (I mean ALL) are cached to avoid spamming lrclib.net. Files can reach up to about 100KiB (vary wildly, some are like 10KiB... or nothing), probably a lot more for other songs. I will go through where the cache is located and how to clear it, as I am not making it my responsibility to clear it.
 
 ##### Clear Cache
 
