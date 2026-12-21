@@ -28,9 +28,17 @@ Singleton {
 		property var lyrics: null
 
 		//bind just default node for now but for safety, check it exists
-		
-		function changeLyrics(lyrics: var): void {
-			root.lyrics = lyrics
+
+		function updateLyrics(): void {
+			lyricsBin.running = true
+		}
+
+		function setLyrics(lyrics: var): void {
+			if (lyrics === null) {
+				root.lyrics = null
+				return
+			}
+			root.lyrics = JSON.parse(lyrics)
 		}
 		
     PwObjectTracker {
@@ -87,9 +95,25 @@ Singleton {
 					return
 				}
 
-				Process {
-					id: lyricsBin
-					workingDirectory: Quickshell.shellPath("data/rust/lyrics/")
-					command: []
-				}
+Process {
+        id: lyricsBin
+
+        readonly property string length: "%1".arg(root.player.length)
+
+        workingDirectory: Quickshell.shellPath("data/rust/lyrics/")
+        command: ["./lyrics", "--track", "'%1'".arg(root.player.trackTitle), "--artist", "'%1'".arg(root.player.trackArtist), "--time", "%1".arg(length.replace(".", "") || "0")]
+
+        stdout: SplitParser {
+            onRead: (data) => {
+                return D.Audio.changeLyrics(data);
+            }
+        }
+
+        stderr: SplitParser {
+            onRead: (data) => {
+                return console.log(data);
+            }
+        }
+
+    }
 }

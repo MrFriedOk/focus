@@ -11,13 +11,17 @@ Rectangle {
     readonly property MprisPlayer player: D.Audio.player
     readonly property var lyrics: D.Audio.lyrics
 
+    Component.onCompleted: {
+        if (root.lyrics === null)
+            lyrics.running = true;
+
+    }
     radius: D.General.radius
     color: D.Theme.surfaceContainerLow
 
     Connections {
         function onPostTrackChanged() {
-            lyrics.running = true;
-            console.log(D.Audio.lyrics);
+            D.Audio.updateLyrics();
         }
 
         target: root.player
@@ -47,7 +51,6 @@ Rectangle {
 
     ListView {
         model: root.lyrics.synced || root.lyrics.plain
-        Component.onCompleted: console.log(root.lyrics.synced)
 
         anchors {
             topMargin: 20
@@ -56,36 +59,18 @@ Rectangle {
         }
 
         delegate: C.Text {
-            required property var modelData
+            id: delegateRt
 
-            text: "hi"
+            required property var modelData
+            readonly property bool on: modelData.timestamp >= root.player.position
+
+            color: delegateRt.on ? D.Theme.surfaceOn : D.Theme.surfaceContainerHighest
+            text: modelData.line
 
             anchors {
                 left: parent.left
             }
 
-        }
-
-    }
-
-    Process {
-        id: lyrics
-
-        readonly property string length: "%1".arg(root.player.length)
-
-        workingDirectory: Quickshell.shellPath("data/rust/lyrics/")
-        command: ["./lyrics", "--track", "'%1'".arg(root.player.trackTitle), "--artist", "'%1'".arg(root.player.trackArtist), "--time", "%1".arg(length.replace(".", "") || "0")]
-
-        stdout: SplitParser {
-            onRead: (data) => {
-                return D.Audio.changeLyrics(data);
-            }
-        }
-
-        stderr: SplitParser {
-            onRead: (data) => {
-                return console.log(data);
-            }
         }
 
     }
