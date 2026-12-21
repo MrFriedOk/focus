@@ -37,7 +37,7 @@ Item {
 
         //Component.onCompleted: console.log("hi")
         running: D.Launcher.active
-        workingDirectory: Quickshell.shellPath("data/rust/launcher/target/release")
+        workingDirectory: Quickshell.shellPath("data/rust/launcher/")
         command: ["./launcher"]
         stdinEnabled: true
 

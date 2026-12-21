@@ -3,6 +3,7 @@ import Quickshell
 import Quickshell.Services.Mpris
 import Quickshell.Services.Pipewire
 import QtQuick
+import Quickshell.Io
 
 Singleton {
     //}
@@ -22,9 +23,16 @@ Singleton {
 			}) ?? players[0] ?? null //fallbacks, first trying the first player (probably most applicable anyway), then sends null which is fine
 		}
     readonly property PwNode sink: Pipewire.defaultAudioSink
-    property real vol: sink?.audio?.volume ?? 0 //fallbacks n stuff (well not really, me)
+		property real vol: sink?.audio?.volume ?? 0 //fallbacks n stuff (well not really, me)
 
-    //bind just default node for now but for safety, check it exists 
+		property var lyrics: null
+
+		//bind just default node for now but for safety, check it exists
+		
+		function changeLyrcs(lyrics: var): void {
+			root.lyrics = lyrics
+		}
+		
     PwObjectTracker {
 			objects: root.sink ? [root.sink] : []
 			}
@@ -77,5 +85,11 @@ Singleton {
 					}
 					else
 					return
+				}
+
+				Process {
+					id: lyricsBin
+					workingDirectory: Quickshell.shellPath("data/rust/lyrics/")
+					command: []
 				}
 }

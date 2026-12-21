@@ -135,6 +135,7 @@ PanelWindow {
 
             Column {
                 width: parent.width * 0.5
+                spacing: 5
 
                 anchors {
                     top: parent.top
@@ -145,6 +146,13 @@ PanelWindow {
                 }
 
                 Lyrics {
+                    height: 300
+
+                    anchors {
+                        left: parent.left
+                        right: parent.right
+                    }
+
                 }
 
             }
