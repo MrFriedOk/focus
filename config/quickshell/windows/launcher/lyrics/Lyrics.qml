@@ -15,16 +15,20 @@ Rectangle {
     property int index: currentIndex()
 
     function currentIndex() : int {
-        var current = -1;
-        const last = root.lyrics.synced[root.index];
-        console.log("hi", last);
+        var current = 0;
+        const lastTime = root.toMs(root.lyrics.synced[root.index].timestamp);
+        const nextTime = root.toMs(root.lyrics.synced[root.index + 1].timestamp);
+        if (lastTime < nextTime) {
+            console.log(nextTime, lastTime);
+            return ;
+        }
+        current += 1;
         return current;
     }
 
     function toMs(unformatted: string) : real {
         const [mins, seconds] = unformatted.replace("[", "").replace("]", "").split(":");
         const formatted = (Number(mins) * 60 + Number(seconds)) * 1000;
-        console.log(formatted);
         return formatted;
     }
 
