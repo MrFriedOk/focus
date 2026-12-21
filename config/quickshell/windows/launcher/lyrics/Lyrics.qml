@@ -14,9 +14,8 @@ Rectangle {
     color: D.Theme.surfaceContainerLow
 
     Connections {
-        function onTrackChanged() {
+        function onPostTrackChanged() {
             lyrics.running = true;
-            console.log("hi");
         }
 
         target: player

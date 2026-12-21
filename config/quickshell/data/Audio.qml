@@ -30,7 +30,6 @@ Singleton {
 		//bind just default node for now but for safety, check it exists
 		
 		function changeLyrcs(lyrics: var): void {
-			console.log("hi")
 			root.lyrics = lyrics
 		}
 		
