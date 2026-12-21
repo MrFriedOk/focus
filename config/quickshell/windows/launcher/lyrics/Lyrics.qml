@@ -12,16 +12,17 @@ Rectangle {
 
     readonly property MprisPlayer player: D.Audio.player
     readonly property var lyrics: D.Audio.lyrics
+    property int index: -1
 
-    function currentIndex() : int {
-        var current = -1;
-        for (var i = 0; i < root.lyrics.synced.length; i++) {
+    function currentIndex() : void {
+        for (const i = 0; i < root.lyrics.synced.length; i++) {
             if (root.lyrics.synced[i].timestamp > root.player.position)
                 break;
+								console.log(i)
+								current = i;
 
-            current = i;
+        root.index = current
         }
-        return current;
     }
 
     function toMs(unformatted: string) : real {
