@@ -6,15 +6,27 @@ import Quickshell.Io
 import Quickshell.Services.Mpris
 
 Rectangle {
+    //property int index: 0
+
     id: root
 
     readonly property MprisPlayer player: D.Audio.player
     readonly property var lyrics: D.Audio.lyrics
-    property int index: 0
+    readonly property int index: {
+        var current = -1;
+        for (var i = 0; i < root.lyrics.synced.length; i++) {
+            if (root.lyrics.synced.lines[i].timestamp > root.player.position)
+                break;
+
+            current = i;
+        }
+        return current;
+    }
 
     function toMs(unformatted: string) : real {
         const [mins, seconds] = unformatted.replace("[", "").replace("]", "").split(":");
         const formatted = (Number(mins) * 60 + Number(seconds)) * 1000;
+        console.log(formatted);
         return formatted;
     }
 
@@ -70,7 +82,7 @@ Rectangle {
 
             required property var modelData
             required property int index
-            readonly property real timestamp: root.toMs(modelData.timestamp)
+            //readonly property real timestamp: root.toMs(modelData.timestamp)
             readonly property bool on: index === root.index
 
             color: delegateRt.on ? D.Theme.surfaceOn : D.Theme.surfaceContainerHighest
