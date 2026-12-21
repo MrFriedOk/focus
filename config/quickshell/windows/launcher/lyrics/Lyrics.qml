@@ -47,6 +47,7 @@ Rectangle {
 
     ListView {
         model: root.lyrics.synced || root.lyrics.plain
+        Component.onCompleted: console.log(root.lyrics.synced)
 
         anchors {
             topMargin: 20
@@ -57,7 +58,6 @@ Rectangle {
         delegate: C.Text {
             required property var modelData
 
-            Component.onCompleted: console.log(modelData)
             text: "hi"
 
             anchors {
