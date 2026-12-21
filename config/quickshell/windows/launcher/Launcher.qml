@@ -4,6 +4,7 @@ import qs.data as D
 import QtQuick.Shapes
 import "./playback"
 import "./lyrics"
+import QtQuick.Layouts
 
 PanelWindow {
     //Timer {
@@ -129,13 +130,13 @@ PanelWindow {
                 fill: parent
                 topMargin: D.General.radius
                 leftMargin: D.General.radius
-                rightMargin: D.General.radius
+                rightMargin: D.General.radius * 2
                 bottomMargin: D.General.bar.gap
             }
 
-            Column {
+            ColumnLayout {
                 width: parent.width * 0.5
-                spacing: 5
+                spacing: 10
 
                 anchors {
                     top: parent.top
@@ -146,7 +147,7 @@ PanelWindow {
                 }
 
                 Lyrics {
-                    height: 300
+                    Layout.fillHeight: true
 
                     anchors {
                         left: parent.left
