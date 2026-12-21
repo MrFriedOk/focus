@@ -93,10 +93,10 @@ impl DynamicLyrics {
     fn select_kind(&self) -> LyricsKind {
         if self.has_word_sync {
             if let Some(synced) = self.synced_lyrics.to_owned() {
-                return LyricsKind::Synced(format);
+                return LyricsKind::Synced(lrc_synced(synced));
             }
             if let Some(plain) = self.plain_lyrics.to_owned() {
-                LyricsKind::Plain(Vec::new())
+                LyricsKind::Plain(lrc_plain(plain))
             } else {
                 LyricsKind::None
             }
@@ -109,13 +109,13 @@ impl DynamicLyrics {
 impl Line {
     fn from_line(raw: &str) -> Self {
         //println!("{raw}");
-        let timestamp = raw
-            .chars()
-            .take(10)
-            .filter(|char| char != &'[' && char != &']')
-            .collect::<String>();
-        let line = String::new();
-        //println!("{}", raw);
+
+        let mut string = raw.to_string();
+        let mut timestamp = string.drain(0..10).collect::<String>();
+
+        timestamp.retain(|char| char != '[' || char != ']');
+
+        let line = string;
         Self { timestamp, line }
     }
 }
@@ -173,19 +173,10 @@ async fn get(url: &String, client: &Client) -> Result<List, reqwest::Error> {
 }
 
 fn lrc_synced(lyrics: String) -> Vec<Line> {
-    let lines = lyrics
+    lyrics
         .lines()
         .map(|str| Line::from_line(str))
-        .collect::<Vec<Line>>();
-    //let gay = lyrics
-    //    .lines()
-    //    .map(|str| str.to_string())
-    //    .collect::<Vec<String>>();
-    //println!("{:?}", gay);
-    let json = json!(lines);
-
-    println!("{json}");
-    Vec::new()
+        .collect::<Vec<Line>>()
 }
 
 fn lrc_plain(lyrics: String) -> Vec<Line> {
