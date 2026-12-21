@@ -3,6 +3,7 @@ import Quickshell
 import qs.data as D
 import QtQuick.Shapes
 import "./playback"
+import "./lyrics"
 
 PanelWindow {
     //Timer {
@@ -141,6 +142,9 @@ PanelWindow {
                 }
 
                 Playback {
+                }
+
+                Lyrics {
                 }
 
             }
