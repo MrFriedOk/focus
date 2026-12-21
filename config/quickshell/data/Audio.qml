@@ -29,7 +29,7 @@ Singleton {
 
 		//bind just default node for now but for safety, check it exists
 		
-		function changeLyrcs(lyrics: var): void {
+		function changeLyrics(lyrics: var): void {
 			root.lyrics = lyrics
 		}
 		

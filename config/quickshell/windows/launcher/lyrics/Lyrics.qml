@@ -18,10 +18,10 @@ Rectangle {
             lyrics.running = true;
         }
 
-        target: player
+        target: root.player
     }
 
-    Repeater {
+    ListView {
         model: D.Audio.lyrics.synced || D.Audio.lyrics.plain
 
         anchors {
@@ -33,7 +33,12 @@ Rectangle {
             required property var modelData
 
             Component.onCompleted: console.log(modelData)
-            text: modelData
+            text: "hi"
+
+            anchors {
+                left: parent.left
+            }
+
         }
 
     }
