@@ -12,17 +12,12 @@ Rectangle {
 
     readonly property MprisPlayer player: D.Audio.player
     readonly property var lyrics: D.Audio.lyrics
-    property int index: -1
+    property int index: currentIndex()
 
-    function currentIndex() : void {
-        for (const i = 0; i < root.lyrics.synced.length; i++) {
-            if (root.lyrics.synced[i].timestamp > root.player.position)
-                break;
-								console.log(i)
-								current = i;
-
-        root.index = current
-        }
+    function currentIndex() : int {
+        const current = -1;
+        current = 9;
+        return current;
     }
 
     function toMs(unformatted: string) : real {
@@ -85,7 +80,7 @@ Rectangle {
             required property var modelData
             required property int index
             //readonly property real timestamp: root.toMs(modelData.timestamp)
-            readonly property bool on: index === root.currentIndex()
+            readonly property bool on: index === root.index
 
             color: delegateRt.on ? D.Theme.surfaceOn : D.Theme.surfaceContainerHighest
             text: modelData.line
