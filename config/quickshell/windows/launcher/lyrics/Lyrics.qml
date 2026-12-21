@@ -13,7 +13,7 @@ Rectangle {
 
     Component.onCompleted: {
         if (root.lyrics === null)
-            lyrics.running = true;
+            D.Audio.updateLyrics();
 
     }
     radius: D.General.radius
@@ -62,7 +62,8 @@ Rectangle {
             id: delegateRt
 
             required property var modelData
-            readonly property bool on: modelData.timestamp >= root.player.position
+            readonly property real diff: root.player.length - modelData.timestamp
+            readonly property bool on: modelData.diff >= root.player.position
 
             color: delegateRt.on ? D.Theme.surfaceOn : D.Theme.surfaceContainerHighest
             text: modelData.line

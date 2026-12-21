@@ -105,7 +105,7 @@ Process {
 
         stdout: SplitParser {
             onRead: (data) => {
-                return D.Audio.changeLyrics(data);
+                return root.setLyrics(data);
             }
         }
 
