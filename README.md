@@ -117,7 +117,7 @@ Mentioned before, highly subjective keybinds. Hyprland's keybinding is the bare 
 - Super arrow, focus in direction
 - Super Shift arrow, move window in direction
 - Super W, wallpaper selector, see below
-- Left Super, open the launcher (major WIP, MPRIS is the only implemented widget)
+- Left Super, open the launcher (major WIP, very heavy. Read the notice at the top)
 - Super L, lock session. UI not finished, PAM auth works.
 
 ### Features
